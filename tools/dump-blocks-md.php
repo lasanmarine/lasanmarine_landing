@@ -10,6 +10,10 @@
 
 declare(strict_types=1);
 
+if ( 'cli' !== PHP_SAPI ) {
+	exit( 1 );
+}
+
 $theme     = dirname( __DIR__ ) . '/wp-content/themes/starter-flexible';
 $blocks_dir = $theme . '/blocks';
 

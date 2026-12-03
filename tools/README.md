@@ -125,6 +125,12 @@ Link được đổi ngược về dạng `page`, nên file không dính tên ho
 
 ## Script cũ
 
-`import-lasan-content.php`, `import-english-content.php`, `fix-acf-block-data.php`,
-`make-all-blocks-page.php`, `merge-ship-design.php` là các script nạp một lần từ đợt chuyển từ
-Astro sang. Nội dung mới nên đi qua CLI này.
+Các script nạp một lần từ đợt chuyển từ Astro sang (`import-lasan-content.php`,
+`import-english-content.php`, `fix-acf-block-data.php`, `make-all-blocks-page*.php`,
+`merge-ship-design.php`, `restore-vi-content.php`, `seed-*.php`, `_rev*.php`) đã được xoá;
+xem lại trong lịch sử git nếu cần. Nội dung mới đi qua CLI này.
+
+## An toàn
+
+Mọi script ở đây chỉ chạy từ dòng lệnh (`PHP_SAPI === 'cli'`), và `tools/.htaccess`
+chặn truy cập HTTP khi repo được mount làm web root (Docker).

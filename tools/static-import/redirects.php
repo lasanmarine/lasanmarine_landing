@@ -10,6 +10,10 @@
  * @package Starter_Flexible
  */
 
+if ( 'cli' !== PHP_SAPI ) {
+	exit( 1 );
+}
+
 $_SERVER['HTTP_HOST']   = $_SERVER['HTTP_HOST'] ?? ( parse_url( getenv( 'WP_HOME' ) ?: 'http://localhost', PHP_URL_HOST ) . ( parse_url( getenv( 'WP_HOME' ) ?: '', PHP_URL_PORT ) ? ':' . parse_url( getenv( 'WP_HOME' ), PHP_URL_PORT ) : '' ) );
 $_SERVER['REQUEST_URI'] = '/';
 error_reporting( E_ALL & ~E_DEPRECATED & ~E_NOTICE & ~E_WARNING );
