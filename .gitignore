@@ -37,3 +37,6 @@ local-xdebuginfo.php
 
 # Python bytecode
 __pycache__/
+
+# Local-only must-use plugins (tools/perf installs its probe here)
+/wp-content/mu-plugins/
