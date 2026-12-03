@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mô phỏng xếp dỡ và ổn định tàu container</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="2" y="15.6" width="30" height="2.8" fill="currentColor"/><rect x="15.6" y="2" width="2.8" height="7" fill="var(--signal)"/></svg>
+    <div>
+      <h1>Mô phỏng xếp dỡ và ổn định tàu container</h1>
+      <p id="shipline"></p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn" id="undoBtn" title="Hoàn tác thao tác vừa làm">Hoàn tác</button>
+    <button class="btn" id="saveBtn">Lưu phương án</button>
+    <button class="btn" id="loadBtn">Mở phương án đã lưu</button>
+    <button class="btn icon" id="themeBtn" aria-label="Đổi giao diện sáng hoặc tối" title="Đổi giao diện sáng/tối"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel left" aria-label="Điều khiển">
+    <section class="sec">
+      <h2>Thao tác</h2>
+      <div class="seg" id="modeSeg" role="group" aria-label="Chế độ thao tác">
+        <button data-v="load" aria-pressed="true">Xếp hàng</button>
+        <button data-v="unload" aria-pressed="false">Dỡ hàng</button>
+        <button data-v="view" aria-pressed="false">Quan sát</button>
+      </div>
+      <p class="note" id="modeNote">Bấm vào một chồng hàng hoặc ô trống trên tàu để cẩu container lên đó.</p>
+    </section>
+    <section class="sec">
+      <h2>Container sẽ xếp</h2>
+      <div class="seg" id="sizeSeg" role="group" aria-label="Cỡ container">
+        <button data-v="20" aria-pressed="true">20 feet</button>
+        <button data-v="40" aria-pressed="false">40 feet</button>
+      </div>
+      <div class="field" style="margin-top:12px"><label>Xếp vào</label></div>
+      <div class="seg" id="regionSeg" role="group" aria-label="Vùng xếp hàng">
+        <button data-v="auto" aria-pressed="true">Tự động</button>
+        <button data-v="hold" aria-pressed="false">Trong hầm</button>
+        <button data-v="deck" aria-pressed="false">Trên boong</button>
+      </div>
+      <div class="field" style="margin-top:12px"><label for="wInput">Khối lượng toàn bộ</label><span class="num" style="font-size:18px;font-weight:600" id="wOut">14,0 t</span></div>
+      <input type="range" id="wInput" min="2.2" max="30.5" step="0.1" value="14" aria-label="Khối lượng container (tấn)">
+      <label class="check"><input type="checkbox" id="randW"> Khối lượng ngẫu nhiên từ 4 đến 28 t</label>
+      <div class="field"><label>Cảng dỡ</label></div>
+      <div class="pods" id="podPick"></div>
+    </section>
+    <section class="sec">
+      <h2>Màu container theo</h2>
+      <div class="seg" id="colorSeg" role="group" aria-label="Tô màu container">
+        <button data-v="pod" aria-pressed="true">Cảng dỡ</button>
+        <button data-v="weight" aria-pressed="false">Khối lượng</button>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section class="sec">
+      <h2>Kịch bản bài học</h2>
+      <select id="scenSel" style="width:100%"></select>
+      <p class="scen-desc" id="scenDesc"></p>
+      <label class="check"><input type="checkbox" id="scenAnim"> Cẩu từng container lên tàu (xem quá trình)</label>
+      <button class="btn primary" id="scenBtn" style="width:100%">Nạp kịch bản</button>
+    </section>
+    <section class="sec">
+      <h2>Tốc độ cần cẩu</h2>
+      <div class="seg" id="speedSeg" role="group" aria-label="Tốc độ cần cẩu">
+        <button data-v="1" aria-pressed="false">1×</button>
+        <button data-v="4" aria-pressed="true">4×</button>
+        <button data-v="16" aria-pressed="false">16×</button>
+        <button data-v="0" aria-pressed="false">Tức thời</button>
+      </div>
+    </section>
+    <section class="sec">
+      <h2>Vùng nước tại cảng</h2>
+      <div class="field"><label for="rhoSel">Tỷ trọng nước</label>
+        <select id="rhoSel"><option value="1.025">Nước biển 1,025</option><option value="1.015">Nước lợ 1,015</option><option value="1.000">Nước ngọt 1,000</option></select></div>
+      <div class="field"><label for="depthIn">Độ sâu cầu bến (m)</label><input type="number" id="depthIn" min="4" max="30" step="0.1" value="11"></div>
+    </section>
+    <section class="sec">
+      <h2>Hiển thị</h2>
+      <label class="check"><input type="checkbox" id="hatchChk"> Hiện nắp hầm hàng</label>
+      <button class="btn" id="clearBtn" style="width:100%;margin-top:4px">Dỡ toàn bộ hàng ngay</button>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <div class="viewport" id="viewport">
+      <div class="loading" id="loading">Đang dựng mô hình tàu và tính bảng thủy tĩnh…</div>
+      <div class="alarm" id="alarm"></div>
+      <div class="hud hud-tl">
+        <div class="card incl">
+          <svg viewBox="0 0 170 92" aria-hidden="true" id="inclSvg"></svg>
+          <div class="row"><span>Nghiêng</span><b id="heelTxt">0,0°</b></div>
+          <div class="row"><span id="trimLbl">Chúi</span><b id="trimTxt">0,00 m</b></div>
+        </div>
+      </div>
+      <div class="hud hud-tr">
+        <div class="card views" role="group" aria-label="Góc nhìn">
+          <button data-view="overview">Toàn cảnh</button>
+          <button data-view="side">Mạn phải</button>
+          <button data-view="stern">Từ phía lái</button>
+          <button data-view="top">Từ trên</button>
+          <button data-view="bay">Bay đang chọn</button>
+        </div>
+      </div>
+      <div class="hud hud-bl">
+        <div class="card queue" id="queueCard"><span class="bar"></span><span id="queueTxt"></span><button class="btn" id="stopBtn" style="padding:2px 8px;font-size:12px">Dừng</button></div>
+        <div class="card hint" id="hint">Kéo để xoay, cuộn để phóng to. Bấm vào tàu để xếp container; tàu sẽ chìm, chúi và nghiêng theo kết quả tính.</div>
+      </div>
+      <div class="tip" id="tip"></div>
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <div class="dock">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="bay" aria-selected="true">Sơ đồ bay</button>
+        <button role="tab" data-tab="gz" aria-selected="false">Đường cong GZ</button>
+        <button role="tab" data-tab="str" aria-selected="false">Sức bền dọc</button>
+        <button role="tab" data-tab="tank" aria-selected="false">Két và nước dằn</button>
+        <button role="tab" data-tab="exp" aria-selected="false">Cách tính</button>
+        <button role="tab" data-tab="log" aria-selected="false">Nhật ký</button>
+      </div>
+      <div class="tabpanel" id="tab-bay" role="tabpanel">
+        <div class="baybar"><span style="font-size:12.5px;color:var(--ink-2)">Bay 40 feet (mũi → lái)</span><div class="baychips" id="bayChips"></div></div>
+        <div class="bayplan" id="bayPlan"></div>
+      </div>
+      <div class="tabpanel" id="tab-gz" role="tabpanel" hidden>
+        <div class="chartwrap">
+          <div><h3>Cánh tay đòn ổn định GZ theo góc nghiêng</h3><svg id="gzSvg" viewBox="0 0 620 250"></svg><p class="cap" id="gzCap"></p></div>
+          <div><h3>Tiêu chuẩn ổn định nguyên vẹn IMO (IS Code 2008)</h3><table class="crit" id="critTbl"></table></div>
+        </div>
+      </div>
+      <div class="tabpanel" id="tab-str" role="tabpanel" hidden>
+        <div class="strength">
+          <div><h3>Phân bố trọng lượng và lực nổi (t/m)</h3><svg id="loadSvg" viewBox="0 0 520 210"></svg><p class="cap">Chênh lệch giữa hai đường tạo ra lực cắt và mô men uốn trên thân tàu.</p></div>
+          <div><h3>Lực cắt và mô men uốn so với giới hạn cho phép</h3><svg id="sfbmSvg" viewBox="0 0 520 210"></svg><p class="cap" id="strCap"></p></div>
+        </div>
+      </div>
+      <div class="tabpanel" id="tab-tank" role="tabpanel" hidden>
+        <div class="tankbtns">
+          <button class="btn" id="autoHeel">Cân bằng nghiêng bằng két chống nghiêng</button>
+          <button class="btn" id="autoTrim">Giảm chúi bằng két mũi và két lái</button>
+          <button class="btn" id="fillDB">Bơm đầy các két đáy</button>
+          <button class="btn" id="emptyWB">Xả hết nước dằn</button>
+        </div>
+        <div class="tankgrid" id="tankGrid"></div>
+      </div>
+      <div class="tabpanel" id="tab-exp" role="tabpanel" hidden><div class="explain" id="explain"></div></div>
+      <div class="tabpanel" id="tab-log" role="tabpanel" hidden><ul class="log" id="logList"></ul></div>
+    </div>
+  </section>
+
+  <aside class="panel right" aria-label="Kết quả tính toán">
+    <div id="status" class="status ok"></div>
+    <section class="sec">
+      <h2>Mớn nước</h2>
+      <svg class="profile" id="profileSvg" viewBox="0 0 300 112" aria-label="Mặt nghiêng tàu và đường nước"></svg>
+      <div class="drafts">
+        <div><span>Mớn lái</span><b id="dA">–</b></div>
+        <div><span>Mớn giữa</span><b id="dM">–</b></div>
+        <div><span>Mớn mũi</span><b id="dF">–</b></div>
+      </div>
+      <dl class="kv" id="kvDraft"></dl>
+    </section>
+    <section class="sec">
+      <h2>Ổn định ngang</h2>
+      <div class="gm" id="gmBox"><b id="gmVal">–</b><span>m<br>GM đã hiệu chỉnh mặt thoáng</span></div>
+      <dl class="kv" id="kvStab"></dl>
+    </section>
+    <section class="sec">
+      <h2>Trọng lượng</h2>
+      <dl class="kv" id="kvWeight"></dl>
+    </section>
+    <section class="sec">
+      <h2>Kiểm tra an toàn</h2>
+      <ul class="checks" id="checks"></ul>
+    </section>
+  </aside>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="js/stability-core.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
