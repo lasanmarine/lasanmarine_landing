@@ -1,0 +1,6 @@
+{
+  "slug": "mo-phong-ket-cau-tau",
+  "name": "Mô phỏng kết cấu tàu vỏ thép",
+  "version": "1.1.0",
+  "notes": "Bố trí lại giao diện: khung 3D ở trung tâm, thanh nút bên trái, các bảng bật/tắt được (phím 1–5, H ẩn mọi bảng). Từ lasanmarine/mo-phong-ket-cau-tau 319f36a."
+}

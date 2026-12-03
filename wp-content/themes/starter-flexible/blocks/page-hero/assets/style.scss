@@ -15,26 +15,48 @@
 	background-origin: border-box;
 	background-repeat: no-repeat;
 }
-/* The stream, not the panel, clears the fixed header: the panel sits just
-   under it with the same small gap as the page edge. */
-.block-stream:has(> .lasanmarine-page-hero:first-child) {
-	padding-top: calc(var(--hdr-h, 76px) + 12px);
+/* Full bleed: the wash runs edge to edge across the viewport and up behind
+   the fixed header (no inset card, no rounded corners); the copy clears the
+   header with its own padding, and the wash fades into the white page below. */
+.block-stream > .lasanmarine-page-hero.phero {
+	width: 100%;
+	margin-inline: 0;
+	border-radius: 0;
+	min-height: calc(var(--phero-h, 420px) + var(--hdr-h, 76px));
+	padding-top: calc(var(--hdr-h, 76px) + clamp(16px, 2vw, 32px));
+	padding-bottom: clamp(24px, 3vw, 48px);
+	background:
+		/* Top layer: the whole wash fades into the white page at the foot. */
+		linear-gradient(180deg, rgba(255, 255, 255, 0) 62%, #fff 100%),
+		radial-gradient(60% 90% at 6% 0%, rgba(20, 200, 200, 0.24), transparent 65%),
+		radial-gradient(55% 80% at 100% 55%, rgba(10, 114, 200, 0.16), transparent 65%),
+		radial-gradient(40% 60% at 82% 6%, rgba(77, 163, 232, 0.16), transparent 70%),
+		linear-gradient(180deg, #eef6fb 0%, var(--surface) 70%, #fff 100%);
 }
 @media (max-width: 900px) {
-	.block-stream:has(> .lasanmarine-page-hero:first-child) { padding-top: calc(var(--hdr-h, 64px) + 10px); }
+	.block-stream > .lasanmarine-page-hero.phero {
+		min-height: 0;
+		padding-top: calc(var(--hdr-h, 64px) + 28px);
+		padding-bottom: 36px;
+	}
 }
 
+/* Full bleed, so the copy sits on the shared shell grid (not the inset
+   panel's padding) and lines up with the blocks below. */
+.block-stream > .lasanmarine-page-hero.phero .phero__body.container {
+	@apply max-w-shell;
+	padding-inline: var(--gutter);
+}
 .phero__body {
-	@apply relative flex flex-col items-center text-center;
+	/* Left-aligned on the content edge, like the blocks below it. */
+	@apply relative flex flex-col items-start text-left;
 	gap: 20px;
-	max-width: 820px;
-	margin-inline: auto;
 	padding-block: clamp(48px, 6vw, 88px);
 }
 
 .phero__headline {
 	@apply m-0 font-display font-semibold text-navy;
-	width: 100%;
+	max-width: 22em;
 	font-size: clamp(28px, 2.9vw, 44px);
 	line-height: 1.15;
 	letter-spacing: -0.02em;
@@ -51,7 +73,7 @@
 
 /* Short labels under the lead: what the page covers, at a glance. */
 .phero__tags {
-	@apply m-0 flex list-none flex-wrap justify-center p-0;
+	@apply m-0 flex list-none flex-wrap justify-start p-0;
 	gap: 8px;
 	padding-top: 4px;
 }
@@ -66,7 +88,7 @@
 
 /* Quick links: the main action, then shortcuts to the page's key sections. */
 .phero__actions {
-	@apply flex flex-wrap justify-center;
+	@apply flex flex-wrap justify-start;
 	gap: 10px;
 	padding-top: 8px;
 }
@@ -74,4 +96,28 @@
 @media (max-width: 600px) {
 	.phero__actions { flex-direction: column; align-items: stretch; width: 100%; }
 	.phero__action { justify-content: center; text-align: center; }
+}
+
+/* --- motion (MOTION.md: page-hero) -------------------------------------------
+   No entrance: the panel is the first screen (FCP/LCP) and first-paint
+   content does not animate in (site rule). Interaction only: */
+/* Buttons: a soft press. `scale` is its own property, so it adds to the
+   button's transitions (restated here) without touching its hover. */
+.phero__action {
+	transition:
+		background 220ms ease,
+		color 200ms ease,
+		border-color 200ms ease,
+		transform 220ms var(--ease),
+		box-shadow 220ms var(--ease),
+		scale var(--spring-soft-ms) var(--spring-soft);
+}
+.phero__action:not(.btn--secondary):not(.btn--ghost) {
+	transition:
+		background-position 520ms var(--ease),
+		box-shadow 260ms var(--ease),
+		scale var(--spring-soft-ms) var(--spring-soft);
+}
+.phero__action:active {
+	scale: 0.97;
 }

@@ -1,0 +1,21 @@
+{
+	"key": "app_container",
+	"title": "Mô phỏng xếp dỡ và ổn định tàu container",
+	"slug": "mo-phong-xep-do-tau-container",
+	"lang": "vi",
+	"parent": "tools",
+	"template": "page-app.php",
+	"seo": {
+		"title": "Mô phỏng xếp dỡ tàu container | Công ty TNHH Lasan Marine",
+		"description": "Mô phỏng 3D xếp dỡ container miễn phí: xem ảnh hưởng của từng container đến mớn nước, trim, góc nghiêng, GM, đường cong GZ và sức bền dọc."
+	},
+	"blocks": [
+		{
+			"type": "app-embed",
+			"fields": {
+				"app": "mo-phong-xep-do-tau-container",
+				"title": "Mô phỏng xếp dỡ và ổn định tàu container"
+			}
+		}
+	]
+}
