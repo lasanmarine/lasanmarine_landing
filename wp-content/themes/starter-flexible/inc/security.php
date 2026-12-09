@@ -8,7 +8,7 @@
  *   - XML-RPC is off: nothing on the site uses it, and it is a common way to
  *     try many passwords in one request;
  *   - no WordPress version in the page head or feeds;
- *   - login: 5 failed attempts from one address lock it out for 15 minutes,
+ *   - login: 2 failed attempts from one address lock it out for an hour,
  *     and the error never says whether the user name exists;
  *   - browser security headers on every front-end response.
  *
@@ -55,8 +55,8 @@ add_filter( 'the_generator', '__return_empty_string' );
 
 /* --- Login attempts --------------------------------------------------------- */
 
-const STARTER_FLEXIBLE_LOGIN_MAX  = 5;
-const STARTER_FLEXIBLE_LOGIN_LOCK = 15 * MINUTE_IN_SECONDS;
+const STARTER_FLEXIBLE_LOGIN_MAX  = 2;
+const STARTER_FLEXIBLE_LOGIN_LOCK = HOUR_IN_SECONDS;
 
 /** The transient key for the visitor's address (nginx passes Cloudflare's real IP). */
 function starter_flexible_login_key(): string {
@@ -79,7 +79,7 @@ add_filter(
 			return $user;
 		}
 		if ( (int) get_transient( starter_flexible_login_key() ) >= STARTER_FLEXIBLE_LOGIN_MAX ) {
-			return new WP_Error( 'lm_locked', __( 'Đăng nhập sai quá nhiều lần. Vui lòng thử lại sau 15 phút.', 'starter-flexible' ) );
+			return new WP_Error( 'lm_locked', __( 'Đăng nhập sai quá nhiều lần. Địa chỉ IP của bạn bị chặn đăng nhập trong 1 giờ.', 'starter-flexible' ) );
 		}
 		return $user;
 	},

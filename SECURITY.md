@@ -27,11 +27,21 @@ chủ phải làm qua FlashPanel hoặc nhờ nhà cung cấp.
   - REST API không liệt kê tài khoản cho khách chưa đăng nhập;
   - XML-RPC tắt hẳn (403);
   - không in phiên bản WordPress;
-  - đăng nhập sai 5 lần thì địa chỉ đó bị khóa 15 phút, và thông báo lỗi
+  - đăng nhập sai 2 lần thì địa chỉ IP đó bị chặn đăng nhập 1 giờ, và thông báo lỗi
     không cho biết tên đăng nhập có tồn tại hay không (nginx lấy IP thật của
     khách qua header của Cloudflare);
   - gửi `Referrer-Policy` và `Permissions-Policy`.
 - `tools/` không được đưa lên web root; trên máy chủ nằm ở `~/lasan-tools`.
+
+## Gỡ chặn đăng nhập
+
+Bị chặn nhầm (ví dụ cả văn phòng dùng chung một IP), có hai cách:
+- chờ hết 1 giờ;
+- hoặc chạy lệnh sau qua SSH để xóa mọi lượt chặn:
+
+```sh
+cd ~/lasanmarine.com && php -r '$_SERVER["HTTP_HOST"]="lasanmarine.com";require "wp-load.php";global $wpdb;$wpdb->query("DELETE FROM $wpdb->options WHERE option_name LIKE \"%_transient%lm_login_%\"");echo "ok\n";'
+```
 
 ## 1. Cloudflare: chặn gọi thẳng file PHP (anh/chị tự thêm)
 
