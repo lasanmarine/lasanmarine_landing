@@ -7,14 +7,30 @@ chủ phải làm qua FlashPanel hoặc nhờ nhà cung cấp.
 
 ## Đã có
 
-- `wp-config.php` nằm ngoài thư mục web (`/home/lasanmarinecom/wp-config.php`).
-- nginx chặn file ẩn (`.git`, `.env`, `.vite/…`).
+- `wp-config.php` (trong web root) có quyền 640 và bị nginx chặn (403);
+  trong đó đã có `DISALLOW_FILE_EDIT`, nên không sửa được file theme/plugin
+  từ trang quản trị.
+- nginx chặn file ẩn (`.git`, `.env`, `.vite/…`) và gửi sẵn
+  `X-Content-Type-Options`, `X-Frame-Options`.
+- **Không PHP nào chạy được trong `wp-content/uploads`:**
+  - file `wp-content/uploads/.user.ini` (quyền 444) đặt
+    `auto_prepend_file = /home/lasanmarinecom/php-deny.php`;
+  - script này trả 403 trước khi bất kỳ file PHP nào trong uploads kịp chạy;
+  - PHP-FPM đọc lại `.user.ini` sau tối đa 5 phút.
+  Đã thử ngày 09/12/2026: một file test in ra "RUN" trước khi bật, sau khi
+  bật nhận 403.
+- Đã xóa `readme.html`, `license.txt`, `wp-config-sample.php`.
+  **Mỗi lần cập nhật WordPress sẽ chép lại ba file này**, nên cần xóa lại.
 - Mọi file PHP của theme và plugin tự viết đều mở đầu bằng
   `if ( ! defined( 'ABSPATH' ) ) exit;`: gọi thẳng chỉ ra trang trắng.
 - Theme (`inc/security.php`):
   - REST API không liệt kê tài khoản cho khách chưa đăng nhập;
   - XML-RPC tắt hẳn (403);
-  - không in phiên bản WordPress.
+  - không in phiên bản WordPress;
+  - đăng nhập sai 5 lần thì địa chỉ đó bị khóa 15 phút, và thông báo lỗi
+    không cho biết tên đăng nhập có tồn tại hay không (nginx lấy IP thật của
+    khách qua header của Cloudflare);
+  - gửi `Referrer-Policy` và `Permissions-Policy`.
 - `tools/` không được đưa lên web root; trên máy chủ nằm ở `~/lasan-tools`.
 
 ## 1. Cloudflare: chặn gọi thẳng file PHP (anh/chị tự thêm)
@@ -48,7 +64,7 @@ gốc của máy chủ vẫn gọi thẳng được, vì vậy bước 2 vẫn c
 Thêm vào khối `server` của lasanmarine.com, **trước** `location ~ \.php$`:
 
 ```nginx
-# Không bao giờ chạy PHP trong thư mục tải lên.
+# Không bao giờ chạy PHP trong thư mục tải lên (đã chặn bằng .user.ini; đây là lớp thứ hai).
 location ~* ^/wp-content/uploads/.*\.(php|phtml|phar)$ { deny all; }
 # PHP của theme/plugin/lõi không được gọi thẳng. Trình soạn thảo cổ điển cần
 # wp-tinymce.php: khớp chính xác (=) luôn được ưu tiên hơn khớp regex.
@@ -64,13 +80,7 @@ location ~* ^/(readme\.html|license\.txt)$ { deny all; }
 # Chỉ nhận yêu cầu đi qua Cloudflare (danh sách IP: https://www.cloudflare.com/ips/).
 ```
 
-## 3. Trong WordPress (cần sửa `wp-config.php` trên máy chủ)
-
-```php
-define( 'DISALLOW_FILE_EDIT', true ); // tắt sửa file theme/plugin trong admin
-```
-
-## 4. Việc nên làm định kỳ
+## 3. Việc nên làm định kỳ
 
 - Đổi mật khẩu SSH, cơ sở dữ liệu và tài khoản admin sau mỗi lần chia sẻ.
 - Mua bản quyền ACF Pro và cài lại từ bản gốc (bản đang dùng là bản bẻ khoá).
