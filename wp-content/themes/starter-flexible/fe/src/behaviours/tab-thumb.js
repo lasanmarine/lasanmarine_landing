@@ -11,7 +11,7 @@
 // Document Center (data-active).
 import { on, cleanupAll } from '../lib/dom';
 
-export const selector = '.onpage__list, .pi__filters, [data-doc-filters]';
+export const selector = '.pi__filters, [data-doc-filters]';
 
 const ACTIVE = '[aria-current="true"], [aria-pressed="true"], [data-active="true"], [aria-selected="true"]';
 

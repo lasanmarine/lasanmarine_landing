@@ -18,10 +18,7 @@
  *
  * Behaviour: fe/src/behaviours/a11y-panel.js. Look: layout/_a11y-panel.scss.
  *
- * It replaces the WP Accessibility plugin's toolbar (two buttons, and a font
- * switch that could not grow the theme's px type). The plugin stays for its
- * other fixes; only its toolbar is turned off here, without touching its
- * settings.
+ * It replaced the WP Accessibility plugin, which is no longer installed.
  *
  * @package Starter_Flexible
  */
@@ -29,20 +26,6 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
-// The plugin's toolbar is replaced by the panel below.
-foreach ( array( 'wpa_toolbar', 'wpa_toolbar_mobile', 'wpa_toolbar_default', 'wpa_widget_toolbar' ) as $starter_flexible_wpa_option ) {
-	add_filter( 'pre_option_' . $starter_flexible_wpa_option, static fn() => '' );
-}
-add_action(
-	'wp_enqueue_scripts',
-	static function () {
-		foreach ( array( 'wpa-toolbar', 'ui-font', 'wpa-style' ) as $handle ) {
-			wp_dequeue_style( $handle );
-		}
-	},
-	100
-);
 
 /** The panel's words, in the page's language. */
 function starter_flexible_a11y_strings(): array {

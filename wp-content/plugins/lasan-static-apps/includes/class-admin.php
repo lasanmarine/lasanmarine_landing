@@ -488,7 +488,8 @@ final class Admin {
 			pll_set_post_language( $id, (string) ( pll_get_post_language( (int) $hub->ID ) ?: pll_default_language() ) );
 		}
 		if ( '' !== $desc ) {
-			update_post_meta( $id, '_yoast_wpseo_metadesc', $desc );
+			update_post_meta( $id, '_seopress_titles_desc', $desc );
+			update_post_meta( $id, '_lasan_meta_description', $desc );
 		}
 		$warnings
 			/* translators: %s: page URL */

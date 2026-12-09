@@ -3,7 +3,7 @@
  * Global site settings from the static export: the ACF options the header,
  * footer, nav overlay, schema and design-brief letterhead read (see
  * wp-content/themes/starter-flexible/inc/site-settings.php), the site name,
- * the site icon and the Yoast defaults that show in every <head>.
+ * the site icon and the SEOPress defaults that show in every <head>.
  *
  * Everything is parsed from the static home page (header, nav overlay, footer,
  * head), so re-running it after a new export picks the changes up. Safe to run
@@ -272,48 +272,27 @@ if ( '' !== $icon_url && ! $dry ) {
 }
 
 /* -------------------------------------------------------------------------
- * Yoast: the default social image every page falls back to.
+ * SEOPress: the default social image every page falls back to. (Titles, the
+ * site name and the rest: tools/seo-settings.php.)
  * ---------------------------------------------------------------------- */
 
-echo "\nYoast\n";
+echo "\nSEOPress\n";
 
 $og_image = ls_one( $doc, 'head meta[property=og:image]' );
 if ( $og_image && ! $dry ) {
 	$card_id = ss_media( $og_image->getAttribute( 'content' ) );
-	if ( $card_id ) {
-		$social_opts                        = (array) get_option( 'wpseo_social', array() );
-		$social_opts['og_default_image']    = (string) wp_get_attachment_url( $card_id );
-		$social_opts['og_default_image_id'] = $card_id;
-		$social_opts['opengraph']           = true;
-		update_option( 'wpseo_social', $social_opts );
-		printf( "  %-18s #%d %s\n", 'og_default_image', $card_id, $social_opts['og_default_image'] );
+	$src     = $card_id ? wp_get_attachment_image_src( $card_id, 'full' ) : false;
+	if ( $src ) {
+		$social_opts = (array) get_option( 'seopress_social_option_name', array() );
+		$social_opts['seopress_social_facebook_og']                = '1';
+		$social_opts['seopress_social_facebook_img']               = $src[0];
+		$social_opts['seopress_social_facebook_img_attachment_id'] = (string) $card_id;
+		$social_opts['seopress_social_facebook_img_width']         = (string) $src[1];
+		$social_opts['seopress_social_facebook_img_height']        = (string) $src[2];
+		$social_opts['seopress_social_facebook_img_default']       = '1';
+		update_option( 'seopress_social_option_name', $social_opts );
+		printf( "  %-18s #%d %s\n", 'og_default_image', $card_id, $src[0] );
 	}
-}
-$card = ls_one( $doc, 'head meta[name=twitter:card]' );
-if ( $card && ! $dry ) {
-	$social_opts                      = (array) get_option( 'wpseo_social', array() );
-	$social_opts['twitter']           = true;
-	$social_opts['twitter_card_type'] = $card->getAttribute( 'content' );
-	update_option( 'wpseo_social', $social_opts );
-}
-
-/* -------------------------------------------------------------------------
- * Site name in Google results (not from the export: chosen 2026-11-18).
- * The name above the link is the WebSite schema name, which inc/seo.php takes
- * from Yoast's "Website name"; og:site_name follows it too. The brand stays
- * the WordPress site title and an alternate name.
- * ---------------------------------------------------------------------- */
-$site_names = array(
-	'website_name'           => 'Công ty TNHH Lasan Marine', // see also tools/seo-settings.php
-	'alternate_website_name' => 'Lasan Marine',
-	'company_name'           => 'Công ty TNHH Lasan Marine',
-	'company_alternate_name' => 'Lasan Marine',
-);
-foreach ( $site_names as $k => $v ) {
-	printf( "  %-22s %s\n", $k, $v );
-}
-if ( ! $dry ) {
-	update_option( 'wpseo_titles', array_merge( (array) get_option( 'wpseo_titles', array() ), $site_names ) );
 }
 
 echo "\nXong.\n";

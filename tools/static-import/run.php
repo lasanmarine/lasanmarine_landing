@@ -144,7 +144,7 @@ function ls_build_doc( array $page, array &$problems ): array {
 		$out['template'] = $page['template'];
 	}
 	$out['seo'] = array( 'title' => $title, 'description' => html_entity_decode( $desc, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-	// A social title set apart from the page title (Yoast "Social" tab).
+	// A social title set apart from the page title (the social title in SEOPress).
 	foreach ( ls_all( $doc, 'meta[property=og:title]' ) as $m ) {
 		$og = html_entity_decode( $m->getAttribute( 'content' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 		if ( $og !== $title ) {

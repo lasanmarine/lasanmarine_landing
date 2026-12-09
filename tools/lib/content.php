@@ -600,6 +600,30 @@ function lasan_content_term_ids( string $taxonomy, array $specs ): array {
 	return array_values( array_filter( $ids ) );
 }
 
+
+/**
+ * SEOPress's fields for a post (when SEOPress is active): SEO title, meta
+ * description and, when one is written, a social title. Only changed values
+ * are written.
+ */
+function lasan_content_seopress( int $id, string $title, string $description, string $og_title ): void {
+	if ( ! defined( 'SEOPRESS_VERSION' ) ) {
+		return;
+	}
+	$fields = array(
+		'_seopress_titles_title'   => $title,
+		'_seopress_titles_desc'    => $description,
+		'_seopress_social_fb_title' => $og_title,
+	);
+	foreach ( $fields as $key => $value ) {
+		if ( '' === $value ) {
+			delete_post_meta( $id, $key );
+		} elseif ( get_post_meta( $id, $key, true ) !== $value ) {
+			update_post_meta( $id, $key, $value );
+		}
+	}
+}
+
 /**
  * Whether saving $postarr would change nothing on the existing post it names
  * (title, slug, content, excerpt, status, parent, order, author, date).
@@ -753,18 +777,9 @@ function lasan_content_apply( array $doc, array &$problems, bool $dry_run = fals
 	update_post_meta( $id, '_lasan_meta_title', (string) ( $seo['title'] ?? $title ) );
 	update_post_meta( $id, '_lasan_meta_description', $description );
 
-	// The theme stands down from printing a title and a description whenever
-	// Yoast is active, so on a site with Yoast the fields above are read by
-	// nobody. Write its keys too and the JSON stays the one source either way.
-	if ( defined( 'WPSEO_VERSION' ) ) {
-		update_post_meta( $id, '_yoast_wpseo_title', (string) ( $seo['title'] ?? $title ) );
-		update_post_meta( $id, '_yoast_wpseo_metadesc', $description );
-		if ( isset( $seo['og_title'] ) ) {
-			update_post_meta( $id, '_yoast_wpseo_opengraph-title', (string) $seo['og_title'] );
-		} else {
-			delete_post_meta( $id, '_yoast_wpseo_opengraph-title' ); // falls back to the title
-		}
-	}
+	// SEOPress prints the title and the description from its own fields:
+	// write them too, so the JSON stays the one source.
+	lasan_content_seopress( $id, (string) ( $seo['title'] ?? $title ), $description, isset( $seo['og_title'] ) ? (string) $seo['og_title'] : '' );
 
 	// Language and translation links, when Polylang is active.
 	$lang = (string) ( $doc['lang'] ?? '' );
@@ -959,10 +974,7 @@ function lasan_content_apply_posts( array $doc, array &$problems, bool $dry_run 
 			$seo_desc  = (string) ( $entry['seo']['description'] ?? '' );
 			update_post_meta( $id, '_lasan_meta_title', $seo_title );
 			update_post_meta( $id, '_lasan_meta_description', $seo_desc );
-			if ( defined( 'WPSEO_VERSION' ) ) {
-				update_post_meta( $id, '_yoast_wpseo_title', $seo_title );
-				update_post_meta( $id, '_yoast_wpseo_metadesc', $seo_desc );
-			}
+			lasan_content_seopress( $id, $seo_title, $seo_desc, '' );
 		}
 
 		if ( '' !== (string) ( $doc['lang'] ?? '' ) && function_exists( 'pll_set_post_language' ) ) {

@@ -356,6 +356,11 @@
 	border-radius: 0;
 	background: var(--paper);
 }
+/* After the contact band (the home page's closing block) the footer follows
+   without a rule: the band already closes the page. */
+body:has(.block-stream > .lasanmarine-contact-statement:last-child) .ftr {
+	border-top: 0;
+}
 .ftr__wave {
 	opacity: 0.18;
 }

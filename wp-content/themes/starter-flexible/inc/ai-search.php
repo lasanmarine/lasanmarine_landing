@@ -2,7 +2,7 @@
 /**
  * Search engines and AI answer engines.
  *
- *   robots.txt  The site's own rules (served by WordPress/Yoast): every
+ *   robots.txt  The site's own rules (served by WordPress): every
  *               crawler may read the site, AI search and assistant crawlers
  *               are named explicitly, and the sitemap and llms.txt are
  *               listed. (A robots.txt that Cloudflare manages replaces
@@ -46,7 +46,7 @@ add_filter(
 		$lines[] = '';
 		$lines[] = '# Site summary for language models: ' . home_url( '/llms.txt' );
 		if ( false === strpos( (string) $output, 'Sitemap:' ) ) {
-			$lines[] = 'Sitemap: ' . home_url( '/sitemap_index.xml' );
+			$lines[] = 'Sitemap: ' . home_url( '/sitemaps.xml' );
 		}
 		return rtrim( (string) $output ) . "\n" . implode( "\n", $lines ) . "\n";
 	},
@@ -79,10 +79,9 @@ function starter_flexible_ai_list( array $keys ): string {
 		if ( ! $page ) {
 			continue;
 		}
-		$title = (string) get_post_meta( $page->ID, '_yoast_wpseo_title', true );
-		$title = '' !== $title && function_exists( 'wpseo_replace_vars' ) ? wpseo_replace_vars( $title, $page ) : get_the_title( $page );
+		$title = starter_flexible_seo_meta( $page->ID, 'title' ) ?: get_the_title( $page );
 		$title = trim( (string) preg_replace( '/\s*\|\s*(Công ty TNHH Lasan Marine|Lasan Marine Co\., Ltd\.)\s*$/u', '', wp_strip_all_tags( $title ) ) );
-		$desc  = trim( wp_strip_all_tags( (string) get_post_meta( $page->ID, '_yoast_wpseo_metadesc', true ) ) );
+		$desc  = starter_flexible_seo_meta( $page->ID, 'description' );
 		$out  .= '- [' . $title . '](' . get_permalink( $page ) . ')' . ( '' !== $desc ? ': ' . $desc : '' ) . "\n";
 	}
 	return $out;
@@ -120,7 +119,7 @@ function starter_flexible_llms_txt(): string {
 	if ( $posts ) {
 		$t .= "## Bài viết kỹ thuật\n\n";
 		foreach ( $posts as $post ) {
-			$desc = trim( wp_strip_all_tags( (string) ( get_post_meta( $post->ID, '_yoast_wpseo_metadesc', true ) ?: $post->post_excerpt ) ) );
+			$desc = starter_flexible_seo_post_description( $post );
 			$t   .= '- [' . wp_strip_all_tags( get_the_title( $post ) ) . '](' . get_permalink( $post ) . ')' . ( '' !== $desc ? ': ' . $desc : '' ) . "\n";
 		}
 		$t .= "\n";
@@ -128,7 +127,7 @@ function starter_flexible_llms_txt(): string {
 
 	$t .= "## English\n\n" . starter_flexible_ai_list( array( 'home_en', 'about_en', 'service_01_en', 'design_steel_en', 'design_composite_en', 'design_conversion_en', 'design_passenger_en', 'approval_docs_en', 'service_03_en', 'service_rnd_en', 'projects_en', 'tools_en', 'contact_en' ) ) . "\n";
 	$t .= "## Optional\n\n" . starter_flexible_ai_list( array( 'accessibility', 'accessibility_en' ) );
-	$t .= '- [Sitemap](' . home_url( '/sitemap_index.xml' ) . ")\n";
+	$t .= '- [Sitemap](' . home_url( '/sitemaps.xml' ) . ")\n";
 	return $t;
 }
 
@@ -190,14 +189,14 @@ add_action( 'after_switch_theme', 'starter_flexible_write_ai_files' );
 
 /* --- Project: CreativeWork ------------------------------------------------ */
 add_filter(
-	'wpseo_schema_graph',
+	'starter_flexible_schema_graph',
 	static function ( $graph ) {
 		if ( ! is_array( $graph ) || ! is_singular( 'project' ) ) {
 			return $graph;
 		}
 		$id    = get_queried_object_id();
 		$url   = (string) get_permalink( $id );
-		$desc  = trim( wp_strip_all_tags( (string) ( get_post_meta( $id, '_yoast_wpseo_metadesc', true ) ?: get_the_excerpt( $id ) ) ) );
+		$desc  = starter_flexible_seo_meta( $id, 'description' ) ?: ( starter_flexible_project_seo()['description'] ?? trim( wp_strip_all_tags( (string) get_the_excerpt( $id ) ) ) );
 		$image = (string) get_the_post_thumbnail_url( $id, 'large' );
 		$work  = array(
 			'@type'            => 'CreativeWork',

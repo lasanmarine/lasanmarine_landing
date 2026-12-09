@@ -136,8 +136,8 @@
 						"icon": "award"
 					},
 					{
-						"title": "Tính bằng công cụ tự viết",
-						"desc": "Vừa thiết kế tàu vừa viết phần mềm, chúng tôi thử được nhiều phương án máy, chân vịt, bố trí trước khi chốt, và số liệu bản vẽ, bản tính đi cùng một nguồn.",
+						"title": "Quy trình tối ưu, bàn giao nhanh",
+						"desc": "Chúng tôi vừa thiết kế tàu vừa tự viết phần mềm tính toán, nên có thể thử nhiều phương án máy, chân vịt và bố trí trong thời gian ngắn trước khi chốt. Bản vẽ và bản tính lại lấy số liệu từ cùng một nguồn, vì vậy hồ sơ ít phải sửa đi sửa lại và đến tay bạn sớm hơn.",
 						"link": {
 							"label": "Xem công cụ",
 							"page": "tools"
@@ -159,9 +159,9 @@
 		{
 			"type": "cta-banner",
 			"fields": {
-				"label": "Phần mềm chuyên ngành",
+				"label": "",
 				"heading": "Phần mềm cho xưởng đóng tàu và văn phòng thiết kế",
-				"content": "Dịch vụ thứ hai của chúng tôi: công cụ tính toán, dự toán, quản lý vật tư và hồ sơ, plugin CAD và AI agent cho ngành tàu. Người viết phần mềm cũng là người thiết kế tàu, nên hiểu bài toán của bạn mà không cần phiên dịch.",
+				"content": "Bên cạnh thiết kế tàu, chúng tôi còn phát triển phần mềm cho ngành đóng tàu, từ công cụ tính toán, dự toán, quản lý vật tư và hồ sơ cho đến plugin cho phần mềm CAD và AI agent. Vì người viết phần mềm cũng chính là người thiết kế tàu, chúng tôi hiểu bài toán của bạn ngay từ đầu mà không cần ai đứng giữa diễn giải lại.",
 				"primary_cta": {
 					"label": "Xem dịch vụ phần mềm",
 					"page": "service_03"

@@ -74,36 +74,7 @@ add_filter( 'nav_menu_link_attributes', 'starter_flexible_nav_menu_link_attribut
  * contentful paint shows the page as it is, without any entrance.)
  */
 
-/** Keep the Astro page titles and descriptions after moving content to WP. */
-function starter_flexible_lasan_document_title( string $title ): string {
-	if ( defined( 'WPSEO_VERSION' ) ) {
-		return $title;
-	}
-
-	if ( ! is_singular( 'page' ) ) {
-		return $title;
-	}
-
-	$ported_title = (string) get_post_meta( get_queried_object_id(), '_lasan_meta_title', true );
-	return '' !== trim( $ported_title ) ? $ported_title : $title;
-}
-add_filter( 'pre_get_document_title', 'starter_flexible_lasan_document_title' );
-
-function starter_flexible_lasan_meta_description(): void {
-	if ( defined( 'WPSEO_VERSION' ) ) {
-		return;
-	}
-
-	if ( ! is_singular( 'page' ) ) {
-		return;
-	}
-
-	$description = (string) get_post_meta( get_queried_object_id(), '_lasan_meta_description', true );
-	if ( '' !== trim( $description ) ) {
-		echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
-	}
-}
-add_action( 'wp_head', 'starter_flexible_lasan_meta_description', 2 );
+/* Titles and meta descriptions: SEOPress (see inc/seo-head.php). */
 
 /**
  * Drop the head links that only make sense on a live WordPress server — the

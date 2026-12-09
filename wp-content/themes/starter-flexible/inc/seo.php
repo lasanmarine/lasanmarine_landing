@@ -1,7 +1,8 @@
 <?php
 /**
- * SEO additions on top of Yoast: the business itself in the schema graph, and
- * written titles and descriptions for projects nobody has filled in by hand.
+ * SEO pieces of the theme (next to SEOPress, see inc/seo-head.php): the
+ * business itself in the schema graph, and written titles and descriptions
+ * for projects nobody has filled in by hand.
  *
  * @package Starter_Flexible
  */
@@ -40,11 +41,10 @@ function starter_flexible_schema_logo(): array {
  * ---------------------------------------------------------------------- */
 
 /**
- * Add the company node to Yoast's graph and make it the site's publisher.
+ * Add the company node to the graph and make it the site's publisher.
  *
- * Yoast's own Organization settings are empty on this site; everything here
- * comes from the theme's Site Settings, so the footer and the schema can never
- * disagree about the address or the phone number.
+ * Everything here comes from the theme's Site Settings, so the footer and the
+ * schema can never disagree about the address or the phone number.
  *
  * @param array<int, array<string, mixed>> $graph Schema graph pieces.
  * @return array<int, array<string, mixed>>
@@ -56,15 +56,11 @@ function starter_flexible_schema_organization( $graph ) {
 
 	$org_id     = home_url( '/#organization' );
 	$is_english = starter_flexible_seo_is_english();
-	// The name Google shows above the link in results is the WebSite name.
-	// It comes from Yoast's "Website name" (Settings → Site basics), falling
-	// back to the site title; Yoast's "Alternate website name" and the site
-	// title go in alternateName. The registered name goes in legalName.
-	// (The Site Settings names are display text for the header and footer, in
-	// capitals, so they are not used here.)
+	// The name Google shows above the link in results is the WebSite name:
+	// the company's name in the page's language (the site title, Settings →
+	// General, says the same). The registered name goes in legalName.
 	$brand      = (string) get_bloginfo( 'name' );
-	$titles     = (array) get_option( 'wpseo_titles', array() );
-	$name       = trim( (string) ( $titles['website_name'] ?? '' ) ) ?: $brand;
+	$name       = starter_flexible_company_name();
 	$legal_name = 'Công ty TNHH Lasan Marine';
 	// Every way people type the name, so a search for any of them — "Lasan
 	// Marine" as two words, the capitalised logo form, the domain's one word,
@@ -72,7 +68,7 @@ function starter_flexible_schema_organization( $graph ) {
 	$alt_names  = array_values(
 		array_unique(
 			array_filter(
-				array( trim( (string) ( $titles['alternate_website_name'] ?? '' ) ), 'Lasan Marine', 'LASAN MARINE', 'lasanmarine', 'Lasan Marine Co., Ltd.', $brand, $legal_name ),
+				array( 'Lasan Marine', 'LASAN MARINE', 'lasanmarine', 'Lasan Marine Co., Ltd.', $brand, $legal_name ),
 				static fn( $n ) => '' !== $n && $n !== $name
 			)
 		)
@@ -171,21 +167,7 @@ function starter_flexible_schema_organization( $graph ) {
 
 	return $graph;
 }
-add_filter( 'wpseo_schema_graph', 'starter_flexible_schema_organization', 20 );
-
-/**
- * og:site_name: Yoast prints the WordPress site title here, not its "Website
- * name". Google reads both when choosing the name it shows above a result,
- * so give them the same value as the WebSite schema above.
- */
-add_filter(
-	'wpseo_opengraph_site_name',
-	static function ( $site_name ) {
-		$titles = (array) get_option( 'wpseo_titles', array() );
-		$name   = trim( (string) ( $titles['website_name'] ?? '' ) );
-		return '' !== $name ? $name : $site_name;
-	}
-);
+add_filter( 'starter_flexible_schema_graph', 'starter_flexible_schema_organization', 20 );
 
 /* -------------------------------------------------------------------------
  * Projects: a title and description written from the vessel's own record.
@@ -193,7 +175,7 @@ add_filter(
 
 /**
  * The generated title and description for the current project, or null when
- * this is not a project page. Hand-written Yoast values always win.
+ * this is not a project page. Hand-written SEO values always win.
  *
  * @return array{title: string, description: string}|null
  */
@@ -239,81 +221,25 @@ function starter_flexible_project_seo(): ?array {
 	return $cache = array( 'title' => $title, 'description' => $description ); // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 }
 
-/**
- * Whether the editor has written this Yoast field for the current post.
- */
-function starter_flexible_has_yoast_meta( string $key ): bool {
-	return '' !== trim( (string) get_post_meta( get_queried_object_id(), '_yoast_wpseo_' . $key, true ) );
-}
-
+// SEOPress: the project's own text when no SEO title or description was written.
 add_filter(
-	'wpseo_title',
+	'seopress_titles_title',
 	static function ( $title ) {
 		$seo = starter_flexible_project_seo();
-		return ( $seo && ! starter_flexible_has_yoast_meta( 'title' ) ) ? $seo['title'] : $title;
+		return ( $seo && '' === starter_flexible_seo_meta( get_queried_object_id(), 'title' ) ) ? $seo['title'] : $title;
 	}
 );
 add_filter(
-	'wpseo_opengraph_title',
-	static function ( $title ) {
+	'seopress_titles_desc',
+	static function ( $description ) {
 		$seo = starter_flexible_project_seo();
-		return ( $seo && ! starter_flexible_has_yoast_meta( 'opengraph-title' ) && ! starter_flexible_has_yoast_meta( 'title' ) ) ? $seo['title'] : $title;
-	}
-);
-foreach ( array( 'wpseo_metadesc', 'wpseo_opengraph_desc', 'wpseo_twitter_description' ) as $starter_flexible_desc_filter ) {
-	add_filter(
-		$starter_flexible_desc_filter,
-		static function ( $description ) {
-			$seo = starter_flexible_project_seo();
-			return ( $seo && ! starter_flexible_has_yoast_meta( 'metadesc' ) ) ? $seo['description'] : $description;
-		}
-	);
-}
-
-/**
- * Pages served as static apps beside WordPress (not WordPress pages), so Yoast
- * cannot list them itself: added to the page sitemap by path.
- *
- * @return string[] Site-relative paths.
- */
-function starter_flexible_static_app_paths(): array {
-	// The simulators are WordPress pages now (app embedded via acf/app-embed),
-	// so Yoast lists them itself; nothing to add by hand.
-	return array();
-}
-
-add_filter(
-	'wpseo_sitemap_page_content',
-	static function ( string $content ): string {
-		foreach ( starter_flexible_static_app_paths() as $path ) {
-			$content .= "\t<url>\n\t\t<loc>" . esc_url( home_url( $path ) ) . "</loc>\n\t</url>\n";
-		}
-		return $content;
+		return ( $seo && '' === starter_flexible_seo_meta( get_queried_object_id(), 'description' ) ) ? $seo['description'] : $description;
 	}
 );
 
 /* -------------------------------------------------------------------------
  * v2 SEO additions.
  * ---------------------------------------------------------------------- */
-
-/**
- * og:title falls back to the SEO title (not the bare page name, e.g. "Trang chủ")
- * when no social title was written by hand.
- */
-add_filter(
-	'wpseo_opengraph_title',
-	static function ( $title ) {
-		if ( ! is_singular() || starter_flexible_has_yoast_meta( 'opengraph-title' ) ) {
-			return $title;
-		}
-		$seo_title = (string) get_post_meta( get_queried_object_id(), '_yoast_wpseo_title', true );
-		if ( '' === $seo_title || ! function_exists( 'wpseo_replace_vars' ) ) {
-			return $title;
-		}
-		return wpseo_replace_vars( $seo_title, get_queried_object() );
-	},
-	20
-);
 
 /**
  * hreflang x-default → the Vietnamese version (the site's default language).
@@ -385,7 +311,7 @@ function starter_flexible_schema_page_extras( $graph ) {
 	// Service: pages under the capabilities section.
 	$path = (string) wp_parse_url( (string) $url, PHP_URL_PATH );
 	if ( preg_match( '#/(nang-luc|capabilities)/.+#', $path ) ) {
-		$desc    = (string) get_post_meta( get_queried_object_id(), '_yoast_wpseo_metadesc', true );
+		$desc    = starter_flexible_seo_meta( get_queried_object_id(), 'description' );
 		$graph[] = array(
 			'@type'       => 'Service',
 			'@id'         => $url . '#service',
@@ -399,7 +325,7 @@ function starter_flexible_schema_page_extras( $graph ) {
 
 	// WebApplication: a tool page that opens the tool full screen.
 	if ( 'page-app.php' === get_page_template_slug( get_queried_object_id() ) ) {
-		$desc    = (string) get_post_meta( get_queried_object_id(), '_yoast_wpseo_metadesc', true );
+		$desc    = starter_flexible_seo_meta( get_queried_object_id(), 'description' );
 		$graph[] = array(
 			'@type'               => 'WebApplication',
 			'@id'                 => $url . '#app',
@@ -423,26 +349,10 @@ function starter_flexible_schema_page_extras( $graph ) {
 
 	return $graph;
 }
-add_filter( 'wpseo_schema_graph', 'starter_flexible_schema_page_extras', 30 );
+add_filter( 'starter_flexible_schema_graph', 'starter_flexible_schema_page_extras', 30 );
 
-/**
- * Sitemaps list pages people search for: not the accessibility plugin's
- * internal statistics type, nor the thin project filter archives
- * (material, use), which only re-list the projects page.
+/*
+ * Sitemaps: what they list is set in SEOPress (tools/seo-settings.php):
+ * pages, posts, projects and post categories; not the thin project filter
+ * archives (material, use), which only re-list the projects page.
  */
-add_filter(
-	'wpseo_sitemap_exclude_post_type',
-	static function ( $excluded, $post_type ) {
-		return in_array( $post_type, array( 'wpa-stats', 'wpa-stats-type' ), true ) ? true : $excluded;
-	},
-	10,
-	2
-);
-add_filter(
-	'wpseo_sitemap_exclude_taxonomy',
-	static function ( $excluded, $taxonomy ) {
-		return in_array( $taxonomy, array( 'project_material', 'project_use', 'wpa-stats-type' ), true ) ? true : $excluded;
-	},
-	10,
-	2
-);

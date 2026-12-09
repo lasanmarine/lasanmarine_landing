@@ -480,8 +480,6 @@ foreach ( $policy_pages as $lang => $page ) {
 	if ( function_exists( 'pll_set_post_language' ) ) {
 		pll_set_post_language( $id, $lang );
 	}
-	// Yoast: a legal page, not a landing page.
-	update_post_meta( $id, '_yoast_wpseo_meta-robots-noindex', '0' );
 	$page_ids[ $lang ] = $id;
 }
 if ( ! $dry && function_exists( 'pll_save_post_translations' ) && count( $page_ids ) > 1 ) {

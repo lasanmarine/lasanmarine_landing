@@ -53,9 +53,11 @@ if ( empty( $data->should_render ) ) {
 					<?php if ( '' !== trim( $item['desc'] ) ) : ?>
 						<span class="vf__desc"><?php echo esc_html( $item['desc'] ); ?></span>
 					<?php endif; ?>
+					<?php if ( $is_link ) : ?>
+						<span class="vf__go" aria-hidden="true"><?php echo starter_flexible_icon_swap( 'arrowUpRight', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+					<?php endif; ?>
 				</span>
 				<?php if ( $is_link ) : ?>
-					<span class="vf__go" aria-hidden="true"><?php echo starter_flexible_icon_swap( 'arrowUpRight', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</a>
 			<?php else : ?>
 				</div>

@@ -956,76 +956,6 @@ a:hover .frame::after,
 .meta,
 .hero__eyebrow { gap: 0.3em; }
 
-/* --- "on this page": a second row of the header pill ----------------------
-   Mounted inside `.hdr__bar` (behaviours/onpage-nav.js). Collapsed until the
-   reader has scrolled past the hero, then it opens under the nav links and
-   the pill grows into a two-row panel; one surface, one shadow, no seam. */
-.onpage {
-	display: grid;
-	grid-template-rows: 0fr;
-	transition: grid-template-rows 320ms var(--ease);
-}
-.onpage.is-shown {
-	grid-template-rows: 1fr;
-}
-.onpage__in {
-	min-height: 0;
-	overflow: hidden;
-}
-.onpage__list {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: center;
-	gap: 2px 6px;
-	padding: 2px clamp(14px, 1.6vw, 22px) 10px;
-}
-.onpage__link {
-	position: relative;
-	padding: 9px 12px;
-	border-radius: var(--r-pill);
-	color: var(--steel);
-	font-size: 13.5px;
-	font-weight: 500;
-	white-space: nowrap;
-	transition: background 220ms var(--ease), color 220ms var(--ease);
-}
-.onpage__link:hover {
-	background: var(--surface);
-	color: var(--navy);
-}
-.onpage__link.is-active {
-	background: var(--navy);
-	color: #fff;
-}
-/* The pill opens to fit both rows. */
-@media (min-width: 1024px) {
-.hdr__bar:has(.onpage.is-shown) {
-	height: auto;
-}
-.hdr__bar.is-stuck:has(.onpage.is-shown) {
-	border-radius: var(--r-lg);
-}
-}
-/* Wide screens only: on a phone the pill keeps its own height. */
-@media (min-width: 1024px) {
-.hdr__bar:has(.onpage) .hdr__bar-inner {
-	height: 76px;
-}
-.hdr__bar.is-stuck:has(.onpage) .hdr__bar-inner {
-	height: 62px;
-}
-}
-/* (Anchored sections land below the header: html's scroll-padding-top,
-   _base.scss.) */
-@media (max-width: 1023px) {
-	/* Narrow screens have the menu overlay; the row would crowd the pill. */
-	.onpage { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-	.onpage { transition: none; }
-}
-
 /* --- v2: "Reduce motion" (footer toggle) ------------------------------------
    Same effect as the OS setting: no transitions, no entrance motion. */
 html.reduce-motion { scroll-behavior: auto; }
@@ -1211,10 +1141,6 @@ html body .hdr__panel--intro .hdr__panel-title {
 .hdr__bar.is-stuck:has(.hdr-dock, .reading-bar--docked) .hdr__bar-inner {
 	height: 62px;
 }
-}
-/* The dock and the on-page links never share the pill. */
-.hdr__bar:has(.hdr-dock.is-shown) .onpage {
-	display: none;
 }
 
 /* Reading bar as the pill's second row: the title on the left, the progress

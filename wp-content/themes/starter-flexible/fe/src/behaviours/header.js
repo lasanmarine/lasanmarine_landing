@@ -19,7 +19,7 @@ function measure(root) {
 	// The second rows of the pill (on-page links, search dock, reading bar)
 	// open as the reader scrolls; they overlay the page rather than pushing
 	// sheets, so they are not counted.
-	const ROWS = '.onpage, .hdr-dock, .reading-bar--docked';
+	const ROWS = '.hdr-dock, .reading-bar--docked';
 	const extra = () => [...root.querySelectorAll(ROWS)].reduce((h, el) => h + el.offsetHeight, 0);
 	const bar = root.querySelector('[data-hdr-bar]');
 	let width = -1;

@@ -34,7 +34,7 @@ $sf_app   = (object) $sf_app;
 // What the frame shows, as text on the page itself: the tool's name (the
 // page's one H1), what it does, and its guide. Read by screen readers and
 // search engines; the screen shows the app, which carries the same title.
-$sf_desc  = (string) get_post_meta( $sf_page->ID, '_yoast_wpseo_metadesc', true );
+$sf_desc  = starter_flexible_seo_meta( $sf_page->ID, 'description' );
 $sf_desc  = '' !== trim( $sf_desc ) ? $sf_desc : (string) $sf_page->post_excerpt;
 $sf_guide = get_pages(
 	array(

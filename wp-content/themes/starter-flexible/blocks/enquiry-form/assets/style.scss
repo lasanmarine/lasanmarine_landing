@@ -238,22 +238,35 @@ textarea.form-control {
 	}
 }
 
-/* v2 balance: heading above, the form centred under it — no tall empty
-   column beside the fields. */
+/* Two columns, like the contact details above it (spec-list: 5fr / 7fr):
+   the heading and its note on the left, read first; the form on the right,
+   on the same content edges. The intro stays in view while the fields scroll
+   past it. Tablet and phone: the intro above the form. */
 .ef {
 	grid-template-columns: minmax(0, 1fr);
-	max-width: 820px;
-	margin-inline: auto;
-	gap: 32px;
+	gap: 28px;
 }
-.ef__intro { text-align: center; align-items: center; }
-/* Stacked layout: the heading no longer sticks, so it never rides over the form. */
-.ef__intro { position: static; top: auto; display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 1025px) {
+	.ef {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: clamp(28px, 4vw, 72px);
+	}
+}
+.ef__intro {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	text-align: left;
+}
+@media (max-width: 1024px) {
+	.ef__intro { position: static; top: auto; }
+}
 
 /* The note belongs to the heading: a tight gap, no stacked margins. */
-.ef__intro { gap: 8px; }
 .ef__intro .h3, .ef__intro .ef__note { margin: 0; }
-.ef__intro .h3 { line-height: 1.1; }
+.ef__intro .h3 { line-height: 1.1; text-wrap: balance; }
+.ef__intro .ef__note { padding-top: 4px; max-width: 34em; }
 
 /* Space above the form's reply comes from the form's gap. */
 .consult-form form {
@@ -264,7 +277,6 @@ textarea.form-control {
 /* Phone: the intro reads left like the fields under it, and the send button
    spans the column so it is easy to hit with a thumb. */
 @media (max-width: 760px) {
-	.ef__intro { text-align: left; align-items: flex-start; }
 	.consult-form .wpcf7-submit,
 	.consult-form .form-actions .btn { width: 100%; justify-content: center; }
 }

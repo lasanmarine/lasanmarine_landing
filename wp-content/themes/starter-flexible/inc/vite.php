@@ -331,26 +331,26 @@ function starter_flexible_vite_island_preloads( string $dist_dir, array $slugs )
 }
 
 function starter_flexible_vite_enqueue_editor_styles(): void {
-	$theme_dir = defined( 'STARTER_FLEXIBLE_THEME_DIR' ) ? STARTER_FLEXIBLE_THEME_DIR : get_stylesheet_directory();
-	$theme_uri = defined( 'STARTER_FLEXIBLE_THEME_URI' ) ? STARTER_FLEXIBLE_THEME_URI : get_stylesheet_directory_uri();
-	$dist_dir  = $theme_dir . STARTER_FLEXIBLE_VITE_DIST_DIR;
+	// The built CSS reaches the editor as editor styles (see
+	// starter_flexible_vite_editor_styles() below), never as a stylesheet of
+	// the admin page itself: its base layer (Tailwind's reset of buttons and
+	// borders, the site font on body) would restyle WordPress's own panels,
+	// tabs and buttons around the canvas.
+}
 
+/**
+ * The built CSS as editor styles: WordPress puts them inside the editor
+ * canvas only, with every selector scoped to `.editor-styles-wrapper`.
+ */
+function starter_flexible_vite_editor_styles(): void {
+	$theme_dir = defined( 'STARTER_FLEXIBLE_THEME_DIR' ) ? STARTER_FLEXIBLE_THEME_DIR : get_stylesheet_directory();
+	$dist_dir  = $theme_dir . STARTER_FLEXIBLE_VITE_DIST_DIR;
 	if ( ! is_dir( $dist_dir ) ) {
 		return;
 	}
-
 	$css_files = starter_flexible_find_files_recursive( $dist_dir, array( 'css' ) );
 	sort( $css_files );
-
-	foreach ( $css_files as $index => $absolute_path ) {
-		$relative_path = str_replace( $theme_dir, '', $absolute_path );
-		$handle        = 'starter-flexible-editor-css' . ( $index ? '-' . $index : '' );
-
-		wp_enqueue_style(
-			$handle,
-			$theme_uri . $relative_path,
-			array(),
-			starter_flexible_file_version( $absolute_path )
-		);
-	}
+	add_theme_support( 'editor-styles' );
+	add_editor_style( array_map( static fn( $path ) => ltrim( str_replace( $theme_dir, '', $path ), '/' ), $css_files ) );
 }
+add_action( 'after_setup_theme', 'starter_flexible_vite_editor_styles', 20 );

@@ -12,9 +12,8 @@
  *   dataLayer, so the theme's events (fe/src/lib/analytics.js) are kept and
  *   sent once the tag loads.
  * - Stylesheets nothing on the first screen depends on load without blocking
- *   the first paint: WP Accessibility's helpers (the toolbar is styled by the
- *   theme) and Complianz's placeholder styles for blocked embeds (the map in
- *   the footer). The banner's own stylesheet stays render-blocking, so the
+ *   the first paint: Complianz's placeholder styles for blocked embeds (the
+ *   map in the footer). The banner's own stylesheet stays render-blocking, so the
  *   banner never shows unstyled.
  *
  * @package Starter_Flexible
@@ -54,7 +53,7 @@ add_filter(
 add_filter(
 	'style_loader_tag',
 	static function ( $html, $handle ) {
-		if ( ! in_array( $handle, array( 'wpa-style', 'cmplz-general' ), true ) || is_admin() ) {
+		if ( ! in_array( $handle, array( 'cmplz-general' ), true ) || is_admin() ) {
 			return $html;
 		}
 		$async = (string) preg_replace( "/media=(['\"])[^'\"]*\\1/", "media='print' onload=\"this.media='all';this.onload=null\"", (string) $html, 1 );

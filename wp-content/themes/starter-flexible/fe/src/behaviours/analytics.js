@@ -3,7 +3,6 @@
 //   scroll_depth   { percent: 25|50|75|100 }
 //   section_view   { section: 'service-architecture', index }
 //   cta_click      { label, type, href, section }
-//   onpage_nav     { label, source: 'hero_card'|'sticky_bar' }
 import { viewport } from '../lib/stores/viewport.svelte.js';
 import { track, blockName } from '../lib/analytics';
 import { on, cleanupAll } from '../lib/dom';
@@ -66,9 +65,7 @@ export default function analytics() {
 			const a = e.target.closest?.('a, button');
 			if (!a) return;
 			const label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80);
-			if (a.matches('.onpage__link')) {
-				track('onpage_nav', { label, source: 'sticky_bar' });
-			} else if (a.matches('[data-cta], .btn, .hdr__cta, .link')) {
+			if (a.matches('[data-cta], .btn, .hdr__cta, .link')) {
 				track('cta_click', {
 					label,
 					type: a.dataset.cta || 'link',
