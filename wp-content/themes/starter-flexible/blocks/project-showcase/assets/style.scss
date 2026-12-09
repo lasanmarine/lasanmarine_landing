@@ -141,15 +141,32 @@ a.ps__card:hover {
 	margin-top: auto;
 	padding-top: 8px;
 	color: var(--mute);
-	font-size: 13px;
+	font-size: 14px;
 }
+/* "Xem dự án": a real button, the same outlined pill as "Xem tất cả dự án"
+   beside the stack; it fills navy while the card is pointed at. */
 .ps__more {
 	display: inline-flex;
+	flex: none;
 	align-items: center;
-	gap: 6px;
-	color: var(--marine);
-	font-weight: 500;
+	gap: 8px;
+	min-height: 46px;
+	padding: 0 20px;
+	border: 1px solid var(--line);
+	border-radius: var(--r-pill);
+	background: var(--paper);
+	color: var(--navy);
+	font-family: var(--display);
+	font-size: 15px;
+	font-weight: 600;
 	white-space: nowrap;
+	transition: background 220ms var(--ease), border-color 220ms var(--ease), color 220ms var(--ease);
+}
+a.ps__card:hover .ps__more,
+a.ps__card:focus-visible .ps__more {
+	border-color: var(--navy);
+	background: var(--navy);
+	color: #fff;
 }
 
 
