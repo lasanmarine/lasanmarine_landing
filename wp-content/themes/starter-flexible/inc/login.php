@@ -3,7 +3,7 @@
  * The login screen (wp-login.php) in the site's own look.
  *
  * A split screen: the home page's photograph of the yard on the left, under
- * a navy wash, with a small engineering caption; the form on plain white on
+ * a navy wash; the form on plain white on
  * the right. No floating card, no glow, no pill buttons: hairlines, square
  * corners and one solid navy button. Phones get the form alone.
  *
@@ -28,7 +28,7 @@ add_filter(
 		if ( 'login' !== $action ) {
 			return $message;
 		}
-		return '<div class="lm-login-head"><p class="lm-login-kicker">Lasan Marine · CMS</p><h2 class="lm-login-title">Đăng nhập quản trị</h2></div>' . $message;
+		return '<div class="lm-login-head"><h2 class="lm-login-title">Đăng nhập quản trị</h2></div>' . $message;
 	}
 );
 
@@ -95,23 +95,6 @@ body.login::before {
 		{$photo_css}
 		var(--lm-navy);
 }
-/* The caption, set like a title block on a drawing. */
-body.login::after {
-	content: 'LASAN MARINE  —  Thiết kế tàu & phần mềm hàng hải\A Nha Trang, Khánh Hòa';
-	white-space: pre;
-	position: fixed;
-	left: 48px;
-	bottom: 44px;
-	padding: 14px 0 0;
-	border-top: 1px solid rgba(255, 255, 255, 0.45);
-	color: rgba(255, 255, 255, 0.86);
-	font-family: 'Manrope Variable', sans-serif;
-	font-size: 12.5px;
-	font-weight: 600;
-	letter-spacing: 0.06em;
-	line-height: 1.9;
-}
-
 /* --- the form column ----------------------------------------------------- */
 #login {
 	box-sizing: border-box;
@@ -128,21 +111,13 @@ body.login::after {
 #login > * { width: 100%; max-width: 380px; }
 .login h1 { text-align: left; }
 .login h1 a {
-	width: 168px;
-	height: 26px;
-	margin: 0 0 40px;
+	width: 280px;
+	max-width: 100%;
+	height: 44px;
+	margin: 0 0 44px;
 	background: url('{$logo}') left center / contain no-repeat;
 }
 .lm-login-head { margin: 0 0 24px; }
-.lm-login-kicker {
-	margin: 0 0 8px;
-	color: var(--lm-marine);
-	font-family: 'Manrope Variable', sans-serif;
-	font-size: 12px;
-	font-weight: 700;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-}
 .lm-login-title {
 	margin: 0;
 	color: var(--lm-navy);
