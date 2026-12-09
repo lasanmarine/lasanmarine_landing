@@ -89,34 +89,61 @@
 	background: rgba(11, 27, 76, 0.12);
 }
 .ftr__specs .spec__value {
-	/* Every value at one size — a long address wraps rather than shrinks. */
-	@apply flex flex-wrap items-center justify-start text-navy;
-	gap: 8px 10px;
+	/* Every value at one size — a long address wraps rather than shrinks, and
+	   its copy icon stays beside the first line instead of dropping below. */
+	@apply flex items-start justify-start text-navy;
+	gap: 6px;
 	font-size: clamp(16px, 1.3vw, 19px);
 	line-height: 1.4;
+}
+/* Phones: every row the same way — the label above, the value under it. */
+@media (max-width: 520px) {
+	.ftr__specs .spec__label {
+		flex: 1 0 100%;
+	}
 }
 .ftr__specs a.spec__value:hover {
 	@apply text-marine-bright;
 }
 
+/* Copy: an icon after each value, quiet until pointed at; a tick for a
+   moment once the value is on the clipboard. */
 .ftr__copy {
-	@apply inline-flex cursor-pointer items-center bg-none font-display font-semibold;
-	gap: 6px;
-	padding: 5px 11px;
-	border: 1px solid rgba(11, 27, 76, 0.22);
-	border-radius: var(--r-sm);
-	color: rgba(83, 97, 115, 0.9);
-	font-size: 11.5px;
-	letter-spacing: 0.08em;
+	@apply inline-grid cursor-pointer place-items-center border-0 bg-transparent;
+	width: 30px;
+	height: 30px;
+	flex: none;
+	margin-top: -3px;
+	padding: 0;
+	border-radius: 8px;
+	color: var(--mute);
 	transition:
-		border-color 200ms ease,
-		color 200ms ease;
+		background 180ms ease,
+		color 180ms ease;
 }
-.ftr__copy:hover {
-	@apply border-marine text-marine-bright;
+.ftr__copy:hover,
+.ftr__copy:focus-visible {
+	background: var(--surface);
+	color: var(--marine);
+}
+.ftr__copy-icon {
+	grid-area: 1 / 1;
+}
+.ftr__copy-icon--done,
+.ftr__copy[data-state='done'] .ftr__copy-icon:not(.ftr__copy-icon--done) {
+	display: none;
+}
+.ftr__copy[data-state='done'] .ftr__copy-icon--done {
+	display: block;
 }
 .ftr__copy[data-state='done'] {
-	@apply border-marine text-marine-bright;
+	color: var(--marine);
+}
+.ftr__specs .spec__value a {
+	color: inherit;
+}
+.ftr__specs .spec__value a:hover {
+	@apply text-marine;
 }
 
 .ftr__bank {
@@ -387,17 +414,6 @@ body:has(.block-stream > .lasanmarine-contact-statement:last-child) .ftr {
 .ftr__top:hover,
 .lang--footer .lang__item:hover {
 	@apply text-marine;
-}
-.ftr__copy {
-	border-color: var(--line);
-	border-radius: var(--r-pill);
-	background: var(--paper);
-	color: var(--steel);
-}
-.ftr__copy:hover,
-.ftr__copy[data-state='done'] {
-	@apply text-marine;
-	border-color: var(--marine);
 }
 .ftr__map {
 	border-color: var(--line);

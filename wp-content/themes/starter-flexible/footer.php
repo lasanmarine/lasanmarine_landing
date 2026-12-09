@@ -99,13 +99,33 @@ for ( $i = 0; $i < $wave_lines; $i++ ) {
 					<div class="ftr__details">
 						<p class="ftr__group-title"><?php echo esc_html( $is_english ? 'Company details' : 'Thông tin doanh nghiệp' ); ?></p>
 
+						<?php
+						/*
+						 * One small copy button per row: an icon only (the label is for
+						 * screen readers and turns into "copied" for a moment).
+						 */
+						$ftr_copy = static function ( string $value, string $what ) use ( $is_english ): string {
+							if ( '' === trim( $value ) ) {
+								return '';
+							}
+							$label = $is_english ? 'Copy ' . $what : 'Chép ' . $what;
+							return sprintf(
+								'<button type="button" class="ftr__copy" data-copy="%1$s" data-copied="%2$s" title="%3$s" aria-label="%3$s">%4$s%5$s<span class="sr-only" data-copy-label>%3$s</span></button>',
+								esc_attr( $value ),
+								esc_attr( $is_english ? 'Copied' : 'Đã chép' ),
+								esc_attr( $label ),
+								starter_flexible_icon( 'copy', 16, 'ftr__copy-icon' ),
+								starter_flexible_icon( 'check', 16, 'ftr__copy-icon ftr__copy-icon--done' )
+							);
+						};
+						?>
 						<?php /* The same ruled label–leader–value rows the Contact Statement uses. */ ?>
 						<div class="ftr__specs" data-reveal-stagger>
 							<?php if ( '' !== $legal_name ) : ?>
 								<div class="spec">
 									<span class="spec__label"><?php echo esc_html( $is_english ? 'Company' : 'Tên công ty' ); ?></span>
 									<span class="spec__leader"></span>
-									<span class="spec__value"><?php echo esc_html( $legal_name ); ?></span>
+									<span class="spec__value"><?php echo esc_html( $legal_name ); ?><?php echo $ftr_copy( $legal_name, $is_english ? 'company name' : 'tên công ty' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</div>
 							<?php endif; ?>
 
@@ -115,16 +135,7 @@ for ( $i = 0; $i < $wave_lines; $i++ ) {
 									<span class="spec__leader"></span>
 									<span class="spec__value">
 										<?php echo esc_html( $tax_code ); ?>
-										<button
-											type="button"
-											class="ftr__copy"
-											data-copy="<?php echo esc_attr( $tax_code ); ?>"
-											data-copied="<?php echo esc_attr( $is_english ? 'Copied' : 'Đã chép' ); ?>"
-											aria-label="<?php echo esc_attr( sprintf( /* translators: %s: tax code. */ __( 'Chép mã số thuế %s', 'starter-flexible' ), $tax_code ) ); ?>"
-										>
-											<?php echo starter_flexible_icon( 'file', 14 ); // phpcs:ignore ?>
-											<span data-copy-label><?php echo esc_html( $is_english ? 'Copy' : 'Chép' ); ?></span>
-										</button>
+										<?php echo $ftr_copy( $tax_code, $is_english ? 'tax ID' : 'mã số thuế' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 									</span>
 								</div>
 							<?php endif; ?>
@@ -133,7 +144,7 @@ for ( $i = 0; $i < $wave_lines; $i++ ) {
 								<div class="spec">
 									<span class="spec__label"><?php echo esc_html( $is_english ? 'Address' : 'Địa chỉ' ); ?></span>
 									<span class="spec__leader"></span>
-									<span class="spec__value"><?php echo esc_html( $address ); ?></span>
+									<span class="spec__value"><?php echo esc_html( $address ); ?><?php echo $ftr_copy( $address, $is_english ? 'address' : 'địa chỉ' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</div>
 							<?php endif; ?>
 
@@ -141,7 +152,7 @@ for ( $i = 0; $i < $wave_lines; $i++ ) {
 								<div class="spec">
 									<span class="spec__label"><?php echo esc_html( $is_english ? 'Phone' : 'Điện thoại' ); ?></span>
 									<span class="spec__leader"></span>
-									<a class="spec__value" href="tel:<?php echo esc_attr( preg_replace( '/\s/', '', $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a>
+									<span class="spec__value"><a href="tel:<?php echo esc_attr( preg_replace( '/\s/', '', $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a><?php echo $ftr_copy( $phone, $is_english ? 'phone number' : 'số điện thoại' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</div>
 							<?php endif; ?>
 
@@ -149,7 +160,7 @@ for ( $i = 0; $i < $wave_lines; $i++ ) {
 								<div class="spec">
 									<span class="spec__label">Email</span>
 									<span class="spec__leader"></span>
-									<a class="spec__value" href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a>
+									<span class="spec__value"><a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a><?php echo $ftr_copy( $email, 'email' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</div>
 							<?php endif; ?>
 						</div>
@@ -163,34 +174,25 @@ for ( $i = 0; $i < $wave_lines; $i++ ) {
 								<div class="spec">
 									<span class="spec__label"><?php echo esc_html( $is_english ? 'Account holder' : 'Chủ tài khoản' ); ?></span>
 									<span class="spec__leader"></span>
-									<span class="spec__value"><?php echo esc_html( (string) ( $bank['holder'] ?? '' ) ); ?></span>
+									<span class="spec__value"><?php echo esc_html( (string) ( $bank['holder'] ?? '' ) ); ?><?php echo $ftr_copy( (string) ( $bank['holder'] ?? '' ), $is_english ? 'account holder' : 'tên chủ tài khoản' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</div>
 								<div class="spec">
 									<span class="spec__label"><?php echo esc_html( $is_english ? 'Account number' : 'Số tài khoản' ); ?></span>
 									<span class="spec__leader"></span>
 									<span class="spec__value">
 										<?php echo esc_html( (string) ( $bank['number'] ?? '' ) ); ?> (<?php echo esc_html( (string) ( $bank['currency'] ?? '' ) ); ?>)
-										<button
-											type="button"
-											class="ftr__copy"
-											data-copy="<?php echo esc_attr( (string) ( $bank['number'] ?? '' ) ); ?>"
-											data-copied="<?php echo esc_attr( $is_english ? 'Copied' : 'Đã chép' ); ?>"
-											aria-label="<?php echo esc_attr( sprintf( /* translators: %s: account number. */ __( 'Chép số tài khoản %s', 'starter-flexible' ), (string) ( $bank['number'] ?? '' ) ) ); ?>"
-										>
-											<?php echo starter_flexible_icon( 'file', 14 ); // phpcs:ignore ?>
-											<span data-copy-label><?php echo esc_html( $is_english ? 'Copy' : 'Chép' ); ?></span>
-										</button>
+										<?php echo $ftr_copy( (string) ( $bank['number'] ?? '' ), $is_english ? 'account number' : 'số tài khoản' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 									</span>
 								</div>
 								<div class="spec">
 									<span class="spec__label"><?php echo esc_html( $is_english ? 'Bank' : 'Ngân hàng' ); ?></span>
 									<span class="spec__leader"></span>
-									<span class="spec__value"><?php echo esc_html( (string) ( $bank['name'] ?? '' ) ); ?></span>
+									<span class="spec__value"><?php echo esc_html( (string) ( $bank['name'] ?? '' ) ); ?><?php echo $ftr_copy( (string) ( $bank['name'] ?? '' ), $is_english ? 'bank' : 'tên ngân hàng' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</div>
 								<div class="spec">
 									<span class="spec__label"><?php esc_html_e( 'Swift code', 'starter-flexible' ); ?></span>
 									<span class="spec__leader"></span>
-									<span class="spec__value"><?php echo esc_html( (string) ( $bank['swift'] ?? '' ) ); ?></span>
+									<span class="spec__value"><?php echo esc_html( (string) ( $bank['swift'] ?? '' ) ); ?><?php echo $ftr_copy( (string) ( $bank['swift'] ?? '' ), 'Swift code' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 								</div>
 							</div>
 						</div>
