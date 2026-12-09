@@ -75,7 +75,10 @@
 				}
 			},
 			"order": 0,
-			"date": "2026-09-07T09:39:33Z"
+			"date": "2026-09-07T09:39:33Z",
+			"seo": {
+				"keywords": "tàu cá vỏ gỗ, thiết kế tàu cá vỏ gỗ"
+			}
 		},
 		{
 			"slug": "tau-ca-vo-thep-na-95678-ts",
@@ -114,7 +117,10 @@
 				}
 			},
 			"order": 1,
-			"date": "2026-09-07T09:39:35Z"
+			"date": "2026-09-07T09:39:35Z",
+			"seo": {
+				"keywords": "tàu cá vỏ thép, thiết kế tàu cá vỏ thép"
+			}
 		},
 		{
 			"slug": "tau-ca-vo-thep-qna-91304-ts",
@@ -154,7 +160,10 @@
 				}
 			},
 			"order": 2,
-			"date": "2026-09-07T09:39:34Z"
+			"date": "2026-09-07T09:39:34Z",
+			"seo": {
+				"keywords": "tàu cá vỏ thép, thiết kế tàu cá vỏ thép"
+			}
 		},
 		{
 			"slug": "tau-ca-vo-thep-qna-91312-ts",
@@ -194,7 +203,10 @@
 				}
 			},
 			"order": 3,
-			"date": "2026-09-07T09:39:37Z"
+			"date": "2026-09-07T09:39:37Z",
+			"seo": {
+				"keywords": "tàu cá vỏ thép, thiết kế tàu cá vỏ thép"
+			}
 		},
 		{
 			"slug": "tau-hau-can-bv-99889-ts",
@@ -234,7 +246,10 @@
 				}
 			},
 			"order": 4,
-			"date": "2026-09-07T09:39:36Z"
+			"date": "2026-09-07T09:39:36Z",
+			"seo": {
+				"keywords": "tàu hậu cần thủy sản, thiết kế tàu hậu cần thủy sản"
+			}
 		},
 		{
 			"slug": "tau-hau-can-bt-98144-ts",
@@ -273,7 +288,10 @@
 				}
 			},
 			"order": 5,
-			"date": "2026-09-07T09:39:39Z"
+			"date": "2026-09-07T09:39:39Z",
+			"seo": {
+				"keywords": "tàu hậu cần thủy sản, thiết kế tàu hậu cần thủy sản"
+			}
 		},
 		{
 			"slug": "tau-ca-composite-bth-94111-ts",
@@ -312,7 +330,10 @@
 				}
 			},
 			"order": 6,
-			"date": "2026-09-07T09:39:38Z"
+			"date": "2026-09-07T09:39:38Z",
+			"seo": {
+				"keywords": "tàu cá vỏ composite, thiết kế tàu cá vỏ composite"
+			}
 		},
 		{
 			"slug": "tau-ca-composite-kh-95177-ts",
@@ -351,7 +372,10 @@
 				}
 			},
 			"order": 7,
-			"date": "2026-09-07T09:39:41Z"
+			"date": "2026-09-07T09:39:41Z",
+			"seo": {
+				"keywords": "tàu cá vỏ composite, thiết kế tàu cá vỏ composite"
+			}
 		},
 		{
 			"slug": "cano-lam-hai",
@@ -392,7 +416,10 @@
 				}
 			},
 			"order": 8,
-			"date": "2026-09-07T09:39:40Z"
+			"date": "2026-09-07T09:39:40Z",
+			"seo": {
+				"keywords": "cano chở khách, thiết kế cano chở khách"
+			}
 		},
 		{
 			"slug": "cano-clc-02",
@@ -430,7 +457,10 @@
 				}
 			},
 			"order": 9,
-			"date": "2026-09-07T09:39:42Z"
+			"date": "2026-09-07T09:39:42Z",
+			"seo": {
+				"keywords": "cano chở khách, thiết kế cano chở khách"
+			}
 		}
 	]
 }

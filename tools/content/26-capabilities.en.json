@@ -6,7 +6,8 @@
 	"translation_of": "capabilities",
 	"seo": {
 		"title": "Naval Architecture & Software Services | Lasan Marine Co., Ltd.",
-		"description": "Ship design experience, marine research work and custom software capabilities across vessel design, simulation, measurement and digital systems."
+		"description": "Ship design experience, marine research work and custom software capabilities across vessel design, simulation, measurement and digital systems.",
+		"keywords": "naval architecture, ship design, Lasan Marine"
 	},
 	"blocks": [
 		{
@@ -22,7 +23,7 @@
 		{
 			"type": "capability-matrix",
 			"fields": {
-				"heading": "Three core capabilities",
+				"heading": "Three core capabilities of Lasan Marine",
 				"items": [
 					{
 						"index": "01",

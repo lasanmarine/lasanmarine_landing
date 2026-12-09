@@ -182,7 +182,7 @@ while ( have_posts() ) :
 		<div class="container project-single__overview">
 			<div class="project-single__rail">
 				<div class="project-single__body">
-					<h2 class="project-single__h"><?php esc_html_e( 'Tổng quan dự án', 'starter-flexible' ); ?></h2>
+					<h2 class="project-single__h"><?php echo esc_html( starter_flexible_project_heading( __( 'Tổng quan dự án', 'starter-flexible' ) ) ); ?></h2>
 					<?php if ( '' !== $body ) : ?>
 						<div class="prose"><?php the_content(); ?></div>
 					<?php elseif ( has_excerpt() ) : ?>
@@ -239,7 +239,7 @@ while ( have_posts() ) :
 
 			<?php if ( $specs ) : ?>
 				<section class="project-single__specs" aria-labelledby="project-specs-title">
-					<h2 class="project-single__h" id="project-specs-title"><?php esc_html_e( 'Thông số kỹ thuật', 'starter-flexible' ); ?></h2>
+					<h2 class="project-single__h" id="project-specs-title"><?php echo esc_html( starter_flexible_project_heading( __( 'Thông số kỹ thuật', 'starter-flexible' ) ) ); ?></h2>
 					<dl class="mesh project-single__spec-grid">
 						<?php foreach ( $specs as $row ) : ?>
 							<div>

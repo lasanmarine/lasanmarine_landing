@@ -7,7 +7,8 @@
 	"parent": "tools_en",
 	"seo": {
 		"title": "Propeller Shaft Diameter Calculator | Lasan Marine Co., Ltd.",
-		"description": "Estimate propeller shaft diameter from power, shaft speed and material inputs. Use the Lasan Marine tool to prepare data for a more detailed technical review."
+		"description": "Estimate propeller shaft diameter from power, shaft speed and material inputs. Use the Lasan Marine tool to prepare data for a more detailed technical review.",
+		"keywords": "propeller shaft diameter, shaft diameter"
 	},
 	"blocks": [
 		{

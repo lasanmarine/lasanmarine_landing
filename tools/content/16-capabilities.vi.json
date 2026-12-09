@@ -5,7 +5,8 @@
 	"lang": "vi",
 	"seo": {
 		"title": "Năng lực thiết kế tàu & phần mềm | Công ty TNHH Lasan Marine",
-		"description": "Lasan Marine tập trung vào thiết kế tàu và phát triển thêm hai hướng dịch vụ là nghiên cứu và phát triển (R&D) cùng phần mềm."
+		"description": "Lasan Marine tập trung vào thiết kế tàu và phát triển thêm hai hướng dịch vụ là nghiên cứu và phát triển (R&D) cùng phần mềm.",
+		"keywords": "năng lực thiết kế tàu, thiết kế tàu, Lasan Marine"
 	},
 	"blocks": [
 		{
@@ -21,7 +22,7 @@
 		{
 			"type": "capability-matrix",
 			"fields": {
-				"heading": "Ba nhóm năng lực chính",
+				"heading": "Ba nhóm năng lực chính của Lasan Marine",
 				"items": [
 					{
 						"index": "01",

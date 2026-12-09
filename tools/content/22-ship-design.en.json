@@ -7,7 +7,8 @@
 	"parent": "capabilities_en",
 	"seo": {
 		"title": "Ship Design Outsourcing from Vietnam | Lasan Marine Co., Ltd.",
-		"description": "Ship design outsourcing to Vietnam: concept, basic and detail design of fishing vessels, passenger boats and small craft, calculations and approval drawings."
+		"description": "Ship design outsourcing to Vietnam: concept, basic and detail design of fishing vessels, passenger boats and small craft, calculations and approval drawings.",
+		"keywords": "ship design outsourcing, ship design, naval architecture"
 	},
 	"blocks": [
 		{
@@ -251,7 +252,7 @@
 		{
 			"type": "project-showcase",
 			"fields": {
-				"heading": "Featured design projects",
+				"heading": "Featured ship design projects",
 				"intro": "",
 				"view_all": {
 					"label": "See all projects",

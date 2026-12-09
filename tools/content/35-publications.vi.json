@@ -6,13 +6,14 @@
 	"parent": "service_rnd",
 	"seo": {
 		"title": "Công trình nghiên cứu tàu thủy | Công ty TNHH Lasan Marine",
-		"description": "Các bài báo khoa học về mô phỏng dòng chảy quanh thân tàu, chân vịt và bánh lái, xâm thực và kết cấu tàu cá do đội ngũ Lasan Marine công bố."
+		"description": "Các công trình nghiên cứu tàu thủy đã công bố của đội ngũ Lasan Marine: mô phỏng dòng chảy quanh thân tàu, chân vịt và bánh lái, xâm thực và kết cấu tàu cá.",
+		"keywords": "công trình nghiên cứu tàu thủy, nghiên cứu tàu thủy, mô phỏng CFD"
 	},
 	"blocks": [
 		{
 			"type": "page-hero",
 			"fields": {
-				"headline": "Công trình đã công bố",
+				"headline": "Công trình nghiên cứu tàu thủy đã công bố",
 				"heading_level": "h1",
 				"lead": "Toàn bộ bài báo, báo cáo và chương sách của đội ngũ Lasan Marine, ưu tiên các nghiên cứu về tàu thủy.",
 				"height": 320,
@@ -22,7 +23,7 @@
 		{
 			"type": "document-center",
 			"fields": {
-				"heading": "Danh sách công trình",
+				"heading": "Danh sách công trình nghiên cứu tàu thủy",
 				"view_all": {
 					"label": "Về trang R&D",
 					"page": "service_rnd"

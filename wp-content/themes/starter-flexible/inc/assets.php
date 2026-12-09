@@ -116,7 +116,7 @@ function starter_flexible_enqueue_targeted_admin_editor_scripts( WP_Screen $scre
 	$dist_dir  = $theme_dir . STARTER_FLEXIBLE_VITE_DIST_DIR;
 
 	$scripts = array(
-		'starter-flexible-admin-vendor' => $dist_dir . '/vendor.js',
+		'starter-flexible-admin-vendor' => starter_flexible_vite_chunk( $dist_dir, 'vendor' ),
 		'starter-flexible-admin-app'    => $dist_dir . '/app.js',
 	);
 

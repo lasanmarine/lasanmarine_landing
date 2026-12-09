@@ -7,7 +7,8 @@
 	"template": "page-app.php",
 	"seo": {
 		"title": "Mô phỏng xếp dỡ tàu container | Công ty TNHH Lasan Marine",
-		"description": "Mô phỏng 3D xếp dỡ container miễn phí: xem ảnh hưởng của từng container đến mớn nước, trim, góc nghiêng, GM, đường cong GZ và sức bền dọc."
+		"description": "Mô phỏng 3D xếp dỡ container miễn phí: xem ảnh hưởng của từng container đến mớn nước, trim, góc nghiêng, GM, đường cong GZ và sức bền dọc.",
+		"keywords": "mô phỏng xếp dỡ container, tàu container"
 	},
 	"blocks": [
 		{

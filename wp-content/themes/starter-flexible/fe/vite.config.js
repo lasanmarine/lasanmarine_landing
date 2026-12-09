@@ -79,16 +79,21 @@ export default defineConfig({
 					const block = chunk.name.match(/^blocks\/([^/]+)\//);
 					return block ? `blocks/${block[1]}/assets/style.js` : '[name].js';
 				},
-				// Islands keep a path PHP can map back to a block slug:
-				//   blocks/{slug}/assets/island.svelte → dist/blocks/{slug}/assets/island.js
-				//   src/islands/{Name}.svelte          → dist/islands/{Name}.js
+				// Every chunk name carries a content hash. app.js (loaded with
+				// ?ver=) imports its chunks by plain relative URL, so a chunk with
+				// a fixed name (core.js) could be answered from a cache — the CDN's
+				// or the browser's — with the previous build's file, and the two
+				// builds' exports do not match. PHP finds the files through Vite's
+				// manifest, keyed by source path:
+				//   blocks/{slug}/assets/island.svelte → dist/blocks/{slug}/assets/island-[hash].js
+				//   src/islands/{Name}.svelte          → dist/islands/{Name}-[hash].js
 				chunkFileNames: (chunk) => {
 					const src = relToTheme(chunk.facadeModuleId);
 					const block = src.match(/^blocks\/([^/]+)\/assets\/island\.svelte$/);
-					if (block) return `blocks/${block[1]}/assets/island.js`;
+					if (block) return `blocks/${block[1]}/assets/island-[hash].js`;
 					const site = src.match(/^fe\/src\/islands\/([^/]+)\.svelte$/);
-					if (site) return `islands/${site[1]}.js`;
-					if (chunk.name === 'vendor' || chunk.name === 'core') return `${chunk.name}.js`;
+					if (site) return `islands/${site[1]}-[hash].js`;
+					if (chunk.name === 'vendor' || chunk.name === 'core') return `${chunk.name}-[hash].js`;
 					return 'chunks/[name]-[hash].js';
 				},
 				assetFileNames: (asset) => {

@@ -6,13 +6,14 @@
 	"translation_of": "projects",
 	"seo": {
 		"title": "Ship Design Projects | Lasan Marine Co., Ltd.",
-		"description": "Explore selected vessel-design work across different vessel types, hull materials, dimensions and power ranges."
+		"description": "Selected ship design projects by Lasan Marine across vessel types, hull materials, dimensions and power ranges.",
+		"keywords": "ship design projects, ship design, Lasan Marine"
 	},
 	"blocks": [
 		{
 			"type": "page-hero",
 			"fields": {
-				"headline": "Our completed projects show the scope of work we take on",
+				"headline": "Our ship design projects show the scope of work we take on",
 				"heading_level": "h1",
 				"lead": "The portfolio below covers the vessel types, hull materials and size ranges we have designed or documented. Projects similar to your needs give a clearer picture of our relevant experience.",
 				"height": 420,
@@ -49,7 +50,7 @@
 		{
 			"type": "contact-statement",
 			"fields": {
-				"heading": "<p>Every new project has its own requirements</p>",
+				"heading": "<p>Every new ship design project has its own requirements</p>",
 				"description": "Send us the vessel type, hull material, expected dimensions or function. Drawing on our completed projects, we will discuss what we can take on and the issues to watch.",
 				"phone": "0834 310 781",
 				"email": "hello@lasanmarine.com",

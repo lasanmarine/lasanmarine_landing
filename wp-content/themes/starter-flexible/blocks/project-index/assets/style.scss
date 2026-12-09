@@ -11,9 +11,9 @@
 }
 .pi__filter {
 	@apply cursor-pointer border border-line-soft bg-surface font-display font-semibold text-steel;
-	padding: 9px 18px;
+	padding: 11px 20px;
 	border-radius: var(--r-pill);
-	font-size: 13.5px;
+	font-size: 15px;
 	transition:
 		border-color 260ms var(--ease),
 		background 260ms var(--ease),

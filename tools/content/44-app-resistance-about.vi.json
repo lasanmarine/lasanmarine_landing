@@ -6,7 +6,8 @@
 	"parent": "app_resistance",
 	"seo": {
 		"title": "Hướng dẫn mô phỏng sức cản tàu | Công ty TNHH Lasan Marine",
-		"description": "Cách dùng công cụ mô phỏng sức cản và công suất tàu cao tốc cỡ nhỏ: dữ liệu cần nhập, phương pháp Savitsky và Holtrop–Mennen, cách đọc PE, PB, % MCR."
+		"description": "Cách dùng công cụ mô phỏng sức cản và công suất tàu cao tốc cỡ nhỏ: dữ liệu cần nhập, phương pháp Savitsky và Holtrop–Mennen, cách đọc PE, PB, % MCR.",
+		"keywords": "mô phỏng sức cản, sức cản tàu, công suất tàu"
 	},
 	"blocks": [
 		{
@@ -31,7 +32,7 @@
 			"type": "rich-text",
 			"fields": {
 				"heading": "",
-				"content": "<h2>Phương pháp tính</h2>\n<ul><li><strong>Canô lướt – Savitsky (1964)</strong>: cân bằng lực và mô men với góc trục đẩy, ma sát ITTC-57, sức cản tia nước (Savitsky–DeLorme–Datla 2007), gió và phần phụ.</li>\n<li><strong>Tàu khách cỡ nhỏ – Holtrop–Mennen</strong>: R<sub>F</sub>(1+k<sub>1</sub>), sức cản sóng, đuôi transom, hệ số tương quan, phần phụ và gió.</li>\n<li>Chế độ chạy theo số Froude thể tích Fn<sub>∇</sub> (lượn sóng, bán lướt, lướt); nước biển hoặc nước ngọt.</li>\n</ul><h2>Kết quả</h2>\n<ul><li>Đồ thị sức cản và công suất theo vận tốc, phân tách thành phần sức cản, sơ đồ lực trên thân lướt.</li>\n<li>Kiểm tra phạm vi áp dụng của phương pháp và giới hạn porpoising.</li>\n<li>Xuất báo cáo Word và Excel; giao diện tiếng Việt và tiếng Anh.</li>\n</ul><p>\nKết quả dùng để ước tính sơ bộ công suất máy chính; thiết kế chính thức cần tính toán đầy đủ –<br><a href=\"/nang-luc/thiet-ke-tau/\">dịch vụ thiết kế tàu của Lasan Marine</a>.\n</p>\n<p>\nXem thêm: <a href=\"/cong-cu/mo-phong-on-dinh-tau/\">mô phỏng ổn định tàu</a> ·<br><a href=\"/cong-cu/chuyen-doi-cong-suat/\">chuyển đổi công suất kW, HP, PS</a> ·<br><a href=\"/cong-cu/\">các công cụ tính toán khác</a></p>",
+				"content": "<h2>Phương pháp tính sức cản tàu</h2>\n<ul><li><strong>Canô lướt – Savitsky (1964)</strong>: cân bằng lực và mô men với góc trục đẩy, ma sát ITTC-57, sức cản tia nước (Savitsky–DeLorme–Datla 2007), gió và phần phụ.</li>\n<li><strong>Tàu khách cỡ nhỏ – Holtrop–Mennen</strong>: R<sub>F</sub>(1+k<sub>1</sub>), sức cản sóng, đuôi transom, hệ số tương quan, phần phụ và gió.</li>\n<li>Chế độ chạy theo số Froude thể tích Fn<sub>∇</sub> (lượn sóng, bán lướt, lướt); nước biển hoặc nước ngọt.</li>\n</ul><h2>Kết quả</h2>\n<ul><li>Đồ thị sức cản và công suất theo vận tốc, phân tách thành phần sức cản, sơ đồ lực trên thân lướt.</li>\n<li>Kiểm tra phạm vi áp dụng của phương pháp và giới hạn porpoising.</li>\n<li>Xuất báo cáo Word và Excel; giao diện tiếng Việt và tiếng Anh.</li>\n</ul><p>\nKết quả dùng để ước tính sơ bộ công suất máy chính; thiết kế chính thức cần tính toán đầy đủ –<br><a href=\"/nang-luc/thiet-ke-tau/\">dịch vụ thiết kế tàu của Lasan Marine</a>.\n</p>\n<p>\nXem thêm: <a href=\"/cong-cu/mo-phong-on-dinh-tau/\">mô phỏng ổn định tàu</a> ·<br><a href=\"/cong-cu/chuyen-doi-cong-suat/\">chuyển đổi công suất kW, HP, PS</a> ·<br><a href=\"/cong-cu/\">các công cụ tính toán khác</a></p>",
 				"align": "left",
 				"width": "narrow",
 				"custom_class": ""

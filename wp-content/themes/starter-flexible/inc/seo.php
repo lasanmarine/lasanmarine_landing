@@ -221,6 +221,26 @@ function starter_flexible_project_seo(): ?array {
 	return $cache = array( 'title' => $title, 'description' => $description ); // phpcs:ignore Squiz.PHP.DisallowMultipleAssignments
 }
 
+/**
+ * A project section heading that names the vessel, so the page's headings
+ * carry what it is about: "Thông số kỹ thuật tàu cá vỏ thép NA-95678-TS",
+ * "Specifications: Steel fishing vessel NA-95678-TS".
+ */
+function starter_flexible_project_heading( string $label ): string {
+	$name = wp_strip_all_tags( get_the_title() );
+	if ( '' === $name ) {
+		return $label;
+	}
+	if ( starter_flexible_seo_is_english() ) {
+		return $label . ': ' . $name;
+	}
+	// A common noun in mid-sentence ("tàu cá…"); a code-first name stays as is.
+	$first = mb_substr( $name, 0, 1 );
+	$rest  = mb_substr( $name, 1 );
+	$lower = ( mb_strtoupper( mb_substr( $rest, 0, 1 ) ) !== mb_substr( $rest, 0, 1 ) ) ? mb_strtolower( $first ) . $rest : $name;
+	return $label . ' ' . $lower;
+}
+
 // SEOPress: the project's own text when no SEO title or description was written.
 add_filter(
 	'seopress_titles_title',

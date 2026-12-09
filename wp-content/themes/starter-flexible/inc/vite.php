@@ -281,13 +281,33 @@ function starter_flexible_vite_enqueue_prod_assets_from_dist( string $dist_dir )
 }
 
 /**
- * The JS files a page's islands will import: vendor.js, then for every used
+ * The JS files a page's islands will import: the vendor chunk, then for every used
  * block with an island its chunk and that chunk's own imports, read from
  * Vite's manifest.
  *
  * @param array<int, string> $slugs Block slugs on the page.
  * @return array<int, string> Absolute paths.
  */
+/**
+ * A shared chunk's built file (its name carries a content hash), from
+ * Vite's manifest: 'vendor' → …/dist/vendor-AbC123.js. Empty when absent.
+ */
+function starter_flexible_vite_chunk( string $dist_dir, string $name ): string {
+	static $files = array();
+	if ( isset( $files[ $name ] ) ) {
+		return $files[ $name ];
+	}
+	$files[ $name ] = '';
+	$manifest = is_file( $dist_dir . '/.vite/manifest.json' ) ? json_decode( (string) file_get_contents( $dist_dir . '/.vite/manifest.json' ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local build file.
+	foreach ( (array) $manifest as $entry ) {
+		if ( ( $entry['name'] ?? '' ) === $name && empty( $entry['isEntry'] ) && ! empty( $entry['file'] ) && is_file( $dist_dir . '/' . $entry['file'] ) ) {
+			$files[ $name ] = $dist_dir . '/' . $entry['file'];
+			break;
+		}
+	}
+	return $files[ $name ];
+}
+
 function starter_flexible_vite_island_preloads( string $dist_dir, array $slugs ): array {
 	$manifest_file = $dist_dir . '/.vite/manifest.json';
 	if ( ! is_file( $manifest_file ) ) {
@@ -323,8 +343,9 @@ function starter_flexible_vite_island_preloads( string $dist_dir, array $slugs )
 	if ( ! $files ) {
 		return array();
 	}
-	if ( is_file( $dist_dir . '/vendor.js' ) ) {
-		$files = array( $dist_dir . '/vendor.js' => true ) + $files;
+	$vendor = starter_flexible_vite_chunk( $dist_dir, 'vendor' );
+	if ( '' !== $vendor ) {
+		$files = array( $vendor => true ) + $files;
 	}
 
 	return array_keys( $files );

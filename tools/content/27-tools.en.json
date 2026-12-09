@@ -6,13 +6,14 @@
 	"translation_of": "tools",
 	"seo": {
 		"title": "Free Ship Design Calculators | Lasan Marine Co., Ltd.",
-		"description": "Five free browser tools for ship design: power converter, propeller-shaft diameter, marine engine lookup, stability and resistance simulators."
+		"description": "Five free browser tools for ship design: power converter, propeller-shaft diameter, marine engine lookup, stability and resistance simulators.",
+		"keywords": "ship design calculators, ship design, calculator"
 	},
 	"blocks": [
 		{
 			"type": "page-hero",
 			"fields": {
-				"headline": "Fast checks for everyday ship-design work",
+				"headline": "Free ship design calculators for everyday checks",
 				"heading_level": "h1",
 				"lead": "Five free calculation and simulation tools that run in the browser, for the quick checks of everyday ship-design work.",
 				"height": 420,
@@ -22,7 +23,7 @@
 		{
 			"type": "capability-matrix",
 			"fields": {
-				"heading": "Five tools for common technical checks",
+				"heading": "Five ship design calculators for common technical checks",
 				"items": [
 					{
 						"index": "01",

@@ -5,7 +5,8 @@
 	"lang": "vi",
 	"seo": {
 		"title": "Dự án thiết kế tàu đã thực hiện | Công ty TNHH Lasan Marine",
-		"description": "Danh mục dự án Lasan Marine gồm nhiều loại phương tiện, vật liệu thân vỏ và dải công suất khác nhau, giúp tham khảo trước khi trao đổi dự án mới."
+		"description": "Danh mục dự án Lasan Marine gồm nhiều loại phương tiện, vật liệu thân vỏ và dải công suất khác nhau, giúp tham khảo trước khi trao đổi dự án mới.",
+		"keywords": "dự án thiết kế tàu, thiết kế tàu, Lasan Marine"
 	},
 	"blocks": [
 		{
@@ -31,7 +32,7 @@
 		{
 			"type": "contact-statement",
 			"fields": {
-				"heading": "<p>Bạn đang chuẩn bị một phương tiện tương tự?</p>",
+				"heading": "<p>Bạn cần thiết kế tàu tương tự?</p>",
 				"description": "Gửi loại tàu, yêu cầu khai thác và những hồ sơ hiện có. Chúng tôi sẽ xem thông tin và trao đổi về phạm vi công việc phù hợp.",
 				"phone": "0834 310 781",
 				"email": "hello@lasanmarine.com",

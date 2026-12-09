@@ -603,18 +603,23 @@ function lasan_content_term_ids( string $taxonomy, array $specs ): array {
 
 /**
  * SEOPress's fields for a post (when SEOPress is active): SEO title, meta
- * description and, when one is written, a social title. Only changed values
+ * description, a social title and target keywords when written. Only changed values
  * are written.
  */
-function lasan_content_seopress( int $id, string $title, string $description, string $og_title ): void {
+function lasan_content_seopress( int $id, string $title, string $description, string $og_title, ?string $keywords = null ): void {
 	if ( ! defined( 'SEOPRESS_VERSION' ) ) {
 		return;
 	}
 	$fields = array(
-		'_seopress_titles_title'   => $title,
-		'_seopress_titles_desc'    => $description,
-		'_seopress_social_fb_title' => $og_title,
+		'_seopress_titles_title'        => $title,
+		'_seopress_titles_desc'         => $description,
+		'_seopress_social_fb_title'     => $og_title,
 	);
+	// Target keywords (comma-separated) for SEOPress's content analysis; only
+	// when the JSON gives them, so keywords typed in the editor are kept.
+	if ( null !== $keywords ) {
+		$fields['_seopress_analysis_target_kw'] = $keywords;
+	}
 	foreach ( $fields as $key => $value ) {
 		if ( '' === $value ) {
 			delete_post_meta( $id, $key );
@@ -779,7 +784,7 @@ function lasan_content_apply( array $doc, array &$problems, bool $dry_run = fals
 
 	// SEOPress prints the title and the description from its own fields:
 	// write them too, so the JSON stays the one source.
-	lasan_content_seopress( $id, (string) ( $seo['title'] ?? $title ), $description, isset( $seo['og_title'] ) ? (string) $seo['og_title'] : '' );
+	lasan_content_seopress( $id, (string) ( $seo['title'] ?? $title ), $description, isset( $seo['og_title'] ) ? (string) $seo['og_title'] : '', isset( $seo['keywords'] ) ? (string) $seo['keywords'] : null );
 
 	// Language and translation links, when Polylang is active.
 	$lang = (string) ( $doc['lang'] ?? '' );
@@ -974,7 +979,7 @@ function lasan_content_apply_posts( array $doc, array &$problems, bool $dry_run 
 			$seo_desc  = (string) ( $entry['seo']['description'] ?? '' );
 			update_post_meta( $id, '_lasan_meta_title', $seo_title );
 			update_post_meta( $id, '_lasan_meta_description', $seo_desc );
-			lasan_content_seopress( $id, $seo_title, $seo_desc, '' );
+			lasan_content_seopress( $id, $seo_title, $seo_desc, '', isset( $entry['seo']['keywords'] ) ? (string) $entry['seo']['keywords'] : null );
 		}
 
 		if ( '' !== (string) ( $doc['lang'] ?? '' ) && function_exists( 'pll_set_post_language' ) ) {

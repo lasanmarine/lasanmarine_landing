@@ -6,7 +6,8 @@
 	"parent": "capabilities",
 	"seo": {
 		"title": "Phần mềm chuyên ngành hàng hải | Công ty TNHH Lasan Marine",
-		"description": "Phần mềm chuyên ngành hàng hải cho nhà máy đóng tàu, văn phòng thiết kế: dự toán, quản lý vật tư, bản vẽ, công cụ tính toán, tự động hoá thiết kế tàu, AI."
+		"description": "Phần mềm chuyên ngành hàng hải cho nhà máy đóng tàu, văn phòng thiết kế: dự toán, quản lý vật tư, bản vẽ, công cụ tính toán, tự động hoá thiết kế tàu, AI.",
+		"keywords": "phần mềm chuyên ngành hàng hải, phần mềm đóng tàu, phần mềm"
 	},
 	"blocks": [
 		{

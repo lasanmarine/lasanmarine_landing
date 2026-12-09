@@ -5,27 +5,28 @@
 	"lang": "vi",
 	"seo": {
 		"title": "Công cụ tính toán tàu thủy miễn phí | Công ty TNHH Lasan Marine",
-		"description": "Bảy công cụ miễn phí trên trình duyệt: quy đổi công suất, trục chân vịt, tra cứu động cơ, mô phỏng ổn định, sức cản, kết cấu và xếp dỡ tàu container."
+		"description": "Bảy công cụ tính toán tàu thủy miễn phí trên trình duyệt: quy đổi công suất, trục chân vịt, tra cứu động cơ, mô phỏng ổn định, sức cản, kết cấu và xếp container.",
+		"keywords": "công cụ tính toán tàu thủy, công cụ tính toán tàu, tính toán tàu thủy"
 	},
 	"blocks": [
 		{
 			"type": "page-hero",
 			"fields": {
-				"headline": "Công cụ tính toán mở",
+				"headline": "Công cụ tính toán tàu thủy miễn phí",
 				"heading_level": "h1",
-				"lead": "Bảy công cụ tính toán và mô phỏng miễn phí, chạy ngay trên trình duyệt, dùng cho các kiểm tra nhanh trong công việc thiết kế tàu hằng ngày.",
-				"height": 300,
+				"lead": "Bảy công cụ tính toán và mô phỏng tàu thủy chạy ngay trên trình duyệt, không cần cài đặt, dùng cho các kiểm tra nhanh trong công việc thiết kế tàu hằng ngày.",
+				"height": 220,
 				"actions": []
 			}
 		},
 		{
 			"type": "capability-matrix",
 			"fields": {
-				"heading": "",
+				"heading": "Danh sách công cụ tính toán tàu thủy",
 				"items": [
 					{
 						"index": "01",
-						"name": "Quy đổi công suất",
+						"name": "Chuyển đổi công suất kW, HP, PS",
 						"desc": "Nhập một giá trị, các đơn vị còn lại hiện ngay. Mỗi kết quả có nút sao chép, chép ra số trần theo dấu thập phân của máy bạn.",
 						"link": {
 							"label": "Mở công cụ quy đổi",
@@ -36,7 +37,7 @@
 					},
 					{
 						"index": "02",
-						"name": "Đường kính trục chân vịt",
+						"name": "Tính đường kính trục chân vịt",
 						"desc": "Tính đường kính trục tối thiểu tham khảo từ công suất máy, vòng quay, tỉ số truyền và hệ số vật liệu K3.",
 						"link": {
 							"label": "Mở công cụ tính trục",
@@ -47,7 +48,7 @@
 					},
 					{
 						"index": "03",
-						"name": "Tra cứu động cơ",
+						"name": "Tra cứu động cơ tàu thủy",
 						"desc": "Lọc theo hãng, model, khoảng công suất và khoảng vòng quay trên bộ dữ liệu hơn 250 đời máy.",
 						"link": {
 							"label": "Mở bảng tra động cơ",
@@ -69,7 +70,7 @@
 					},
 					{
 						"index": "05",
-						"name": "Mô phỏng sức cản & công suất",
+						"name": "Mô phỏng sức cản & công suất tàu",
 						"desc": "Mô phỏng sức cản và công suất canô, tàu khách cỡ nhỏ theo Savitsky và Holtrop–Mennen: công suất kéo, công suất máy và % MCR theo vận tốc. Do TS. Huỳnh Lê Hồng Thái phát triển.",
 						"link": {
 							"label": "Mở trang mô phỏng",

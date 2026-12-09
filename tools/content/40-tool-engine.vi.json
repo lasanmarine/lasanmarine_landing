@@ -6,14 +6,15 @@
 	"parent": "tools",
 	"seo": {
 		"title": "Tra cứu động cơ tàu thủy | Công ty TNHH Lasan Marine",
-		"description": "Tra cứu động cơ thủy theo hãng, mã hiệu và dải công suất. Lọc nhanh để đối chiếu thông số với tài liệu nhà sản xuất."
+		"description": "Tra cứu động cơ tàu thủy theo hãng, mã hiệu, dải công suất và vòng quay. Lọc nhanh để so sánh phương án máy chính và đối chiếu với tài liệu nhà sản xuất.",
+		"keywords": "tra cứu động cơ tàu thủy, động cơ tàu thủy, máy thủy"
 	},
 	"blocks": [
 		{
 			"type": "tool-shell",
 			"fields": {
-				"heading": "Tra cứu động cơ",
-				"lead": "Lọc theo hãng, model hoặc dải công suất.",
+				"heading": "Tra cứu động cơ tàu thủy",
+				"lead": "Lọc các đời máy thủy theo hãng, model, dải công suất và vòng quay để so sánh nhanh các phương án máy chính.",
 				"custom_class": ""
 			},
 			"inner": [
@@ -26,10 +27,35 @@
 			]
 		},
 		{
+			"type": "rich-text",
+			"fields": {
+				"label": "",
+				"heading": "Cách tra cứu động cơ tàu thủy",
+				"content": "<p>Chọn hãng hoặc gõ tên model, rồi thu hẹp danh sách theo dải công suất và vòng quay định mức. Bảng kết quả hiện các thông số chính của từng đời máy, giúp bạn so sánh nhanh nhiều phương án máy chính khi đóng mới hoặc thay máy cho tàu.</p><p>Nếu catalogue ghi công suất bằng mã lực, bạn có thể <a href=\"{{page:tool_power}}\">chuyển đổi công suất sang kW</a> trước khi lọc.</p><h3>Chọn máy chính cho tàu cá cần lưu ý gì?</h3><ul><li><strong>Công suất</strong> phải đủ cho tốc độ khai thác và hành trình; bạn có thể ước tính trước bằng <a href=\"{{page:app_resistance}}\">mô phỏng sức cản và công suất</a>.</li><li><strong>Vòng quay và hộp số</strong> phải hợp với chân vịt, và quyết định <a href=\"{{page:tool_shaft}}\">đường kính trục chân vịt</a>.</li><li><strong>Kích thước và khối lượng máy</strong> phải đặt vừa buồng máy và bệ máy hiện có, đặc biệt khi thay máy lớn hơn.</li><li><strong>Thủ tục</strong>: thay máy chính là cải hoán tàu cá, cần văn bản chấp thuận và hồ sơ thiết kế được thẩm định trước khi lắp đặt.</li></ul>"
+			}
+		},
+		{
+			"type": "accordion",
+			"fields": {
+				"heading": "Câu hỏi thường gặp khi chọn động cơ tàu thủy",
+				"intro": "",
+				"items": [
+					{
+						"title": "Tra cứu xong động cơ thì nên làm gì tiếp?",
+						"content": "<p>Kiểm tra lại công suất cần thiết bằng mô phỏng sức cản, tính sơ bộ đường kính trục chân vịt, rồi gửi thông số tàu và máy cho chúng tôi để đối chiếu với buồng máy, bệ máy và hệ trục trước khi đặt mua máy.</p>"
+					},
+					{
+						"title": "Thay động cơ tàu cá có phải làm hồ sơ cải hoán không?",
+						"content": "<p>Có. Máy chính nằm trong các thông số mà khi thay đổi thì được tính là cải hoán (khoản 5 Điều 3 Thông tư 02/2026/TT-BNNMT). Xem thêm <a href=\"{{page:design_conversion}}\">dịch vụ hoán cải, thay máy tàu cá</a>.</p>"
+					}
+				]
+			}
+		},
+		{
 			"type": "contact-statement",
 			"fields": {
-				"heading": "<p>Liên hệ chúng tôi</p>",
-				"description": "",
+				"heading": "<p>Cần tính toán đầy đủ cho hồ sơ đăng kiểm?</p>",
+				"description": "Kết quả của công cụ dùng để tham khảo ở giai đoạn sơ bộ. Gửi thông số tàu và máy, chúng tôi tính toán đầy đủ theo quy chuẩn và hoàn thiện hồ sơ thiết kế để nộp thẩm định.",
 				"phone": "0834 310 781",
 				"email": "hello@lasanmarine.com",
 				"cta": {

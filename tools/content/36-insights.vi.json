@@ -5,15 +5,16 @@
 	"lang": "vi",
 	"seo": {
 		"title": "Kiến thức kỹ thuật tàu thủy | Công ty TNHH Lasan Marine",
-		"description": "Đọc kiến thức tàu thủy về tuyến hình, kết cấu, hệ động lực và hồ sơ kỹ thuật. Khám phá các ghi chú chuyên ngành cùng Lasan Marine để chuẩn bị dự án."
+		"description": "Đọc kiến thức kỹ thuật tàu thủy về tuyến hình, kết cấu, hệ động lực và hồ sơ kỹ thuật. Khám phá các ghi chú chuyên ngành cùng Lasan Marine để chuẩn bị dự án.",
+		"keywords": "kiến thức kỹ thuật tàu thủy, kỹ thuật tàu thủy"
 	},
 	"blocks": [
 		{
 			"type": "page-hero",
 			"fields": {
-				"headline": "Danh sách bài viết",
+				"headline": "Kiến thức kỹ thuật tàu thủy",
 				"heading_level": "h1",
-				"lead": "",
+				"lead": "Ghi chép của đội ngũ thiết kế về tuyến hình, kết cấu, hệ động lực, ổn định và hồ sơ đăng kiểm tàu cá, viết từ những công việc kỹ thuật thực tế.",
 				"height": 300,
 				"actions": []
 			}
@@ -29,7 +30,7 @@
 		{
 			"type": "contact-statement",
 			"fields": {
-				"heading": "<p>Liên hệ chúng tôi</p>",
+				"heading": "<p>Cần tư vấn kỹ thuật tàu thủy cho dự án của bạn?</p>",
 				"description": "",
 				"phone": "0834 310 781",
 				"email": "hello@lasanmarine.com",

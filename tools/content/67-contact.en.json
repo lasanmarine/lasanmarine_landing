@@ -6,13 +6,14 @@
 	"translation_of": "contact",
 	"seo": {
 		"title": "Contact Our Naval Architects | Lasan Marine Co., Ltd.",
-		"description": "Contact Lasan Marine to discuss vessel design, conversion and technical documentation. Share your project needs through the enquiry form, phone or email."
+		"description": "Contact Lasan Marine to discuss vessel design, conversion and technical documentation. Share your project needs through the enquiry form, phone or email.",
+		"keywords": "naval architects, Lasan Marine"
 	},
 	"blocks": [
 		{
 			"type": "spec-list",
 			"fields": {
-				"heading": "Contact us",
+				"heading": "Contact our naval architects",
 				"heading_level": "h1",
 				"note": "",
 				"rows": [
@@ -30,7 +31,7 @@
 		{
 			"type": "enquiry-form",
 			"fields": {
-				"heading": "Or send us a message",
+				"heading": "Or send a message to our naval architects",
 				"note": "We'll get back to you as soon as possible.",
 				"cf7_form": "enquiry-form-en"
 			},

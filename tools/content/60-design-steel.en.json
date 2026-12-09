@@ -7,7 +7,8 @@
 	"parent": "service_01_en",
 	"seo": {
 		"title": "Steel Fishing Vessel Design | Lasan Marine Co., Ltd.",
-		"description": "Steel fishing vessel design for offshore fishing and support vessels: drawings, stability and structural calculations, and approval documents."
+		"description": "Steel fishing vessel design for offshore fishing and support vessels: drawings, stability and structural calculations, and approval documents.",
+		"keywords": "steel fishing vessel design, fishing vessel"
 	},
 	"blocks": [
 		{

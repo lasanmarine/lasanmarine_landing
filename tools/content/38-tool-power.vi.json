@@ -6,14 +6,15 @@
 	"parent": "tools",
 	"seo": {
 		"title": "Chuyển đổi công suất kW, HP, PS | Công ty TNHH Lasan Marine",
-		"description": "Chuyển đổi công suất giữa kW, HP và PS bằng công cụ Lasan Marine. Chọn đúng đơn vị nguồn và đối chiếu kết quả với thông số động cơ trong tài liệu gốc."
+		"description": "Chuyển đổi công suất giữa kW, HP và PS bằng công cụ Lasan Marine. Chọn đúng đơn vị nguồn và đối chiếu kết quả với thông số động cơ trong tài liệu gốc.",
+		"keywords": "chuyển đổi công suất, đổi kW sang HP, kW sang mã lực"
 	},
 	"blocks": [
 		{
 			"type": "tool-shell",
 			"fields": {
-				"heading": "Chuyển đổi công suất",
-				"lead": "Nhập một giá trị, các đơn vị còn lại hiện ngay.",
+				"heading": "Chuyển đổi công suất kW, HP, PS",
+				"lead": "Nhập công suất theo một đơn vị, các đơn vị còn lại hiện ngay: kW, HP, CV và PS (mã lực).",
 				"custom_class": ""
 			},
 			"inner": [
@@ -26,10 +27,39 @@
 			]
 		},
 		{
+			"type": "rich-text",
+			"fields": {
+				"label": "",
+				"heading": "Cách chuyển đổi công suất kW, HP và PS",
+				"content": "<p>Công cụ quy giá trị bạn nhập về kW, rồi đổi sang các đơn vị còn lại theo hệ số chuẩn của từng đơn vị:</p><ul><li><strong>1 HP</strong> (mã lực Anh, mechanical horsepower) bằng 0,7457 kW, nên 1 kW xấp xỉ 1,341 HP.</li><li><strong>1 PS</strong> (mã lực mét) bằng 1 CV và bằng 0,7355 kW, nên 1 kW xấp xỉ 1,360 PS.</li></ul><p>Ví dụ, một máy chính 500 HP tương đương khoảng 372,9 kW, tức khoảng 507 PS. Hai loại mã lực chỉ chênh nhau khoảng 1,4%, nhưng khi chọn hộp số, chân vịt hay tính trục thì vẫn nên dùng đúng đơn vị mà nhà sản xuất công bố.</p><h3>Đọc công suất trên catalogue động cơ thủy</h3><p>Catalogue của các hãng châu Âu và Nhật Bản thường ghi kW kèm PS hoặc mhp (metric horsepower, cũng chính là PS), còn các hãng Mỹ hay ghi HP hoặc bhp. Ngoài đơn vị, bạn cũng cần để ý con số đó là công suất liên tục hay công suất ngắn hạn, vì cùng một đời máy có thể được công bố ở nhiều mức định mức khác nhau.</p><p>Sau khi có công suất bằng kW, bạn có thể <a href=\"{{page:tool_shaft}}\">tính đường kính trục chân vịt</a> hoặc <a href=\"{{page:tool_engine}}\">tra cứu động cơ tàu thủy</a> theo dải công suất.</p>"
+			}
+		},
+		{
+			"type": "accordion",
+			"fields": {
+				"heading": "Câu hỏi thường gặp về chuyển đổi công suất",
+				"intro": "",
+				"items": [
+					{
+						"title": "1 kW bằng bao nhiêu mã lực?",
+						"content": "<p>1 kW xấp xỉ 1,341 HP (mã lực Anh) hoặc xấp xỉ 1,360 PS (mã lực mét). Ngược lại, 1 HP bằng 0,7457 kW và 1 PS bằng 0,7355 kW.</p>"
+					},
+					{
+						"title": "HP, PS và CV khác nhau thế nào?",
+						"content": "<p>HP là mã lực Anh, bằng 745,7 W. PS và CV đều là mã lực mét, bằng 735,5 W. Vì vậy cùng một con số, máy ghi HP mạnh hơn máy ghi PS khoảng 1,4%.</p>"
+					},
+					{
+						"title": "Đổi công suất máy tàu cá từ mã lực sang kW thế nào?",
+						"content": "<p>Nhập con số và chọn đúng đơn vị gốc (HP, CV hoặc PS), công cụ sẽ hiện ngay giá trị kW. Nếu giấy tờ chỉ ghi “mã lực” mà không rõ loại, hãy đối chiếu với catalogue hoặc nhãn máy để biết đó là mã lực Anh hay mã lực mét.</p>"
+					}
+				]
+			}
+		},
+		{
 			"type": "contact-statement",
 			"fields": {
-				"heading": "<p>Liên hệ chúng tôi</p>",
-				"description": "",
+				"heading": "<p>Cần tính toán đầy đủ cho hồ sơ đăng kiểm?</p>",
+				"description": "Kết quả của công cụ dùng để tham khảo ở giai đoạn sơ bộ. Gửi thông số tàu và máy, chúng tôi tính toán đầy đủ theo quy chuẩn và hoàn thiện hồ sơ thiết kế để nộp thẩm định.",
 				"phone": "0834 310 781",
 				"email": "hello@lasanmarine.com",
 				"cta": {

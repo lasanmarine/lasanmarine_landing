@@ -262,10 +262,16 @@ a.vf__card:hover .btn__icon svg:nth-child(2) {
 .vf__card--drawing .vf__title { color: var(--navy); text-shadow: none; }
 .vf__card--drawing .vf__desc { color: var(--steel); text-shadow: none; }
 .vf__card--drawing .vf__go { background: var(--navy); color: #fff; }
-a.vf__card--drawing:hover .vf__body {
-	border-top-color: transparent;
-	background: transparent;
+/* Hover: the card lifts and the drawing zooms, as on every card, but it
+   stays a white sheet — the navy brand fill would sit behind a drawing
+   that covers it, and the caption band keeps its white ground. */
+a.vf__card--drawing:hover {
+	color: var(--navy);
+	background: #fff;
+	box-shadow: 0 26px 50px -28px rgba(6, 18, 45, 0.45);
 }
+a.vf__card--drawing:hover .vf__desc { color: var(--steel); }
+a.vf__card--drawing:hover .vf__go { background: var(--aqua); color: var(--navy); }
 
 /* --- motion (MOTION.md: vessel-finder) ---------------------------------------
    Entrance: the bento fills as a diagonal wave from its top-left corner

@@ -7,7 +7,8 @@
 	"parent": "capabilities_en",
 	"seo": {
 		"title": "Plan Approval & As-Built Drawings | Lasan Marine Co., Ltd.",
-		"description": "Preparing and completing approval documents for fishing vessels: missing calculations and drawings, plan review responses and as-built documentation."
+		"description": "Preparing and completing approval documents for fishing vessels: missing calculations and drawings, plan review responses and as-built documentation.",
+		"keywords": "approval documents, plan approval, as-built drawings"
 	},
 	"blocks": [
 		{
@@ -105,7 +106,7 @@
 		{
 			"type": "project-showcase",
 			"fields": {
-				"heading": "Some documents we have prepared",
+				"heading": "Some approval documents we have prepared",
 				"intro": "",
 				"view_all": {
 					"label": "See all projects",

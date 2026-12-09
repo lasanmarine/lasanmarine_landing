@@ -7,13 +7,14 @@
 	"parent": "service_rnd_en",
 	"seo": {
 		"title": "Ship Hydrodynamics Research | Lasan Marine Co., Ltd.",
-		"description": "Scientific papers by the Lasan Marine team on flow around fishing-vessel hulls, propeller and rudder interaction, tip-vortex cavitation and structures."
+		"description": "Ship hydrodynamics research by the Lasan Marine team: flow around fishing-vessel hulls, propeller and rudder interaction, tip-vortex cavitation and structures.",
+		"keywords": "ship hydrodynamics research, ship hydrodynamics"
 	},
 	"blocks": [
 		{
 			"type": "page-hero",
 			"fields": {
-				"headline": "Published research",
+				"headline": "Published ship hydrodynamics research",
 				"heading_level": "h1",
 				"lead": "All papers, reports and book chapters by our team, marine research first.",
 				"height": 320,
@@ -23,7 +24,7 @@
 		{
 			"type": "document-center",
 			"fields": {
-				"heading": "Publications",
+				"heading": "Ship hydrodynamics publications",
 				"view_all": {
 					"label": "Back to R&D",
 					"page": "service_rnd_en"

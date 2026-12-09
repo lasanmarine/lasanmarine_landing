@@ -6,14 +6,15 @@
 	"parent": "tools",
 	"seo": {
 		"title": "Tính đường kính trục chân vịt | Công ty TNHH Lasan Marine",
-		"description": "Tham khảo đường kính trục chân vịt theo công suất, vòng quay và vật liệu. Dùng công cụ Lasan Marine để chuẩn bị dữ liệu cho bước trao đổi kỹ thuật tiếp theo."
+		"description": "Tham khảo đường kính trục chân vịt theo công suất, vòng quay và vật liệu. Dùng công cụ Lasan Marine để chuẩn bị dữ liệu cho bước trao đổi kỹ thuật tiếp theo.",
+		"keywords": "đường kính trục chân vịt, tính trục chân vịt, trục chân vịt"
 	},
 	"blocks": [
 		{
 			"type": "tool-shell",
 			"fields": {
-				"heading": "Đường kính trục chân vịt",
-				"lead": "Ước tính đường kính trục tối thiểu theo công suất, vòng quay và vật liệu trục.",
+				"heading": "Tính đường kính trục chân vịt",
+				"lead": "Ước tính đường kính trục chân vịt tối thiểu theo công suất máy, vòng quay, tỉ số truyền và vật liệu trục.",
 				"custom_class": ""
 			},
 			"inner": [
@@ -26,10 +27,39 @@
 			]
 		},
 		{
+			"type": "rich-text",
+			"fields": {
+				"label": "",
+				"heading": "Công thức tính đường kính trục chân vịt",
+				"content": "<p>Công cụ dùng công thức kinh nghiệm <strong>d = k3 · ∛(P / n)</strong>, trong đó:</p><ul><li><strong>d</strong> là đường kính trục chân vịt tối thiểu, tính bằng mm;</li><li><strong>P</strong> là công suất truyền tới trục, tính bằng kW;</li><li><strong>n</strong> là vòng quay của trục chân vịt (vòng/phút), bằng vòng quay máy chia cho tỉ số truyền của hộp số;</li><li><strong>k3</strong> là hệ số theo vật liệu trục: thép các bon và thép các bon măng gan 119,7; thép không rỉ 316 là 98,8; thép không rỉ 431 là 89,3; đồng măng gan 87,4; đồng nhôm niken hoặc hợp kim đồng niken K400 là 80,7; hợp kim đồng niken K500 là 67,5. Với tàu dài dưới 15 m, công cụ dùng k3 bằng 100.</li></ul><h3>Ví dụ tính trục chân vịt</h3><p>Một máy 300 kW quay 1.800 vòng/phút, qua hộp số có tỉ số truyền 3:1, thì trục chân vịt quay 600 vòng/phút. Khi đó ∛(300 / 600) xấp xỉ 0,794, nên trục bằng thép các bon cần tối thiểu khoảng 95 mm, còn trục bằng thép không rỉ 316 cần khoảng 78 mm.</p><h3>Kết quả dùng vào việc gì?</h3><p>Đây là đường kính tối thiểu để tham khảo và so sánh phương án ở giai đoạn sơ bộ. Đường kính thực tế của trục chân vịt còn phụ thuộc vào rãnh then, mặt bích, ống bao trục, gối đỡ và dao động xoắn của cả hệ trục, nên khi lập hồ sơ thiết kế để thẩm định, hệ trục phải được tính đầy đủ theo quy chuẩn áp dụng cho con tàu đó.</p>"
+			}
+		},
+		{
+			"type": "accordion",
+			"fields": {
+				"heading": "Câu hỏi thường gặp về đường kính trục chân vịt",
+				"intro": "",
+				"items": [
+					{
+						"title": "Tăng công suất máy thì trục chân vịt phải to thêm bao nhiêu?",
+						"content": "<p>Đường kính trục tỉ lệ với căn bậc ba của P/n. Nếu tăng công suất thêm 30% mà vòng quay trục giữ nguyên, đường kính tối thiểu tăng khoảng 9%. Nếu đồng thời đổi hộp số để trục quay chậm hơn, trục còn phải lớn hơn nữa.</p>"
+					},
+					{
+						"title": "Vì sao trục chân vịt bằng inox nhỏ hơn trục thép thường?",
+						"content": "<p>Thép không rỉ và các hợp kim đồng niken có độ bền cao hơn thép các bon, nên hệ số k3 nhỏ hơn và trục tính ra nhỏ hơn với cùng công suất và vòng quay.</p>"
+					},
+					{
+						"title": "Thay máy tàu cá có phải kiểm tra lại trục chân vịt không?",
+						"content": "<p>Có. Thay máy chính là cải hoán tàu cá theo khoản 5 Điều 3 Thông tư 02/2026/TT-BNNMT, nên hệ trục, chân vịt và bệ máy đều phải được kiểm tra lại trong hồ sơ cải hoán. Xem thêm <a href=\"{{page:design_conversion}}\">dịch vụ hoán cải, thay máy tàu cá</a>.</p>"
+					}
+				]
+			}
+		},
+		{
 			"type": "contact-statement",
 			"fields": {
-				"heading": "<p>Liên hệ chúng tôi</p>",
-				"description": "",
+				"heading": "<p>Cần tính toán đầy đủ cho hồ sơ đăng kiểm?</p>",
+				"description": "Kết quả của công cụ dùng để tham khảo ở giai đoạn sơ bộ. Gửi thông số tàu và máy, chúng tôi tính toán đầy đủ theo quy chuẩn và hoàn thiện hồ sơ thiết kế để nộp thẩm định.",
 				"phone": "0834 310 781",
 				"email": "hello@lasanmarine.com",
 				"cta": {

@@ -7,7 +7,8 @@
 	"parent": "capabilities_en",
 	"seo": {
 		"title": "Marine R&D and CFD Simulation | Lasan Marine Co., Ltd.",
-		"description": "Ship CFD simulation, hydrodynamic and structural analysis and measurements for fishing and passenger vessels — verify a design before it is built."
+		"description": "Ship CFD simulation, hydrodynamic and structural analysis and measurements for fishing and passenger vessels — verify a design before it is built.",
+		"keywords": "CFD simulation, marine R&D, R&D"
 	},
 	"blocks": [
 		{
@@ -148,7 +149,7 @@
 		{
 			"type": "image-text",
 			"fields": {
-				"heading": "Simulation results depend on the quality of the model",
+				"heading": "CFD simulation results depend on the quality of the model",
 				"content": "<p>We control geometry, mesh, boundary conditions and convergence criteria. Where measured data or reference results exist, they are used to validate the model. The report also states the assumptions and the limits of the results.</p>",
 				"cta": [],
 				"image": {

@@ -5,7 +5,8 @@
 	"lang": "vi",
 	"seo": {
 		"title": "Về chúng tôi: thiết kế tàu & phần mềm | Công ty TNHH Lasan Marine",
-		"description": "Chuyên môn chính của Lasan Marine là thiết kế tàu. Từ công việc thực tế, công ty phát triển thêm R&D và phần mềm thành hai hướng dịch vụ riêng."
+		"description": "Chuyên môn chính của Lasan Marine là thiết kế tàu. Từ công việc thực tế, công ty phát triển thêm R&D và phần mềm thành hai hướng dịch vụ riêng.",
+		"keywords": "thiết kế tàu, công ty thiết kế tàu, Lasan Marine"
 	},
 	"blocks": [
 		{
@@ -66,7 +67,7 @@
 			"type": "geo-operations",
 			"fields": {
 				"label": "",
-				"heading": "Kinh nghiệm trên nhiều địa bàn",
+				"heading": "Kinh nghiệm thiết kế tàu trên nhiều địa bàn",
 				"note": "Các dự án của chúng tôi trải rộng trên nhiều tỉnh thành, loại phương tiện và điều kiện khai thác khác nhau.",
 				"provinces": []
 			},

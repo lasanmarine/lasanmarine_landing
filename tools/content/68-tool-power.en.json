@@ -7,7 +7,8 @@
 	"parent": "tools_en",
 	"seo": {
 		"title": "kW, HP and PS Power Converter | Lasan Marine Co., Ltd.",
-		"description": "Use the power converter to switch between kW, HP and PS. Select the source unit and compare the converted value with the engine manufacturer’s original data."
+		"description": "Use the power converter to switch between kW, HP and PS. Select the source unit and compare the converted value with the engine manufacturer’s original data.",
+		"keywords": "power converter, kW to HP"
 	},
 	"blocks": [
 		{

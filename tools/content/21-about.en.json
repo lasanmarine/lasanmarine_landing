@@ -6,7 +6,8 @@
 	"translation_of": "about",
 	"seo": {
 		"title": "About Us: Ship Design & Software | Lasan Marine Co., Ltd.",
-		"description": "Ship design is the discipline at the centre of Lasan Marine. Our R&D and software work grew from real technical and workflow problems in practice."
+		"description": "Ship design is the discipline at the centre of Lasan Marine. Our R&D and software work grew from real technical and workflow problems in practice.",
+		"keywords": "ship design, naval architecture, Lasan Marine"
 	},
 	"blocks": [
 		{
@@ -67,7 +68,7 @@
 			"type": "geo-operations",
 			"fields": {
 				"label": "",
-				"heading": "Experience across many regions",
+				"heading": "Ship design experience across many regions",
 				"note": "Our projects span many provinces, vessel types and operating conditions.",
 				"provinces": []
 			},

@@ -7,7 +7,8 @@
 	"parent": "capabilities_en",
 	"seo": {
 		"title": "Marine Engineering Software Development | Lasan Marine Co., Ltd.",
-		"description": "Marine engineering software development by naval architects: stability and hydrostatics tools, Rhino/Grasshopper plugins, Maxsurf automation, AI agents."
+		"description": "Marine engineering software development by naval architects: stability and hydrostatics tools, Rhino/Grasshopper plugins, Maxsurf automation, AI agents.",
+		"keywords": "marine engineering software, software development, marine software"
 	},
 	"blocks": [
 		{
@@ -79,7 +80,7 @@
 		{
 			"type": "capability-matrix",
 			"fields": {
-				"heading": "What we build",
+				"heading": "Marine engineering software we build",
 				"items": [
 					{
 						"index": "01",

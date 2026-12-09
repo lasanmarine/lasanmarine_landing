@@ -6,7 +6,8 @@
 	"parent": "capabilities",
 	"seo": {
 		"title": "R&D tàu thủy, mô phỏng CFD | Công ty TNHH Lasan Marine",
-		"description": "Mô phỏng CFD tàu thủy, tính toán thủy động lực, kết cấu và đo kiểm thực nghiệm cho tàu cá, tàu khách. Kiểm chứng phương án trước khi đóng tàu."
+		"description": "Mô phỏng CFD tàu thủy, tính toán thủy động lực, kết cấu và đo kiểm thực nghiệm cho tàu cá, tàu khách. Kiểm chứng phương án trước khi đóng tàu.",
+		"keywords": "R&D tàu thủy, mô phỏng CFD, nghiên cứu và phát triển"
 	},
 	"blocks": [
 		{
@@ -147,7 +148,7 @@
 		{
 			"type": "image-text",
 			"fields": {
-				"heading": "Kết quả mô phỏng phụ thuộc vào chất lượng của mô hình",
+				"heading": "Kết quả mô phỏng CFD phụ thuộc vào chất lượng của mô hình",
 				"content": "<p>Chúng tôi kiểm soát hình học, lưới tính, điều kiện biên và tiêu chí hội tụ. Khi có dữ liệu đo hoặc kết quả tham chiếu, chúng được sử dụng để đối chiếu mô hình. Báo cáo cũng cần nêu rõ các giả thiết và giới hạn của kết quả.</p>",
 				"cta": [],
 				"image": {
