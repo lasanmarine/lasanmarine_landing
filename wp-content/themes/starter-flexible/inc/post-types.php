@@ -119,9 +119,60 @@ add_action( 'init', 'starter_flexible_register_project_post_type' );
  */
 add_filter(
 	'use_block_editor_for_post_type',
-	static fn( $use, $post_type ) => 'project' === $post_type ? false : $use,
+	static fn( $use, $post_type ) => in_array( $post_type, array( 'project', 'post' ), true ) ? false : $use,
 	10,
 	2
+);
+
+/*
+ * Posts are entered as a form too: the title, the key points (field group
+ * inc/fields/post.json), the article body in the classic editor, then the
+ * lead paragraph. The block markup already in a post's body is kept and
+ * still rendered as blocks.
+ */
+// The overview / lead boxes are part of the form: never folded away in
+// Screen Options (WordPress hides the excerpt box by default).
+add_filter(
+	'hidden_meta_boxes',
+	static function ( $hidden, $screen ) {
+		return ( $screen instanceof WP_Screen && in_array( $screen->post_type, array( 'post', 'project' ), true ) )
+			? array_values( array_diff( (array) $hidden, array( 'postexcerpt', 'acf-group_post', 'acf-group_project' ) ) )
+			: $hidden;
+	},
+	10,
+	2
+);
+/*
+ * The classic editor keeps the body's own <p> tags. Its default (wpautop)
+ * strips them on save and expects them back when the post is shown, but a
+ * body written as blocks is shown without that step, so its paragraphs would
+ * run together.
+ */
+add_filter(
+	'wp_editor_settings',
+	static function ( $settings, $editor_id ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( 'content' === $editor_id && $screen && 'post' === $screen->post_type ) {
+			$settings['wpautop'] = false;
+		}
+		return $settings;
+	},
+	10,
+	2
+);
+add_action(
+	'add_meta_boxes_post',
+	static function () {
+		remove_meta_box( 'postexcerpt', 'post', 'normal' );
+		add_meta_box(
+			'postexcerpt',
+			__( 'Sapo (đoạn mở đầu, hiện dưới tiêu đề bài)', 'starter-flexible' ),
+			'post_excerpt_meta_box',
+			'post',
+			'normal',
+			'high'
+		);
+	}
 );
 add_filter(
 	'enter_title_here',

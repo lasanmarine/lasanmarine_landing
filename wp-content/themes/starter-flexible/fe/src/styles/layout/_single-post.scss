@@ -1484,7 +1484,8 @@ body.single-post .hdr__bar:not(.is-stuck) {
 
 /* "Ý chính": the answer first — the key points at
    the top of an article, for readers in a hurry and for answer engines that
-   quote it. Written into the post content (wp:group .post-summary). */
+   quote it. The post's key_points field (inc/fields/post.json),
+   printed by template-parts/content-single.php. */
 .post-single__body .post-summary {
 	margin: 0 0 clamp(28px, 3vw, 40px);
 	padding: clamp(18px, 2.2vw, 28px);

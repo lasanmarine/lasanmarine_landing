@@ -1,0 +1,36 @@
+{
+    "key": "group_post",
+    "title": "Ý chính của bài",
+    "fields": [
+        {
+            "key": "field_post_key_points",
+            "label": "Ý chính",
+            "name": "key_points",
+            "type": "repeater",
+            "instructions": "3–6 ý ngắn, mỗi ý một câu. Hiện thành khung \"Ý chính\" ở đầu bài; Google và các trợ lý AI cũng hay trích phần này.",
+            "layout": "table",
+            "button_label": "Thêm ý",
+            "sub_fields": [
+                {
+                    "key": "field_post_key_points_point",
+                    "label": "Ý",
+                    "name": "point",
+                    "type": "text"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "acf_after_title",
+    "style": "default",
+    "active": true
+}

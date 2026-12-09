@@ -144,6 +144,20 @@ get_template_part(
 
 			<div class="post-single__body">
 				<?php
+				// The key points (a field of the post) open the article.
+				$key_points = array_filter( array_map( static fn( $row ) => trim( (string) ( $row['point'] ?? '' ) ), (array) ( function_exists( 'get_field' ) ? get_field( 'key_points' ) : array() ) ) );
+				if ( $key_points ) :
+					?>
+					<div class="post-summary">
+						<p class="post-summary__label"><?php echo esc_html( starter_flexible_seo_is_english() ? 'Key points' : 'Ý chính' ); ?></p>
+						<ul>
+							<?php foreach ( $key_points as $point ) : ?>
+								<li><?php echo esc_html( $point ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+					<?php
+				endif;
 				echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered post content.
 				wp_link_pages(
 					array(
