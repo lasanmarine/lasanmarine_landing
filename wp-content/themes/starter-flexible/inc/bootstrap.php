@@ -44,3 +44,4 @@ require_once __DIR__ . '/performance.php';
 require_once __DIR__ . '/static-apps.php';
 require_once __DIR__ . '/ai-search.php';
 require_once __DIR__ . '/service-redirects.php';
+require_once __DIR__ . '/security.php';
