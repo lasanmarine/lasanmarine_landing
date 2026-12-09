@@ -41,7 +41,9 @@ function starter_flexible_register_project_post_type(): void {
 			'has_archive'   => false,
 			'menu_icon'     => 'dashicons-visibility',
 			'menu_position' => 21,
-			'supports'      => array( 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'revisions' ),
+			// No body editor: a project is entered field by field (inc/fields/
+			// project.json), with the excerpt as its overview paragraph.
+			'supports'      => array( 'title', 'thumbnail', 'excerpt', 'page-attributes', 'revisions' ),
 			'rewrite'       => array( 'slug' => 'du-an', 'with_front' => false ),
 			'show_in_rest'  => true,
 			'hierarchical'  => false,
@@ -109,6 +111,41 @@ function starter_flexible_register_project_post_type(): void {
 	);
 }
 add_action( 'init', 'starter_flexible_register_project_post_type' );
+
+/*
+ * The project screen is a form, not a page builder: the classic edit screen
+ * with the spec fields under the name, the overview, the picture and the
+ * three filing axes — no block editor.
+ */
+add_filter(
+	'use_block_editor_for_post_type',
+	static fn( $use, $post_type ) => 'project' === $post_type ? false : $use,
+	10,
+	2
+);
+add_filter(
+	'enter_title_here',
+	static fn( $text, $post ) => ( $post instanceof WP_Post && 'project' === $post->post_type ) ? __( 'Tên dự án, ví dụ: Tàu cá vỏ thép NA-95678-TS', 'starter-flexible' ) : $text,
+	10,
+	2
+);
+add_action(
+	'add_meta_boxes_project',
+	static function () {
+		// The excerpt is the overview paragraph on the project page.
+		remove_meta_box( 'postexcerpt', 'project', 'normal' );
+		add_meta_box(
+			'postexcerpt',
+			__( 'Tổng quan dự án (hiện ở đầu trang dự án)', 'starter-flexible' ),
+			'post_excerpt_meta_box',
+			'project',
+			'normal',
+			'high'
+		);
+		remove_meta_box( 'pageparentdiv', 'project', 'side' );
+		add_meta_box( 'pageparentdiv', __( 'Thứ tự hiển thị', 'starter-flexible' ), 'page_attributes_meta_box', 'project', 'side', 'low' );
+	}
+);
 
 /**
  * Field groups that belong to post types rather than blocks, read from

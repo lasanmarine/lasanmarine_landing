@@ -7,48 +7,79 @@
             "label": "Tên tàu",
             "name": "vessel_name",
             "type": "text",
-            "instructions": "Tên riêng của phương tiện, nếu có. Tàu cá thường chỉ có số hiệu."
+            "instructions": "Tên riêng của phương tiện, nếu có. Tàu cá thường chỉ có số hiệu.",
+            "wrapper": {
+                "width": "50"
+            }
         },
         {
             "key": "field_pj_vessel_no",
             "label": "Số hiệu tàu",
             "name": "vessel_no",
             "type": "text",
-            "instructions": "Ví dụ: QNa-91304-TS"
+            "instructions": "Ví dụ: QNa-91304-TS",
+            "wrapper": {
+                "width": "25"
+            }
         },
         {
             "key": "field_pj_registry",
             "label": "Số ĐKHC / Số đăng kiểm",
             "name": "registry",
-            "type": "text"
+            "type": "text",
+            "wrapper": {
+                "width": "25"
+            }
         },
         {
             "key": "field_pj_design_type",
             "label": "Loại thiết kế",
             "name": "design_type",
             "type": "text",
-            "instructions": "Thiết kế đóng mới, thiết kế cải hoán, thiết kế hoàn công…"
+            "instructions": "Thiết kế đóng mới, thiết kế cải hoán, thiết kế hoàn công…",
+            "wrapper": {
+                "width": "50"
+            }
+        },
+        {
+            "key": "field_pj_status",
+            "label": "Trạng thái",
+            "name": "status",
+            "type": "text",
+            "instructions": "Ví dụ: Đã duyệt Đăng kiểm, Đã thi công hoàn thiện",
+            "wrapper": {
+                "width": "50"
+            }
         },
         {
             "key": "field_pj_lmax",
             "label": "Lmax (m)",
             "name": "lmax",
             "type": "number",
-            "step": "any"
+            "step": "any",
+            "wrapper": {
+                "width": "33"
+            }
         },
         {
             "key": "field_pj_bmax",
             "label": "Bmax (m)",
             "name": "bmax",
             "type": "number",
-            "step": "any"
+            "step": "any",
+            "wrapper": {
+                "width": "33"
+            }
         },
         {
             "key": "field_pj_depth",
             "label": "Chiều cao mạn D (m)",
             "name": "depth",
             "type": "number",
-            "step": "any"
+            "step": "any",
+            "wrapper": {
+                "width": "34"
+            }
         },
         {
             "key": "field_pj_tonnage",
@@ -56,40 +87,48 @@
             "name": "tonnage",
             "instructions": "Ví dụ: 388,02 T trọng tải (DWT) hoặc lượng chiếm nước thiết kế. Hãy ghi rõ đây là DWT hay Displacement để khách không hiểu nhầm.",
             "type": "number",
-            "step": "any"
+            "step": "any",
+            "wrapper": {
+                "width": "50"
+            }
         },
         {
             "key": "field_pj_power",
             "label": "Công suất máy chính (kW)",
             "name": "power_kw",
             "type": "number",
-            "step": "any"
+            "step": "any",
+            "wrapper": {
+                "width": "50"
+            }
         },
         {
             "key": "field_pj_region",
             "label": "Vùng hoạt động",
             "name": "region",
             "type": "text",
-            "instructions": "Ví dụ: Vùng hạn chế I, Vùng IV"
+            "instructions": "Ví dụ: Vùng hạn chế I, Vùng IV",
+            "wrapper": {
+                "width": "34"
+            }
         },
         {
             "key": "field_pj_location",
             "label": "Địa phương",
             "name": "location",
-            "type": "text"
+            "type": "text",
+            "wrapper": {
+                "width": "33"
+            }
         },
         {
             "key": "field_pj_year",
             "label": "Năm thực hiện",
             "name": "year",
-            "type": "text"
-        },
-        {
-            "key": "field_pj_status",
-            "label": "Trạng thái",
-            "name": "status",
             "type": "text",
-            "instructions": "Ví dụ: Đã duyệt Đăng kiểm, Đã thi công hoàn thiện"
+            "wrapper": {
+                "width": "33"
+            }
         },
         {
             "key": "field_pj_requirement",
@@ -158,7 +197,7 @@
         ]
     ],
     "menu_order": 0,
-    "position": "normal",
+    "position": "acf_after_title",
     "style": "default",
     "active": true
 }
