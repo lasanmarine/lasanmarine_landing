@@ -95,7 +95,7 @@ export default function seScan(canvas) {
 
 	let cloud = mode === 'wire' ? [] : buildCloud(reel ? 3200 : 2400);
 	// Reel colours: by position along the hull, a little by height.
-	const REEL = [[255, 107, 91], [255, 182, 72], [18, 198, 201], [47, 107, 242], [107, 92, 246]];
+	const REEL = [[10, 114, 200], [40, 140, 225], [77, 163, 232], [20, 200, 200], [150, 235, 235]];
 	const reelColour = (x, z) => {
 		const f = Math.max(0, Math.min(0.999, (x / L + 0.5) * 0.9 + (z / D) * 0.12 + 0.03)) * (REEL.length - 1);
 		const a = REEL[Math.floor(f)];

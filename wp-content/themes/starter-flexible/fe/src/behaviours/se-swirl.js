@@ -15,12 +15,12 @@ export const selector = '[data-se-swirl]';
 
 // Warm → aqua → blue → violet, round the circle.
 const STOPS = [
-	[255, 107, 91],
-	[255, 182, 72],
-	[18, 198, 201],
-	[47, 107, 242],
-	[107, 92, 246],
-	[255, 107, 91],
+	[11, 27, 76],
+	[18, 58, 134],
+	[10, 114, 200],
+	[77, 163, 232],
+	[20, 200, 200],
+	[11, 27, 76],
 ];
 const SHADES = 30;
 const PALETTE = Array.from({ length: SHADES }, (_, i) => {

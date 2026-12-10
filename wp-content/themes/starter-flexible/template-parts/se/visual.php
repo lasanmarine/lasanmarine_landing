@@ -100,9 +100,9 @@ $bar = static function ( string $title ): void {
 				<aside class="sx-app__side"><span class="is-on"></span><span></span><span></span><span></span><span></span></aside>
 				<div class="sx-app__main">
 					<div class="sx-app__tiles">
-						<div><i style="--c:#12c6c9"></i><b style="--w:46%"></b><em style="--w:70%"></em></div>
-						<div><i style="--c:#2f6bf2"></i><b style="--w:30%"></b><em style="--w:58%"></em></div>
-						<div><i style="--c:#ffb648"></i><b style="--w:22%"></b><em style="--w:64%"></em></div>
+						<div><i style="--c:#0a72c8"></i><b style="--w:46%"></b><em style="--w:70%"></em></div>
+						<div><i style="--c:#4da3e8"></i><b style="--w:30%"></b><em style="--w:58%"></em></div>
+						<div><i style="--c:#123a86"></i><b style="--w:22%"></b><em style="--w:64%"></em></div>
 					</div>
 					<div class="sx-app__rows">
 						<div style="--p:62%"><i></i><b style="--w:44%"></b><em class="st-a"></em><u></u></div>
@@ -121,11 +121,11 @@ $bar = static function ( string $title ): void {
 			<div class="sx-body sx-agent">
 				<div class="sx-agent__ask"><b style="--w:92%"></b><b style="--w:64%"></b></div>
 				<ol class="sx-agent__trace">
-					<li><i style="--c:#12c6c9"></i><b style="--w:58%"></b></li>
-					<li><i style="--c:#2f6bf2"></i><b style="--w:72%"></b></li>
-					<li><i style="--c:#6b5cf6"></i><b style="--w:48%"></b></li>
-					<li><i style="--c:#ffb648"></i><b style="--w:64%"></b></li>
-					<li class="is-wait"><i style="--c:#ff6b5b"></i><b style="--w:40%"></b><span class="sx-caret"></span></li>
+					<li><i style="--c:#0a72c8"></i><b style="--w:58%"></b></li>
+					<li><i style="--c:#4da3e8"></i><b style="--w:72%"></b></li>
+					<li><i style="--c:#14c8c8"></i><b style="--w:48%"></b></li>
+					<li><i style="--c:#123a86"></i><b style="--w:64%"></b></li>
+					<li class="is-wait"><i style="--c:#0b1b4c"></i><b style="--w:40%"></b><span class="sx-caret"></span></li>
 				</ol>
 			</div>
 		</div>

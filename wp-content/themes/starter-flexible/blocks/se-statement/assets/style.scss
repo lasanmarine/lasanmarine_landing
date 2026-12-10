@@ -48,7 +48,7 @@
 	letter-spacing: -0.04em;
 }
 .se-type__word {
-	background: linear-gradient(100deg, #ff6b5b 0%, #ffb648 25%, #12c6c9 55%, #2f6bf2 80%, #6b5cf6 100%);
+	background: linear-gradient(100deg, #0b1b4c 0%, #123a86 25%, #0a72c8 55%, #4da3e8 80%, #14c8c8 100%);
 	-webkit-background-clip: text;
 	background-clip: text;
 	-webkit-text-fill-color: transparent;
@@ -60,6 +60,6 @@
 	margin-left: 4px;
 	vertical-align: -0.08em;
 	border-radius: 2px;
-	background: linear-gradient(180deg, #ff6b5b, #ffb648, #12c6c9, #2f6bf2);
+	background: linear-gradient(180deg, #0b1b4c, #123a86, #0a72c8, #4da3e8);
 	animation: se-caret 1s steps(1) infinite;
 }

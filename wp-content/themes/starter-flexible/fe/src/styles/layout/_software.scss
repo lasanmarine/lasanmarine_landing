@@ -15,12 +15,12 @@
 	--se-mute: #5f6368;
 	--se-line: #e8eaed;
 	--se-line-2: #dadce0;
-	--se-aqua: #12c6c9;
+	--se-aqua: #0a72c8;
 	--se-sky: #3aa8f0;
-	--se-blue: #2f6bf2;
+	--se-blue: #4da3e8;
 	--se-accent: #1a73e8;
-	--se-grad: linear-gradient(100deg, #ff6b5b 0%, #ffb648 22%, #12c6c9 50%, #2f6bf2 75%, #6b5cf6 100%);
-	--se-grad-soft: linear-gradient(135deg, rgba(18, 198, 201, 0.12), rgba(47, 107, 242, 0.1));
+	--se-grad: linear-gradient(100deg, #0b1b4c 0%, #123a86 22%, #0a72c8 50%, #4da3e8 75%, #14c8c8 100%);
+	--se-grad-soft: linear-gradient(135deg, rgba(10, 114, 200, 0.12), rgba(77, 163, 232, 0.1));
 	--se-shadow: 0 1px 2px rgba(18, 19, 23, 0.04), 0 18px 40px -28px rgba(18, 19, 23, 0.25);
 	--se-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
 	--se-wrap: 1296px;
@@ -41,7 +41,7 @@
 	--se-sky: #4db8f0;
 }
 .se-site ::selection {
-	background: rgba(47, 107, 242, 0.18);
+	background: rgba(77, 163, 232, 0.18);
 	color: var(--se-ink);
 }
 .se-site .skip-link:focus {
@@ -121,7 +121,7 @@
 	width: 8px;
 	height: 8px;
 	border-radius: 50%;
-	background: conic-gradient(from 200deg, #ff6b5b, #ffb648, #12c6c9, #2f6bf2, #6b5cf6, #ff6b5b);
+	background: conic-gradient(from 200deg, #0b1b4c, #123a86, #0a72c8, #4da3e8, #14c8c8, #0b1b4c);
 }
 
 /* Word-by-word entrance for headings (behaviours/se-words.js). */
@@ -497,7 +497,7 @@ html:not(.reduce-motion) .se-words:not(.is-in) .w {
 	inset: 6% 4% -8%;
 	z-index: 0;
 	border-radius: 40px;
-	background: linear-gradient(120deg, rgba(18, 198, 201, 0.55), rgba(47, 107, 242, 0.45));
+	background: linear-gradient(120deg, rgba(10, 114, 200, 0.55), rgba(77, 163, 232, 0.45));
 	filter: blur(46px);
 	opacity: 0.55;
 	animation: se-vis-glow 7s ease-in-out infinite alternate;
@@ -969,10 +969,10 @@ html.reduce-motion .se-chart__curve { stroke-dashoffset: 0; }
 .sx-code span:first-child {
 	margin-left: 0;
 }
-.sx-code .t-k { background: #ffd2e4; }
+.sx-code .t-k { background: #d6e4f5; }
 .sx-code .t-f { background: #cfe0ff; }
-.sx-code .t-s { background: #d4f5df; }
-.sx-code .t-n { background: #ffe7bf; }
+.sx-code .t-s { background: #cdeceb; }
+.sx-code .t-n { background: #d9f5f4; }
 .sx-code .t-c { background: #f1f2f4; }
 .sx-code .t-pad { background: none; }
 
@@ -990,15 +990,15 @@ html.reduce-motion .se-chart__curve { stroke-dashoffset: 0; }
 }
 .sx-pulses path {
 	fill: none;
-	stroke: #2f6bf2;
+	stroke: #4da3e8;
 	stroke-width: 2.5;
 	stroke-linecap: round;
 	stroke-dasharray: 16 240;
 	animation: sx-flow 2.6s linear infinite;
 }
-.sx-pulses path:nth-child(2) { stroke: #12c6c9; animation-delay: -0.7s; }
-.sx-pulses path:nth-child(3) { stroke: #6b5cf6; animation-delay: -1.3s; }
-.sx-pulses path:nth-child(4) { stroke: #ff6b5b; animation-delay: -1.9s; }
+.sx-pulses path:nth-child(2) { stroke: #0a72c8; animation-delay: -0.7s; }
+.sx-pulses path:nth-child(3) { stroke: #14c8c8; animation-delay: -1.3s; }
+.sx-pulses path:nth-child(4) { stroke: #0b1b4c; animation-delay: -1.9s; }
 @keyframes sx-flow {
 	from { stroke-dashoffset: 256; }
 	to { stroke-dashoffset: 0; }
@@ -1009,7 +1009,7 @@ html.reduce-motion .se-chart__curve { stroke-dashoffset: 0; }
 }
 .sx-nodes .is-core > rect:first-child {
 	fill: #fff;
-	stroke: #2f6bf2;
+	stroke: #4da3e8;
 	stroke-width: 1.5;
 }
 .sx-nodes .sk { fill: #dfe3ea; }
@@ -1027,11 +1027,11 @@ html.reduce-motion .se-chart__curve { stroke-dashoffset: 0; }
 	height: auto;
 }
 .sx-chart__grid { stroke: #f0f2f5; fill: none; }
-.sx-chart__area { fill: rgba(47, 107, 242, 0.06); }
-.sx-chart__limit { stroke: #ffb648; stroke-dasharray: 4 5; fill: none; }
+.sx-chart__area { fill: rgba(77, 163, 232, 0.06); }
+.sx-chart__limit { stroke: #123a86; stroke-dasharray: 4 5; fill: none; }
 .sx-chart__curve {
 	fill: none;
-	stroke: #2f6bf2;
+	stroke: #4da3e8;
 	stroke-width: 2.5;
 	stroke-linecap: round;
 	stroke-dasharray: 420;
@@ -1040,7 +1040,7 @@ html.reduce-motion .se-chart__curve { stroke-dashoffset: 0; }
 }
 .sx-chart__dot {
 	fill: #fff;
-	stroke: #2f6bf2;
+	stroke: #4da3e8;
 	stroke-width: 2;
 	animation: se-blink 5s var(--ease) infinite;
 }
@@ -1070,7 +1070,7 @@ html.reduce-motion .se-chart__curve { stroke-dashoffset: 0; }
 .sx-app__side span:nth-child(5) { width: 58%; }
 .sx-app__side .is-on {
 	height: 22px;
-	background: linear-gradient(90deg, rgba(18, 198, 201, 0.25), rgba(47, 107, 242, 0.2));
+	background: linear-gradient(90deg, rgba(10, 114, 200, 0.25), rgba(77, 163, 232, 0.2));
 }
 .sx-app__main {
 	display: grid;
@@ -1135,9 +1135,9 @@ html.reduce-motion .se-chart__curve { stroke-dashoffset: 0; }
 	height: 14px;
 	border-radius: 99px;
 }
-.st-a { background: #ffe7bf; }
+.st-a { background: #d9f5f4; }
 .st-b { background: #cfe0ff; }
-.st-c { background: #d4f5df; }
+.st-c { background: #cdeceb; }
 .sx-app__rows u {
 	grid-column: 1 / -1;
 	height: 3px;
@@ -1152,7 +1152,7 @@ html.reduce-motion .se-chart__curve { stroke-dashoffset: 0; }
 	width: var(--p);
 	height: 100%;
 	border-radius: 3px;
-	background: linear-gradient(90deg, #12c6c9, #2f6bf2);
+	background: linear-gradient(90deg, #0a72c8, #4da3e8);
 	transform-origin: left;
 	animation: sx-progress 4s var(--ease) infinite alternate;
 }
@@ -1173,7 +1173,7 @@ html.reduce-motion .se-chart__curve { stroke-dashoffset: 0; }
 	flex: 1;
 	height: var(--h);
 	border-radius: 6px 6px 2px 2px;
-	background: linear-gradient(180deg, rgba(47, 107, 242, 0.55), rgba(18, 198, 201, 0.25));
+	background: linear-gradient(180deg, rgba(77, 163, 232, 0.55), rgba(10, 114, 200, 0.25));
 	transform-origin: bottom;
 	animation: se-grow 3.6s var(--ease) infinite alternate;
 }
@@ -1245,7 +1245,7 @@ html.reduce-motion .se-chart__curve { stroke-dashoffset: 0; }
 	content: '';
 	position: absolute;
 	inset: 0;
-	background: linear-gradient(100deg, transparent 30%, rgba(47, 107, 242, 0.08), transparent 70%);
+	background: linear-gradient(100deg, transparent 30%, rgba(77, 163, 232, 0.08), transparent 70%);
 	transform: translateX(-100%);
 	animation: sx-sheen 2.2s ease-in-out infinite;
 }
@@ -1255,7 +1255,7 @@ html.reduce-motion .se-chart__curve { stroke-dashoffset: 0; }
 .sx-caret {
 	width: 2px;
 	height: 14px;
-	background: #2f6bf2;
+	background: #4da3e8;
 	animation: se-caret 1s steps(1) infinite;
 }
 @media (max-width: 520px) {

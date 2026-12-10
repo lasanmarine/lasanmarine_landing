@@ -10,7 +10,7 @@ export const selector = '[data-se-dots]';
 
 const STEP = 20;
 const R = 190; // reach of the pointer, px
-const COLS = [[255, 107, 91], [255, 182, 72], [18, 198, 201], [47, 107, 242], [107, 92, 246]];
+const COLS = [[11, 27, 76], [18, 58, 134], [10, 114, 200], [77, 163, 232], [20, 200, 200]];
 
 export default function seDots(canvas) {
 	const ctx = canvas.getContext('2d');
