@@ -268,6 +268,20 @@ for ( $i = 0; $i < $wave_lines; $i++ ) {
 
 					<span class="ftr__year">&copy; <?php echo esc_html( (string) gmdate( 'Y' ) ); ?></span>
 
+					<?php $profiles = starter_flexible_social_profiles(); ?>
+					<?php if ( ! empty( $profiles ) ) : ?>
+						<ul class="ftr__social" aria-label="<?php echo esc_attr( $is_english ? 'Social media' : 'Mạng xã hội' ); ?>">
+							<?php foreach ( $profiles as $profile ) : ?>
+								<?php $profile_name = sprintf( $is_english ? '%1$s on %2$s' : '%1$s trên %2$s', $site_name, $profile['label'] ); ?>
+								<li>
+									<a href="<?php echo esc_url( $profile['url'] ); ?>" target="_blank" rel="noopener me" aria-label="<?php echo esc_attr( $profile_name ); ?>" title="<?php echo esc_attr( $profile['label'] ); ?>">
+										<?php echo '' !== $profile['brand'] ? starter_flexible_brand_icon( $profile['brand'], 20, true ) : starter_flexible_icon( 'arrowUpRight', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									</a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+
 					<div class="ftr__end-aside">
 						<?php get_template_part( 'template-parts/components/lang-switch', null, array( 'class' => 'lang--footer' ) ); ?>
 						<?php /* Motion toggle (WCAG 2.3.3): turns off scroll effects; remembered per browser. */ ?>

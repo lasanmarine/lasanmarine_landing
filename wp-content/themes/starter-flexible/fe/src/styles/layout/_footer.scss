@@ -208,6 +208,23 @@
 	letter-spacing: 0;
 	color: rgba(11, 27, 76, 0.74);
 }
+/* The company's channels: marks only, in the row's own ink, beside the year. */
+.ftr__social {
+	@apply m-0 flex list-none items-center p-0;
+	gap: 4px;
+}
+.ftr__social a {
+	@apply grid place-items-center;
+	width: 40px;
+	height: 40px;
+	margin-block: -8px;
+	color: var(--steel);
+	transition: color 220ms var(--ease);
+}
+.ftr__social a:hover,
+.ftr__social a:focus-visible {
+	@apply text-marine;
+}
 .ftr__end-aside {
 	/* Everything before it is read left to right; these two close the line. */
 	@apply ml-auto flex flex-wrap items-center;

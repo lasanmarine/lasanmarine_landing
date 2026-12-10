@@ -307,3 +307,46 @@ function starter_flexible_link( $link ): array {
 		'target' => ! empty( $link['target'] ) ? (string) $link['target'] : '_self',
 	);
 }
+
+/**
+ * The company's profiles elsewhere (Settings → Social), placeholders dropped:
+ * an empty link, "#", or a bare fragment on the site's own address is not a
+ * profile yet. Each row says which brand it is, read from the host, so the
+ * footer can show the right mark.
+ *
+ * @return array<int, array{url: string, label: string, brand: string}>
+ */
+function starter_flexible_social_profiles(): array {
+	$brands   = array(
+		'tiktok.com'   => 'tiktok',
+		'youtube.com'  => 'youtube',
+		'youtu.be'     => 'youtube',
+		'facebook.com' => 'facebook',
+		'fb.com'       => 'facebook',
+		'linkedin.com' => 'linkedin',
+	);
+	$names    = array(
+		'tiktok'   => 'TikTok',
+		'youtube'  => 'YouTube',
+		'facebook' => 'Facebook',
+		'linkedin' => 'LinkedIn',
+	);
+	$profiles = array();
+	foreach ( (array) starter_flexible_setting( 'social', array() ) as $row ) {
+		$link = starter_flexible_link( $row['link'] ?? array() );
+		$url  = trim( $link['url'] );
+		$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+		if ( '' === $url || '#' === $url || ( '' === $path && str_ends_with( $url, '#' ) ) ) {
+			continue;
+		}
+		$host  = preg_replace( '/^(www\.|m\.)/', '', strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) ) );
+		$brand = $brands[ $host ] ?? '';
+		$label = '' !== trim( $link['label'] ) ? trim( $link['label'] ) : ( $names[ $brand ] ?? $host );
+		$profiles[] = array(
+			'url'   => $url,
+			'label' => $label,
+			'brand' => $brand,
+		);
+	}
+	return $profiles;
+}

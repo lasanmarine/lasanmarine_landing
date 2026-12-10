@@ -327,7 +327,6 @@ function starter_flexible_render_nav_overlay_markup( array $cta, array $contacts
 	$is_english = function_exists( 'pll_current_language' ) && 'en' === pll_current_language( 'slug' );
 	$phone      = (string) ( $contacts['phone'] ?? '' );
 	$email      = (string) ( $contacts['email'] ?? '' );
-	$social     = (array) ( $contacts['social'] ?? array() );
 
 	// Every child of every top-level item becomes one column, tagged with the
 	// parent it came from — the whole second level, flattened but not orphaned.
@@ -508,16 +507,10 @@ function starter_flexible_render_nav_overlay_markup( array $cta, array $contacts
 				<div class="navx__foot-end">
 					<div class="navx__social">
 						<?php
-						foreach ( $social as $row ) :
-							$link = starter_flexible_link( $row['link'] ?? array() );
-							// A placeholder ("#", or the site's own address) is not a profile yet.
-							$frag_only = '' === trim( (string) wp_parse_url( $link['url'], PHP_URL_PATH ), '/' ) && str_ends_with( $link['url'], '#' );
-							if ( '' === $link['url'] || '#' === $link['url'] || $frag_only ) {
-								continue;
-							}
+						foreach ( starter_flexible_social_profiles() as $profile ) :
 							?>
-							<a href="<?php echo esc_url( $link['url'] ); ?>">
-								<?php echo esc_html( $link['label'] ); ?>
+							<a href="<?php echo esc_url( $profile['url'] ); ?>" target="_blank" rel="noopener">
+								<?php echo esc_html( $profile['label'] ); ?>
 								<?php echo starter_flexible_icon( 'arrowUpRight', 13 ); // phpcs:ignore ?>
 							</a>
 						<?php endforeach; ?>

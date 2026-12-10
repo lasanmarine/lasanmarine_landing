@@ -6,6 +6,7 @@
  *   php tools/seo-settings.php [--dry-run] [--purge-yoast]
  *   WP_PATH=/home/lasanmarinecom/lasanmarine.com WP_HOME=https://lasanmarine.com php ~/lasan-tools/seo-settings.php
  *
+ * - Social profiles (TikTok, YouTube): footer, menu panel, schema sameAs.
  * - Site name "Công ty TNHH Lasan Marine" (Settings → General), English
  *   "Lasan Marine Co., Ltd." through Polylang's string translations: it is
  *   %%sitetitle%% in every title and og:site_name.
@@ -232,6 +233,26 @@ if ( class_exists( 'PLL_MO' ) && function_exists( 'PLL' ) ) {
 		}
 		if ( $changed && ! $dry ) {
 			$mo->export_to_db( $en );
+		}
+	}
+}
+
+// The company's channels (Settings → Social): marks in the footer, links in
+// the menu panel, and the Organization's sameAs. Replaces the whole list.
+$profiles = array(
+	array( 'link' => array( 'title' => 'TikTok', 'url' => 'https://www.tiktok.com/@lasanmarine', 'target' => '_blank' ) ),
+	array( 'link' => array( 'title' => 'YouTube', 'url' => 'https://www.youtube.com/@lasanmarine', 'target' => '_blank' ) ),
+);
+if ( function_exists( 'update_field' ) ) {
+	$current = array_map(
+		static fn( $row ) => (string) ( $row['link']['url'] ?? '' ),
+		(array) get_field( 'social', 'option' )
+	);
+	$next    = array_map( static fn( $row ) => $row['link']['url'], $profiles );
+	if ( $current !== $next ) {
+		printf( "  social = %s\n", implode( ', ', $next ) );
+		if ( ! $dry ) {
+			update_field( 'field_sfs_social', $profiles, 'option' );
 		}
 	}
 }
