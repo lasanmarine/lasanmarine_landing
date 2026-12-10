@@ -266,7 +266,7 @@ export default function heroFlow(canvas) {
 
 	const resize = () => {
 		const r = canvas.getBoundingClientRect();
-		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1.6e6 / Math.max(1, r.width * r.height)));
 		w = Math.max(1, Math.round(r.width));
 		h = Math.max(1, Math.round(r.height));
 		canvas.width = Math.round(w * dpr);
@@ -277,21 +277,16 @@ export default function heroFlow(canvas) {
 	const draw = () => {
 		ctx.clearRect(0, 0, w, h);
 		const wide = w >= 1000;
-		// Side elevation, the hull's length across the whole screen, slowly
-		// drawing nearer and easing back (a ~28 s breath).
-		const zoom = 1 + 0.14 * (0.5 - 0.5 * Math.cos((t * Math.PI * 2) / 28));
-		const S0 = wide ? w * 1.02 : w * 1.12;
-		const base0 = wide ? h * 0.9 : h * 0.97;
-		const ax = w * 0.72;
-		const ay = base0 - S0 * 0.08;
-		const S = S0 * zoom;
-		const cx = ax + (w / 2 - ax) * zoom;
-		const base = ay + (base0 - ay) * zoom;
+		// Side elevation, the hull held still, a little larger than the screen
+		// is wide, its keel well above the fold.
+		const S = wide ? w * 1.14 : w * 1.22;
+		const cx = wide ? w * 0.53 : w * 0.5;
+		const base = wide ? h * 0.8 : h * 0.92;
 
-		// Swell: heave and pitch; a hint of yaw and tilt so the sections show depth.
-		const heave = Math.sin(t * 0.9) * 0.004;
-		const pitch = Math.sin(t * 0.6 + 1) * 0.008;
-		const yaw = 0.06 + Math.sin(t * 0.15) * 0.03;
+		// Still: no swell; a hint of yaw and tilt so the sections show depth.
+		const heave = 0;
+		const pitch = 0;
+		const yaw = 0.06;
 		const tilt = 0.1;
 		const [cyw, syw] = [Math.cos(yaw), Math.sin(yaw)];
 		const [cp, sp] = [Math.cos(pitch), Math.sin(pitch)];
@@ -352,12 +347,13 @@ export default function heroFlow(canvas) {
 			const g = ctx.createLinearGradient(pts[i0][0], pts[i0][1], pts[i1][0], pts[i1][1]);
 			g.addColorStop(0, 'rgba(20, 200, 200, 0)');
 			g.addColorStop(1, 'rgba(20, 200, 200, 0.9)');
+			// Glow without shadowBlur: a wide faint pass under the bright one.
+			ctx.strokeStyle = 'rgba(20, 200, 200, 0.12)';
+			ctx.lineWidth = outline ? 7 : 5;
+			stroke(pts, Math.round((i0 + i1) / 2), i1);
 			ctx.strokeStyle = g;
 			ctx.lineWidth = outline ? 2.4 : 1.8;
-			ctx.shadowBlur = 8;
-			ctx.shadowColor = 'rgba(20, 200, 200, 0.8)';
 			stroke(pts, i0, i1);
-			ctx.shadowBlur = 0;
 			ctx.fillStyle = '#ffffff';
 			ctx.beginPath();
 			ctx.arc(pts[i1][0], pts[i1][1], outline ? 2.2 : 1.7, 0, Math.PI * 2);
