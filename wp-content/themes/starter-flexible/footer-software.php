@@ -83,11 +83,13 @@ $slogan    = array_map( static fn( $w ) => mb_strtolower( $w ), $slogan );
 			</div>
 		</div>
 		<?php if ( count( $slogan ) > 1 ) : ?>
-			<?php /* The company line, very large, cut by the bottom edge; rises as the page ends. */ ?>
+			<?php /* The company line, very large, on the content column; rises as the page ends. */ ?>
+			<div class="se-wrap">
 			<p class="se-ftr__word" lang="en">
 				<span><?php echo esc_html( ucfirst( $slogan[0] ) ); ?></span>
 				<span><?php echo esc_html( implode( ' ', array_slice( $slogan, 1, -1 ) ) ); ?> <em><?php echo esc_html( end( $slogan ) ); ?></em></span>
 			</p>
+			</div>
 		<?php endif; ?>
 	</footer>
 
