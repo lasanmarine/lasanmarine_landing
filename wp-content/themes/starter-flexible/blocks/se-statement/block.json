@@ -1,0 +1,22 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "acf/se-statement",
+    "title": "SE \u2014 Statement",
+    "description": "Software Engineering: a row of icons on an arc, then one large sentence whose end types itself through a list.",
+    "category": "flexible-blocks",
+    "icon": "editor-quote",
+    "keywords": [
+        "software",
+        "engineering"
+    ],
+    "supports": {
+        "anchor": true,
+        "jsx": false
+    },
+    "acf": {
+        "blockVersion": 3,
+        "mode": "preview",
+        "renderCallback": "AcfBlockRenderCallback"
+    }
+}

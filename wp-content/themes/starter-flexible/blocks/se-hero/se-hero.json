@@ -49,10 +49,11 @@
       "name": "visual",
       "type": "select",
       "choices": {
-        "scan": "Scan to CAD (point cloud → hull)",
-        "none": "None (compact hero)"
+        "swirl": "Particle swirl (centred)",
+        "scan": "Scan to CAD window (split)",
+        "none": "None (compact)"
       },
-      "default_value": "scan",
+      "default_value": "swirl",
       "return_format": "value"
     },
     {

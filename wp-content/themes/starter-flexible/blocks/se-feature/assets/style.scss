@@ -1,19 +1,49 @@
-/* SE Feature — text beside a live window; `--reverse` swaps the sides. */
+/* SE Feature — title and copy on the left; on the right a large soft card
+   holding the product window, with coloured light turning slowly behind it
+   (the glow). `--reverse` swaps the sides. */
 .se-feature__grid {
 	display: grid;
-	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+	grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
 	align-items: center;
-	gap: clamp(36px, 6vw, 96px);
+	gap: clamp(40px, 6vw, 112px);
 }
 .se-feature--reverse .se-feature__visual {
 	order: -1;
 }
 .se-feature--text .se-feature__grid {
 	grid-template-columns: minmax(0, 1fr);
-	max-width: 820px;
+	max-width: 860px;
 }
 .se-feature__copy .se-h2 {
-	font-size: clamp(28px, 3.2vw, 44px);
+	font-size: clamp(32px, 3.4vw, 46px);
+}
+.se-feature__visual {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	padding: clamp(28px, 5vw, 72px) clamp(20px, 4vw, 56px);
+	border-radius: clamp(24px, 3vw, 40px);
+	background: var(--se-soft-2);
+}
+.se-feature__visual::before {
+	/* The glow: a conic ring of the five colours, blurred, turning. */
+	content: '';
+	position: absolute;
+	inset: 14% 10%;
+	z-index: -1;
+	border-radius: 50%;
+	background: conic-gradient(from var(--se-glow, 0deg), #ff6b5b, #ffb648, #12c6c9, #2f6bf2, #6b5cf6, #ff6b5b);
+	filter: blur(48px);
+	opacity: 0.55;
+	animation: se-glow-turn 12s linear infinite;
+}
+@property --se-glow {
+	syntax: '<angle>';
+	initial-value: 0deg;
+	inherits: false;
+}
+@keyframes se-glow-turn {
+	to { --se-glow: 360deg; }
 }
 @media (max-width: 960px) {
 	.se-feature__grid {

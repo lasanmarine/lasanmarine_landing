@@ -24,7 +24,7 @@ $main_site = '' !== $main_site ? $main_site : home_url( '/' );
 			<div class="se-ftr__top">
 				<div class="se-ftr__brand">
 					<a href="<?php echo esc_url( '' !== $se_home ? $se_home : home_url( '/' ) ); ?>" class="se-brand">
-						<img src="<?php echo esc_url( $theme_uri . '/assets/images/logo-lasan-light.svg' ); ?>" alt="Lasan Marine" width="226" height="32" />
+						<img src="<?php echo esc_url( $theme_uri . '/assets/images/logo-lasan.svg' ); ?>" alt="Lasan Marine" width="226" height="32" />
 						<span class="se-brand__for">for Software Engineering</span>
 					</a>
 					<p>Engineering software for problems off-the-shelf tools do not solve: scan to CAD, CAD automation, simulation, technical web platforms and AI agents.</p>

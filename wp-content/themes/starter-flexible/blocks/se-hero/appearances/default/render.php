@@ -18,11 +18,12 @@ if ( empty( $data->should_render ) ) {
 }
 ?><section class="<?php echo esc_attr( $data->module_class ); ?>"<?php if ( $data->anchor ) : ?> id="<?php echo esc_attr( $data->anchor ); ?>"<?php endif; ?>>
 	<div class="se-hero__bg" aria-hidden="true">
-		<span class="se-orb se-orb--a"></span>
-		<span class="se-orb se-orb--b"></span>
-		<span class="se-orb se-orb--c"></span>
-		<span class="se-hero__grid-lines"></span>
-		<canvas class="se-hero__field" data-se-field></canvas>
+		<?php if ( 'scan' === $data->visual ) : ?>
+			<canvas class="se-hero__field" data-se-field></canvas>
+		<?php else : ?>
+			<?php /* A swirl of particles that follows the pointer (behaviours/se-swirl.js). */ ?>
+			<canvas class="se-hero__swirl" data-se-swirl<?php echo 'none' === $data->visual ? ' data-compact' : ''; ?>></canvas>
+		<?php endif; ?>
 	</div>
 	<div class="se-wrap se-hero__grid">
 		<div class="se-hero__copy" data-reveal>

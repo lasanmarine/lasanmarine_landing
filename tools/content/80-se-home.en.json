@@ -15,10 +15,10 @@
 			"fields": {
 				"eyebrow": "",
 				"headline": "Engineering software for the problems",
-				"headline_accent": "off-the-shelf tools can't solve.",
-				"lead": "Scan to CAD, CAD plugins, simulation engines, technical web platforms and AI agents, built by engineers who design ships for a living and write production code. Hard geometry, real physics, messy data: bring it to us.",
-				"visual": "scan",
-				"ticker": "Scan to CAD\nReverse engineering\nPoint cloud processing\nRhino & Grasshopper plugins\nAutoCAD automation\nHydrostatics & stability\nCFD & FEA pipelines\n3D on the web\nEngineering web platforms\nAI agents\nCalculation reports",
+				"headline_accent": "off‑the‑shelf tools can't solve.",
+				"lead": "Scan to CAD, CAD plugins, simulation engines, technical platforms and AI agents, built by naval architects who write production code. Hard geometry, real physics, messy data: bring it to us.",
+				"visual": "swirl",
+				"ticker": "",
 				"primary": {
 					"label": "Start a project",
 					"page": "contact_en"
@@ -27,7 +27,20 @@
 					"label": "See what we build",
 					"page": "se_capabilities"
 				},
-				"stats": "300+|vessel design packages behind our tools\n6|kinds of engineering software, one team\n100%|of the code delivered to you"
+				"stats": ""
+			}
+		},
+		{
+			"type": "se-reel",
+			"fields": {
+				"caption": "hull_scan.e57  →  hull.3dm"
+			}
+		},
+		{
+			"type": "se-statement",
+			"fields": {
+				"text": "Lasan Marine for Software Engineering is a team of naval architects who write production code, so you can build",
+				"words": "scan-to-CAD pipelines\nCAD plugins that follow your rules\ncalculation engines you can trust\nplatforms for your whole yard\n3D viewers that run anywhere\nAI agents that read the rules"
 			}
 		},
 		{

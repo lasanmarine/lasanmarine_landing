@@ -1,0 +1,27 @@
+{
+  "key": "group_se_reel",
+  "title": "SE \u2014 Reel",
+  "fields": [
+    {
+      "key": "field_ser_caption",
+      "label": "Caption",
+      "name": "caption",
+      "type": "text"
+    },
+    {
+      "key": "field_ser_custom_class",
+      "label": "Custom Class",
+      "name": "custom_class",
+      "type": "text"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/se-reel"
+      }
+    ]
+  ]
+}

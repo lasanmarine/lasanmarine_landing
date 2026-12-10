@@ -16,7 +16,7 @@
 	left: 0;
 	right: 0;
 	height: 1px;
-	background: linear-gradient(90deg, #12c6c9, #2f6bf2 60%, var(--se-line-2));
+	background: linear-gradient(90deg, #ff6b5b, #ffb648 20%, #12c6c9 45%, #2f6bf2 70%, #6b5cf6);
 	transform-origin: left;
 	animation: se-rail 1.6s cubic-bezier(0.2, 0.9, 0.2, 1) both;
 	animation-timeline: view();
@@ -35,19 +35,19 @@
 	height: 40px;
 	margin-bottom: 8px;
 	border-radius: 10px;
-	background: var(--se-grad);
+	background: var(--se-ink);
 	color: #fff;
 	font-family: var(--se-mono);
 	font-size: 13px;
-	font-weight: 600;
-	box-shadow: 0 0 0 6px var(--se-bg), 0 10px 24px -10px rgba(26, 134, 224, 0.8);
+	font-weight: 500;
+	box-shadow: 0 0 0 6px var(--se-bg);
 }
 .se-step__title {
 	margin: 0;
 	color: var(--se-ink);
 	font-family: var(--display);
-	font-size: 18px;
-	font-weight: 650;
+	font-size: 19px;
+	font-weight: 500;
 	letter-spacing: -0.01em;
 }
 .se-step__desc {

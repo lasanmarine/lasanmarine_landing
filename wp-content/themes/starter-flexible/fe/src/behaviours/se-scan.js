@@ -5,6 +5,10 @@
 //   waterlines and sheer; the cloud fades behind the finished lines; repeat.
 //   The stage labels beside it ([data-se-stage]) follow along.
 // mode "wire": the finished lines only, turning — a 3D viewer.
+// mode "reel": the scan as a show piece on black: a dense cloud coloured
+//   along the hull (warm aft → aqua → blue → violet forward), added light so
+//   it glows where it is dense, lines with a soft bloom; the pointer turns
+//   and tips it.
 //
 // ~30 fps, only on screen and in a visible tab. With motion off it draws the
 // finished model once and stops.
@@ -82,12 +86,58 @@ const ease = (v) => v * v * (3 - 2 * v);
 export default function seScan(canvas) {
 	const ctx = canvas.getContext('2d');
 	if (!ctx) return null;
-	const mode = canvas.dataset.mode === 'wire' ? 'wire' : 'scan';
-	const host = canvas.closest('.se-win__body');
+	const mode = ['wire', 'reel'].includes(canvas.dataset.mode) ? canvas.dataset.mode : 'scan';
+	const reel = mode === 'reel';
+	const look = { yaw: 0, tilt: 0, ty: 0, tt: 0 };
+	const zone = canvas.closest('section') || canvas.parentElement;
+	const host = canvas.closest('.se-win__body, .se-reel__panel');
 	const stages = host ? [...host.querySelectorAll('[data-se-stage]')] : [];
 
-	const cloud = mode === 'scan' ? buildCloud(2400) : [];
-	const curves = buildCurves();
+	let cloud = mode === 'wire' ? [] : buildCloud(reel ? 6500 : 2400);
+	// Reel colours: by position along the hull, a little by height.
+	const REEL = [[255, 107, 91], [255, 182, 72], [18, 198, 201], [47, 107, 242], [107, 92, 246]];
+	const reelColour = (x, z) => {
+		const f = Math.max(0, Math.min(0.999, (x / L + 0.5) * 0.9 + (z / D) * 0.12 + 0.03)) * (REEL.length - 1);
+		const a = REEL[Math.floor(f)];
+		const b = REEL[Math.floor(f) + 1];
+		const k = f - Math.floor(f);
+		return a.map((c, j) => Math.round(c + (b[j] - c) * k));
+	};
+	for (const p of cloud) p.c = reel ? reelColour(p.x, p.z) : null;
+
+	// The reel shows a real hull when one is given (data-hull: KH2's sections,
+	// waterlines, edges and surface points), scaled to this canvas's units.
+	if (reel && canvas.dataset.hull) {
+		const K = L;
+		const map = ([x, y, z]) => [x * K, y * K, z * K - 0.3];
+		fetch(canvas.dataset.hull)
+			.then((r) => (r.ok ? r.json() : null))
+			.then((data) => {
+				if (!data?.cloud?.length) return;
+				const pts = [];
+				for (const q of data.cloud) {
+					for (const side of [1, -1]) {
+						const [x, y, z] = map([q[0], q[1] * side, q[2]]);
+						pts.push({ x, y, z, n: [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5], c: reelColour(x, z) });
+					}
+				}
+				cloud = pts;
+				const mirror = (a) => a.map(([x, y, z]) => [x, -y, z]);
+				const cs = [];
+				for (const st of data.stations) cs.push({ kind: 'station', pts: [...mirror(st.pts).reverse(), ...st.pts].map(map) });
+				for (const wl of data.waterlines) {
+					cs.push({ kind: 'wl', pts: wl.pts.map(map) });
+					cs.push({ kind: 'wl', pts: mirror(wl.pts).map(map) });
+				}
+				for (const e of data.edges) {
+					cs.push({ kind: 'sheer', pts: e.map(map) });
+					cs.push({ kind: 'sheer', pts: mirror(e).map(map) });
+				}
+				curves = cs;
+			})
+			.catch(() => {});
+	}
+	let curves = buildCurves();
 
 	let w = 0;
 	let h = 0;
@@ -111,7 +161,7 @@ export default function seScan(canvas) {
 	const project = (x, y, z, rot) => {
 		const cr = Math.cos(rot);
 		const sr = Math.sin(rot);
-		const tilt = 0.36;
+		const tilt = (reel ? 0.62 : 0.36) + look.tilt;
 		const ct = Math.cos(tilt);
 		const st = Math.sin(tilt);
 		// turn about the vertical, then tip toward the viewer
@@ -120,8 +170,8 @@ export default function seScan(canvas) {
 		const y2 = y1 * ct - z * st;
 		const z2 = y1 * st + z * ct;
 		const persp = 6 / (6 + y2);
-		const s = Math.min(w / 2.75, h / 1.25);
-		return [w / 2 + x1 * s * persp, h * 0.46 - z2 * s * persp, persp];
+		const s = reel ? Math.min(w / 2.9, h / 1.05) : Math.min(w / 2.75, h / 1.25);
+		return [w / 2 + x1 * s * persp, h * (reel ? 0.5 : 0.46) - z2 * s * persp, persp];
 	};
 
 	const drawCurve = (c, rot, frac, style) => {
@@ -145,7 +195,9 @@ export default function seScan(canvas) {
 	const draw = (finished = false) => {
 		ctx.clearRect(0, 0, w, h);
 		// a slow sway around a three-quarter view, bow to the right, never end-on
-		const rot = mode === 'wire' ? -0.5 + t * 0.22 : -0.42 + Math.sin(t * 0.22) * 0.32;
+		look.yaw += (look.ty - look.yaw) * 0.06;
+		look.tilt += (look.tt - look.tilt) * 0.06;
+		const rot = (mode === 'wire' ? -0.5 + t * 0.22 : reel ? -0.62 + Math.sin(t * 0.18) * 0.38 : -0.42 + Math.sin(t * 0.22) * 0.32) + look.yaw;
 		const phase = finished ? 1 : mode === 'wire' ? 1 : (t % CYCLE) / CYCLE;
 
 		// scan → settle (0–.3), sections (.3–.55), lines (.55–.8), hold (.8–1)
@@ -155,8 +207,34 @@ export default function seScan(canvas) {
 		const cloudAlpha = mode === 'wire' ? 0 : 0.85 - 0.6 * lineFrac;
 		const fadeOut = finished || mode === 'wire' ? 1 : 1 - ease(clamp01((phase - 0.94) / 0.06));
 
-		if (mode === 'scan' && !finished) setStage(phase < 0.3 ? 0 : phase < 0.62 ? 1 : 2);
+		if (mode !== 'wire' && !finished) setStage(phase < 0.3 ? 0 : phase < 0.62 ? 1 : 2);
 		if (finished) setStage(2);
+
+		if (reel) {
+			// Glowing cloud: additive dots, bigger and brighter near the viewer.
+			ctx.globalCompositeOperation = 'lighter';
+			const ca = 1 - 0.55 * lineFrac;
+			for (const p of cloud) {
+				const j = noise * 0.06;
+				const [px, py, s] = project(p.x + p.n[0] * j, p.y + p.n[1] * j, p.z + p.n[2] * j, rot);
+				const near = Math.min(1, Math.max(0, (s - 0.85) * 3));
+				ctx.fillStyle = `rgba(${p.c[0]}, ${p.c[1]}, ${p.c[2]}, ${(ca * (0.4 + 0.6 * near)).toFixed(3)})`;
+				const r = 1.4 + near * 1.6;
+				ctx.fillRect(px - r / 2, py - r / 2, r, r);
+			}
+			ctx.shadowBlur = 12;
+			ctx.lineWidth = 1.4;
+			for (const c of curves) {
+				const frac = c.kind === 'station' ? secFrac : lineFrac;
+				if (frac <= 0) continue;
+				const col = c.kind === 'station' ? `rgba(120, 240, 235, ${(0.8 * fadeOut).toFixed(3)})` : `rgba(255, 255, 255, ${(0.9 * fadeOut).toFixed(3)})`;
+				ctx.shadowColor = c.kind === 'station' ? 'rgba(18, 198, 201, 0.9)' : 'rgba(120, 170, 255, 0.9)';
+				drawCurve(c, rot, frac, col);
+			}
+			ctx.shadowBlur = 0;
+			ctx.globalCompositeOperation = 'source-over';
+			return;
+		}
 
 		if (cloudAlpha > 0.01) {
 			for (const p of cloud) {
@@ -199,8 +277,21 @@ export default function seScan(canvas) {
 		raf = 0;
 	};
 
+	const onMove = (e) => {
+		if (!reel) return;
+		const r = canvas.getBoundingClientRect();
+		look.ty = ((e.clientX - r.left) / r.width - 0.5) * 1.1;
+		look.tt = ((e.clientY - r.top) / r.height - 0.5) * 0.5;
+	};
+	const onLeave = () => {
+		look.ty = 0;
+		look.tt = 0;
+	};
+	zone.addEventListener('pointermove', onMove);
+	zone.addEventListener('pointerleave', onLeave);
+
 	resize();
-	t = mode === 'scan' ? CYCLE * 0.62 : 0; // first frame already shows the lines
+	t = mode === 'scan' ? CYCLE * 0.62 : reel ? CYCLE * 0.1 : 0; // the scan opens on its lines; the reel on the raw cloud
 	draw(!allowed);
 
 	const ro = new ResizeObserver(() => {
@@ -230,6 +321,8 @@ export default function seScan(canvas) {
 		ro.disconnect();
 		io.disconnect();
 		document.removeEventListener('visibilitychange', onVis);
+		zone.removeEventListener('pointermove', onMove);
+		zone.removeEventListener('pointerleave', onLeave);
 		offMotion();
 	};
 }

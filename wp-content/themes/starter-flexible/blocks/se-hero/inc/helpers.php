@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Starter_Flexible_Block_Se_Hero extends Starter_Flexible_Abstract_Block {
 	protected function defaults(): array {
-		return array( 'eyebrow' => '', 'headline' => '', 'headline_accent' => '', 'lead' => '', 'primary' => array(), 'secondary' => array(), 'visual' => 'scan', 'ticker' => '', 'stats' => '', 'custom_class' => '' );
+		return array( 'eyebrow' => '', 'headline' => '', 'headline_accent' => '', 'lead' => '', 'primary' => array(), 'secondary' => array(), 'visual' => 'swirl', 'ticker' => '', 'stats' => '', 'custom_class' => '' );
 	}
 
 	protected function base_class(): string {
@@ -20,7 +20,7 @@ final class Starter_Flexible_Block_Se_Hero extends Starter_Flexible_Abstract_Blo
 	}
 
 	protected function prepare( array $data ): array {
-		$data['visual']        = in_array( $data['visual'], array( 'scan', 'none' ), true ) ? $data['visual'] : 'scan';
+		$data['visual']        = in_array( $data['visual'], array( 'swirl', 'scan', 'none' ), true ) ? $data['visual'] : 'swirl';
 		$data['ticker']        = starter_flexible_se_lines( $data['ticker'] );
 		$stats                 = array();
 		foreach ( starter_flexible_se_lines( $data['stats'] ) as $line ) {
@@ -40,7 +40,7 @@ final class Starter_Flexible_Block_Se_Hero extends Starter_Flexible_Abstract_Blo
 		$data['stats']         = $stats;
 		$data['primary_html']  = starter_flexible_se_button( $data['primary'], 'solid' );
 		$data['secondary_html'] = starter_flexible_se_button( $data['secondary'], 'ghost' );
-		$data['custom_class'] = trim( $data['custom_class'] . ( 'none' === $data['visual'] ? ' se-hero--compact' : '' ) );
+		$data['custom_class'] = trim( $data['custom_class'] . ( 'scan' === $data['visual'] ? ' se-hero--split' : ' se-hero--centred' ) . ( 'none' === $data['visual'] ? ' se-hero--compact' : '' ) );
 		$data['should_render'] = $this->has_text( $data['headline'] );
 		return $data;
 	}

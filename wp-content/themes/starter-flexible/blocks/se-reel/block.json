@@ -1,0 +1,22 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "acf/se-reel",
+    "title": "SE \u2014 Reel",
+    "description": "Software Engineering: a wide dark panel with the glowing scan-to-CAD point cloud.",
+    "category": "flexible-blocks",
+    "icon": "format-video",
+    "keywords": [
+        "software",
+        "engineering"
+    ],
+    "supports": {
+        "anchor": true,
+        "jsx": false
+    },
+    "acf": {
+        "blockVersion": 3,
+        "mode": "preview",
+        "renderCallback": "AcfBlockRenderCallback"
+    }
+}

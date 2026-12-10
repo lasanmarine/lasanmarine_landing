@@ -1,0 +1,37 @@
+{
+  "key": "group_se_statement",
+  "title": "SE \u2014 Statement",
+  "fields": [
+    {
+      "key": "field_sest_text",
+      "label": "Sentence (before the typed part)",
+      "name": "text",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": ""
+    },
+    {
+      "key": "field_sest_words",
+      "label": "Typed endings (one per line)",
+      "name": "words",
+      "type": "textarea",
+      "rows": 5,
+      "new_lines": ""
+    },
+    {
+      "key": "field_sest_custom_class",
+      "label": "Custom Class",
+      "name": "custom_class",
+      "type": "text"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/se-statement"
+      }
+    ]
+  ]
+}

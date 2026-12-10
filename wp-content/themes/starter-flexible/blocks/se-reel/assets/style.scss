@@ -1,0 +1,68 @@
+/* SE Reel — a wide black panel, nearly full width, large radius; the glowing
+   point cloud inside (se-scan.js, reel mode); stage names at the foot. */
+.se-reel {
+	padding-inline: clamp(8px, 1vw, 16px);
+}
+.se-reel__panel {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 16 / 8.6;
+	min-height: 420px;
+	border-radius: clamp(24px, 3vw, 44px);
+	background:
+		radial-gradient(60% 70% at 50% 55%, rgba(47, 107, 242, 0.16), transparent 70%),
+		#000;
+	cursor: grab;
+}
+.se-reel__canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.se-reel__stages {
+	position: absolute;
+	left: 50%;
+	bottom: clamp(18px, 3vw, 36px);
+	display: flex;
+	gap: 6px;
+	margin: 0;
+	padding: 6px;
+	list-style: none;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.06);
+	transform: translateX(-50%);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+.se-reel__stages li {
+	padding: 8px 16px;
+	border-radius: 999px;
+	color: rgba(255, 255, 255, 0.55);
+	font-family: var(--display);
+	font-size: 14px;
+	white-space: nowrap;
+	transition: background 400ms var(--ease), color 400ms var(--ease);
+}
+.se-reel__stages li.is-on {
+	background: rgba(255, 255, 255, 0.14);
+	color: #fff;
+}
+.se-reel__caption {
+	position: absolute;
+	top: clamp(18px, 3vw, 36px);
+	left: clamp(20px, 3vw, 40px);
+	margin: 0;
+	color: rgba(255, 255, 255, 0.6);
+	font-family: var(--se-mono);
+	font-size: 13px;
+}
+@media (max-width: 640px) {
+	.se-reel__panel {
+		aspect-ratio: 4 / 5;
+	}
+	.se-reel__stages li {
+		padding: 6px 10px;
+		font-size: 12px;
+	}
+}
