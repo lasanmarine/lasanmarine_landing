@@ -31,12 +31,16 @@ $slide_label = __( 'Slide %d', 'starter-flexible' );
 >
 	<?php /* The moving backdrop: a gradient field and contour lines that drift, drawn by the hero-flow behaviour (still when motion is off). */ ?>
 	<div class="hero__bg" aria-hidden="true">
-		<span class="hero__glow hero__glow--a"></span>
-		<span class="hero__glow hero__glow--b"></span>
 		<canvas class="hero__flow" data-hero-flow></canvas>
 	</div>
 
 	<div class="container hero__split">
+		<?php if ( ! $data->has_media ) : ?>
+			<?php /* No photograph: a lines plan draws itself (behaviours/hero-lines.js). */ ?>
+			<div class="hero__plan" aria-hidden="true">
+				<svg class="hero__plan-svg" viewBox="0 0 1000 660" data-hero-lines></svg>
+			</div>
+		<?php endif; ?>
 		<?php if ( $data->has_media ) : ?>
 		<div class="hero__media">
 			<?php foreach ( $data->slides as $i => $slide ) : ?>
@@ -97,7 +101,7 @@ $slide_label = __( 'Slide %d', 'starter-flexible' );
 					starter_flexible_render_hero_button( $data->secondary, 'secondary', 'arrowUpRight' );
 					?>
 					<?php if ( ! empty( $data->tertiary ) ) : ?>
-						<a class="btn btn--lg hero__software" href="<?php echo esc_url( $data->tertiary['url'] ); ?>"<?php echo '_blank' === $data->tertiary['target'] ? ' target="_blank" rel="noopener"' : ''; ?>>
+						<a class="btn btn--lg btn--secondary hero__software" href="<?php echo esc_url( $data->tertiary['url'] ); ?>"<?php echo '_blank' === $data->tertiary['target'] ? ' target="_blank" rel="noopener"' : ''; ?>>
 							<span class="hero__software-glyph" aria-hidden="true">&lt;/&gt;</span>
 							<?php echo esc_html( $data->tertiary['label'] ); ?>
 							<?php echo starter_flexible_icon_swap( 'arrowUpRight', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

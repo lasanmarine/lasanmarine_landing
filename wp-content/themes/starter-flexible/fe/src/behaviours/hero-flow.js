@@ -11,13 +11,13 @@ import { motion } from '../lib/stores/motion.svelte.js';
 
 export const selector = '[data-hero-flow]';
 
-const LINES = 22;
-const RUNNERS = 14;
+const LINES = 12;
+const RUNNERS = 0;
 const FRAME_MS = 1000 / 30;
 
 /** Height of line `i` at x (0..1) and time t (seconds), as a fraction of the canvas. */
 function lineY(i, x, t) {
-	const base = 0.08 + (i / (LINES - 1)) * 0.9; // spread down the hero, the last ones below the fold
+	const base = 0.6 + (i / (LINES - 1)) * 0.42; // spread down the hero, the last ones below the fold
 	const k = 1 + i * 0.045;
 	const a = 0.022 + i * 0.0016;
 	return (
@@ -81,9 +81,9 @@ export default function heroFlow(canvas) {
 		for (let i = 0; i < LINES; i++) {
 			const depth = i / (LINES - 1);
 			const grad = ctx.createLinearGradient(0, 0, width, 0);
-			grad.addColorStop(0, `rgba(20, 200, 200, ${0.08 + depth * 0.14})`);
-			grad.addColorStop(0.55, `rgba(10, 114, 200, ${0.16 + depth * 0.22})`);
-			grad.addColorStop(1, `rgba(11, 27, 76, ${0.08 + depth * 0.12})`);
+			grad.addColorStop(0, `rgba(20, 200, 200, ${0.05 + depth * 0.08})`);
+			grad.addColorStop(0.55, `rgba(10, 114, 200, ${0.08 + depth * 0.14})`);
+			grad.addColorStop(1, `rgba(11, 27, 76, ${0.04 + depth * 0.08})`);
 			ctx.strokeStyle = grad;
 			ctx.lineWidth = 1 + depth * 0.6;
 			ctx.beginPath();
