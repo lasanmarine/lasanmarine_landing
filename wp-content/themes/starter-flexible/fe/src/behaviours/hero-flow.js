@@ -219,13 +219,28 @@ function buildFromHull(data) {
 export default function heroFlow(canvas) {
 	const ctx = canvas.getContext('2d');
 	if (!ctx) return null;
-	const HULL = ['station', 'wl', 'sheer'];
-	let model = buildModel().filter((l) => HULL.includes(l.kind));
+	// A few lines only: the outline (edges), three waterlines, six stations —
+	// each the near half — and each with its own pen running along it.
+	const pick = (lines) => {
+		const out = [];
+		const half = (pts) => pts.slice(Math.floor(pts.length / 2));
+		let wl = 0;
+		for (const L of lines) {
+			if (L.kind === 'sheer') out.push(L);
+			else if (L.kind === 'wl') {
+				if (L.pts.some((p) => p[1] < -1e-4)) continue; // port copies
+				if (wl++ % 3 === 1) out.push(L);
+			} else if (L.kind === 'station' && L.u !== null) {
+				if ([0.15, 0.3, 0.45, 0.6, 0.75, 0.9].some((u) => Math.abs(L.u - u) < 0.026)) out.push({ ...L, pts: half(L.pts) });
+			}
+		}
+		return out.map((L, i) => ({ ...L, phase: (i * 0.37) % 1, speed: 0.11 + ((i * 7) % 5) * 0.018 }));
+	};
+	let model = pick(buildModel());
 	// Parametric stand-in: lamp position and the plane the water lies on.
 	let vessel = { lamp: [0.6 - 0.5, 0, sheer(0.6) + D * 2.4], zc: D * 0.6, B, wl: D * 0.55, dims: null };
 	// Seconds since the current model appeared: drives the build-up.
 	let age = 0;
-	const particles = Array.from({ length: 14 }, (_, i) => ({ line: i, s: Math.random(), v: 0.05 + Math.random() * 0.05 }));
 	const src = canvas.dataset.hull;
 	if (src) {
 		fetch(src)
@@ -233,7 +248,7 @@ export default function heroFlow(canvas) {
 			.then((data) => {
 				if (!data?.stations?.length) return;
 				const real = buildFromHull(data);
-				model = real.lines.filter((l) => HULL.includes(l.kind));
+				model = pick(real.lines);
 				vessel = real;
 				age = 0;
 				draw();
@@ -262,21 +277,26 @@ export default function heroFlow(canvas) {
 	const draw = () => {
 		ctx.clearRect(0, 0, w, h);
 		const wide = w >= 1000;
-		// Side elevation, the hull's length across the whole screen.
-		const S = wide ? w * 1.02 : w * 1.12;
-		const cx = w / 2;
-		const base = wide ? h * 0.9 : h * 0.97;
+		// Side elevation, the hull's length across the whole screen, slowly
+		// drawing nearer and easing back (a ~28 s breath).
+		const zoom = 1 + 0.14 * (0.5 - 0.5 * Math.cos((t * Math.PI * 2) / 28));
+		const S0 = wide ? w * 1.02 : w * 1.12;
+		const base0 = wide ? h * 0.9 : h * 0.97;
+		const ax = w * 0.72;
+		const ay = base0 - S0 * 0.08;
+		const S = S0 * zoom;
+		const cx = ax + (w / 2 - ax) * zoom;
+		const base = ay + (base0 - ay) * zoom;
 
 		// Swell: heave and pitch; a hint of yaw and tilt so the sections show depth.
 		const heave = Math.sin(t * 0.9) * 0.004;
 		const pitch = Math.sin(t * 0.6 + 1) * 0.008;
-		const yaw = 0.05 + Math.sin(t * 0.15) * 0.03;
+		const yaw = 0.06 + Math.sin(t * 0.15) * 0.03;
 		const tilt = 0.1;
 		const [cyw, syw] = [Math.cos(yaw), Math.sin(yaw)];
 		const [cp, sp] = [Math.cos(pitch), Math.sin(pitch)];
 		const [ct, st] = [Math.cos(tilt), Math.sin(tilt)];
 		const project = ([x, y, z]) => {
-			// pitch about the midship, then a slight yaw and tilt
 			const x1 = x * cp + z * sp;
 			const z1 = -x * sp + z * cp + heave;
 			const x2 = x1 * cyw - y * syw;
@@ -288,193 +308,61 @@ export default function heroFlow(canvas) {
 		};
 
 		const clamp01 = (v) => Math.max(0, Math.min(1, v));
-		const build = allowed ? clamp01(age / 3.4) : 1; // 0 → 1 over the opening
-		const path = (pts, frac = 1) => {
-			const n = Math.max(2, Math.ceil(pts.length * frac));
+		const build = allowed ? clamp01(age / 3) : 1; // the opening draw-on
+		const stroke = (pts, i0, i1) => {
 			ctx.beginPath();
-			for (let i = 0; i < n && i < pts.length; i++) (i ? ctx.lineTo(pts[i][0], pts[i][1]) : ctx.moveTo(pts[i][0], pts[i][1]));
+			for (let i = Math.max(0, i0); i <= Math.min(pts.length - 1, i1); i++) (i === Math.max(0, i0) ? ctx.moveTo(pts[i][0], pts[i][1]) : ctx.lineTo(pts[i][0], pts[i][1]));
+			ctx.stroke();
 		};
-		const order = (L) =>
-			L.kind === 'station' ? 0.02 + (L.u ?? 0) * 0.42 : L.kind === 'wl' ? 0.5 : L.kind === 'sheer' ? 0.56 : L.kind === 'rail' ? 0.66 : L.kind === 'house' || L.kind === 'window' ? 0.74 : 0.84;
-		const wlz = vessel.wl;
 
-		// Water: a few rippling lines along the waterline, across the screen.
-		const wlY = project([0, 0, wlz])[1];
-		for (let k = 0; k < 6; k++) {
-			const yy = wlY + k * k * 5;
-			ctx.strokeStyle = `rgba(10, 114, 200, ${((0.16 - k * 0.022) * build).toFixed(3)})`;
+		// Water: two faint rippling lines at the waterline.
+		const wlY = project([0, 0, vessel.wl])[1];
+		for (let k = 0; k < 2; k++) {
+			ctx.strokeStyle = `rgba(10, 114, 200, ${((0.12 - k * 0.05) * build).toFixed(3)})`;
 			ctx.lineWidth = 1;
 			ctx.beginPath();
 			for (let x = 0; x <= w; x += 12) {
-				const y = yy + Math.sin(x * 0.012 + t * (1.2 - k * 0.12) + k) * (2 + k);
+				const y = wlY + k * 9 + Math.sin(x * 0.01 + t * (1 - k * 0.2) + k) * 2.5;
 				if (x) ctx.lineTo(x, y);
 				else ctx.moveTo(x, y);
 			}
 			ctx.stroke();
 		}
 
-		// Reflection: the hull lines mirrored in the water plane, very faint.
-		ctx.lineWidth = 1;
-		for (const L of model) {
-			if (L.kind !== 'sheer' && L.kind !== 'station') continue;
-			const pts = L.pts.map(([x, y, z]) => project([x, y, 2 * wlz - z]));
-			ctx.strokeStyle = `rgba(10, 114, 200, ${(0.05 * build).toFixed(3)})`;
-			path(pts);
-			ctx.stroke();
-		}
-
-		const sweep = ((t * 0.07) % 1.5) - 0.25;
-
-		// The scan: a vertical bar of light crossing the hull, stern to bow.
-		if (build >= 1 && sweep > -0.05 && sweep < 1.05) {
-			const [bx, by0] = project([sweep - 0.5, 0, -0.03]);
-			const by1 = project([sweep - 0.5, 0, 0.32])[1];
-			const grad = ctx.createLinearGradient(bx - 40, 0, bx + 40, 0);
-			grad.addColorStop(0, 'rgba(20, 200, 200, 0)');
-			grad.addColorStop(0.5, 'rgba(20, 200, 200, 0.12)');
-			grad.addColorStop(1, 'rgba(20, 200, 200, 0)');
-			ctx.fillStyle = grad;
-			ctx.fillRect(bx - 40, by1, 80, by0 - by1);
-			ctx.strokeStyle = 'rgba(20, 200, 200, 0.5)';
-			ctx.lineWidth = 1;
-			ctx.beginPath();
-			ctx.moveTo(bx, by1);
-			ctx.lineTo(bx, by0);
-			ctx.stroke();
-		}
-
 		ctx.lineJoin = 'round';
 		ctx.lineCap = 'round';
-		const wls = [];
-		for (const L of model) {
-			const o = order(L);
-			const frac = clamp01((build - o) / 0.14);
-			if (frac <= 0) continue;
+		model.forEach((L, idx) => {
 			const pts = L.pts.map(project);
-			if (L.kind === 'wl') wls.push(pts);
-			const depth = pts.reduce((a, p) => a + p[2], 0) / pts.length; // − near … + far
-			const near = Math.max(0.25, Math.min(1, 0.65 - depth * 2.2));
-			let col = '10, 114, 200';
-			let a = 0.22;
-			let lw = 1;
-			if (L.kind === 'sheer') { col = '11, 27, 76'; a = 0.55; lw = 1.8; }
-			else if (L.kind === 'station') { a = 0.2; }
-			else if (L.kind === 'wl') {
-				// Low waterlines navy, high ones toward aqua.
-				const zf = Math.min(1, L.pts[0][2] / 0.2);
-				col = `${Math.round(11 + 9 * zf)}, ${Math.round(60 + 140 * zf)}, ${Math.round(140 + 60 * zf)}`;
-				a = 0.22;
-			}
-			else if (L.kind === 'rail') { col = '11, 27, 76'; a = 0.3; lw = 1.1; }
-			else if (L.kind === 'house') { col = '11, 27, 76'; a = 0.5; lw = 1.4; }
-			else if (L.kind === 'window') { col = '10, 114, 200'; a = 0.5; lw = 1.2; }
-			else if (L.kind === 'mast') { col = '11, 27, 76'; a = 0.5; lw = 1.5; }
-			else if (L.kind === 'stay') { col = '11, 27, 76'; a = 0.2; lw = 0.8; }
-			let glow = 0;
-			if (L.kind === 'station' && L.u !== null && build >= 1) {
-				const k = Math.max(0, 1 - Math.abs(L.u - sweep) / 0.07);
-				if (k > 0) { col = '20, 200, 200'; a = 0.25 + 0.7 * k; lw = 1 + 1.2 * k; glow = 10 * k; }
-			}
-			// A line being drawn for the first time leads with a bright tip.
-			if (frac < 1) { col = '20, 200, 200'; a = 0.7; }
-			ctx.shadowBlur = glow;
-			ctx.shadowColor = 'rgba(20, 200, 200, 0.9)';
-			ctx.strokeStyle = `rgba(${col}, ${(a * near).toFixed(3)})`;
-			ctx.lineWidth = lw;
-			path(pts, frac);
-			ctx.stroke();
-		}
-		ctx.shadowBlur = 0;
+			const n = pts.length - 1;
+			// Opening: each line drawn on in turn.
+			const on = clamp01((build - (idx / model.length) * 0.6) / 0.4);
+			if (on <= 0) return;
+			const outline = L.kind === 'sheer';
+			ctx.strokeStyle = outline ? 'rgba(11, 27, 76, 0.42)' : 'rgba(10, 114, 200, 0.2)';
+			ctx.lineWidth = outline ? 1.6 : 1;
+			stroke(pts, 0, Math.ceil(n * on));
 
-		// Water running past: points of light along the waterlines, bow → stern.
-		if (build >= 1 && wls.length) {
-			for (const p of particles) {
-				const line = wls[p.line % wls.length];
-				const n = line.length - 1;
-				const i = Math.floor((1 - p.s) * n);
-				const tail = Math.min(n, i + 10);
-				const g2 = ctx.createLinearGradient(line[i][0], line[i][1], line[tail][0], line[tail][1]);
-				g2.addColorStop(0, 'rgba(20, 200, 200, 0.6)');
-				g2.addColorStop(1, 'rgba(20, 200, 200, 0)');
-				ctx.strokeStyle = g2;
-				ctx.lineWidth = 1.4;
-				path(line.slice(i, tail + 1));
-				ctx.stroke();
-				ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-				ctx.beginPath();
-				ctx.arc(line[i][0], line[i][1], 1.6, 0, Math.PI * 2);
-				ctx.fill();
-			}
-		}
-
-		// Station numbers under the baseline.
-		if (build >= 1) {
-			ctx.font = '500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-			ctx.textAlign = 'center';
-			ctx.textBaseline = 'top';
-			ctx.fillStyle = 'rgba(83, 97, 115, 0.55)';
-			for (let k = 0; k <= 20; k += 2) {
-				const [x, y] = project([k / 20 - 0.5, 0, -0.012]);
-				if (x > 8 && x < w - 8) ctx.fillText(String(k), x, Math.min(h - 14, y));
-			}
-		}
-
-		// Dimensions, one at a time, as a CAD annotation would show them.
-		const dm = vessel.dims;
-		if (dm && build >= 1) {
-			const cyc = (t / 4.5) % 2;
-			const which = Math.floor(cyc);
-			const fade = Math.sin(Math.PI * (cyc - which)) ** 0.6;
-			let a0;
-			let a1;
-			let label;
-			let off;
-			if (which === 0) {
-				a0 = [-0.45, 0, dm.deck + 0.06];
-				a1 = [0.45, 0, dm.deck + 0.06];
-				off = [0, 0, -0.02];
-				label = `LOA ${dm.L.toFixed(2)} m`;
-			} else {
-				a0 = [0.3, 0, 0];
-				a1 = [0.3, 0, dm.bowDeck];
-				off = [-0.02, 0, 0];
-				label = `D ${(dm.bowDeck * dm.L).toFixed(2)} m`;
-			}
-			const p0 = project(a0);
-			const p1 = project(a1);
-			const e0 = project(a0.map((v, i) => v + off[i]));
-			const e1 = project(a1.map((v, i) => v + off[i]));
-			ctx.globalAlpha = fade;
-			ctx.strokeStyle = 'rgba(11, 27, 76, 0.55)';
-			ctx.lineWidth = 1;
+			// The pen: a bright stretch running along the line, then a rest.
+			if (build < 1) return;
+			const head = (t * L.speed + L.phase) % 1.6;
+			if (head > 1) return;
+			const i1 = Math.round(head * n);
+			const i0 = Math.round(Math.max(0, head - 0.22) * n);
+			if (i1 - i0 < 1) return;
+			const g = ctx.createLinearGradient(pts[i0][0], pts[i0][1], pts[i1][0], pts[i1][1]);
+			g.addColorStop(0, 'rgba(20, 200, 200, 0)');
+			g.addColorStop(1, 'rgba(20, 200, 200, 0.9)');
+			ctx.strokeStyle = g;
+			ctx.lineWidth = outline ? 2.4 : 1.8;
+			ctx.shadowBlur = 8;
+			ctx.shadowColor = 'rgba(20, 200, 200, 0.8)';
+			stroke(pts, i0, i1);
+			ctx.shadowBlur = 0;
+			ctx.fillStyle = '#ffffff';
 			ctx.beginPath();
-			ctx.moveTo(p0[0], p0[1]);
-			ctx.lineTo(p1[0], p1[1]);
-			ctx.moveTo(p0[0], p0[1]);
-			ctx.lineTo(e0[0], e0[1]);
-			ctx.moveTo(p1[0], p1[1]);
-			ctx.lineTo(e1[0], e1[1]);
-			ctx.stroke();
-			for (const q of [p0, p1]) {
-				ctx.fillStyle = 'rgba(11, 27, 76, 0.7)';
-				ctx.beginPath();
-				ctx.arc(q[0], q[1], 2.2, 0, Math.PI * 2);
-				ctx.fill();
-			}
-			const mx = (p0[0] + p1[0]) / 2;
-			const my = (p0[1] + p1[1]) / 2;
-			ctx.font = '500 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-			const tw = ctx.measureText(label).width + 16;
-			ctx.fillStyle = 'rgba(11, 27, 76, 0.9)';
-			ctx.beginPath();
-			ctx.roundRect(mx - tw / 2, my - 11, tw, 22, 11);
+			ctx.arc(pts[i1][0], pts[i1][1], outline ? 2.2 : 1.7, 0, Math.PI * 2);
 			ctx.fill();
-			ctx.fillStyle = '#fff';
-			ctx.textAlign = 'center';
-			ctx.textBaseline = 'middle';
-			ctx.fillText(label, mx, my + 0.5);
-			ctx.globalAlpha = 1;
-		}
+		});
 	};
 
 	const tick = (now) => {
@@ -484,14 +372,6 @@ export default function heroFlow(canvas) {
 			const dt = Math.min(0.1, (now - last) / 1000 || 0);
 			t += dt;
 			age += dt;
-			for (const p of particles) {
-				p.s += p.v * dt;
-				if (p.s > 1) {
-					p.s = 0;
-					p.line = Math.floor(Math.random() * 16);
-					p.v = 0.05 + Math.random() * 0.05;
-				}
-			}
 			last = now;
 			draw();
 		}
