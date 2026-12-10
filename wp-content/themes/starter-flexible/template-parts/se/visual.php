@@ -6,10 +6,10 @@
  * scan / viz — a hull drawn on a canvas (fe/src/behaviours/se-scan.js): a
  *              scanned point cloud resolving into fair lines, or a turning
  *              wireframe.
- * cad        — a node graph driving a hull model, with its code.
- * sim        — calculation code and the curve it produces.
- * web        — a dossier-tracking web app.
- * ai         — an agent's working trace, ending at the engineer's review.
+ * cad, sim, web, ai — abstract product windows in light skeleton form (no
+ *              words): a node graph with pulses, code bars and a curve that
+ *              draws itself, a dashboard with moving progress, an agent's
+ *              steps arriving in turn.
  *
  * @var array $args kind, hero.
  * @package Starter_Flexible
@@ -45,97 +45,87 @@ $bar = static function ( string $title ): void {
 		</div>
 
 	<?php elseif ( 'cad' === $kind ) : ?>
-		<div class="se-win">
-			<?php $bar( 'Grasshopper · structure.gh' ); ?>
-			<div class="se-win__body se-graph">
-				<svg viewBox="0 0 520 250" class="se-graph__svg">
-					<g class="se-graph__wires">
-						<path d="M128 52 C170 52 170 112 212 112" />
-						<path d="M128 172 C170 172 170 128 212 128" />
-						<path d="M330 112 C360 112 360 62 392 62" />
-						<path d="M330 128 C360 128 360 182 392 182" />
+		<div class="sx-win">
+			<div class="sx-bar"><i></i><i></i><i></i><b></b></div>
+			<div class="sx-body sx-graph">
+				<svg viewBox="0 0 520 230" class="sx-graph__svg">
+					<g class="sx-wires">
+						<path d="M120 58 C165 58 165 112 210 112" /><path d="M120 172 C165 172 165 128 210 128" />
+						<path d="M310 112 C345 112 345 62 390 62" /><path d="M310 128 C345 128 345 178 390 178" />
 					</g>
-					<g class="se-graph__pulses">
-						<path d="M128 52 C170 52 170 112 212 112" />
-						<path d="M128 172 C170 172 170 128 212 128" />
-						<path d="M330 112 C360 112 360 62 392 62" />
-						<path d="M330 128 C360 128 360 182 392 182" />
+					<g class="sx-pulses">
+						<path d="M120 58 C165 58 165 112 210 112" /><path d="M120 172 C165 172 165 128 210 128" />
+						<path d="M310 112 C345 112 345 62 390 62" /><path d="M310 128 C345 128 345 178 390 178" />
 					</g>
-					<g class="se-graph__nodes">
-						<g transform="translate(16 28)"><rect width="112" height="48" rx="8" /><text x="12" y="21">Hull surface</text><text x="12" y="37" class="sub">brep · 1</text></g>
-						<g transform="translate(16 148)"><rect width="112" height="48" rx="8" /><text x="12" y="21">Frame spacing</text><text x="12" y="37" class="sub">0.50 m</text></g>
-						<g transform="translate(212 92)" class="is-core"><rect width="118" height="56" rx="8" /><text x="12" y="23">Frames &amp; longs</text><text x="12" y="41" class="sub">your design rules</text></g>
-						<g transform="translate(392 38)"><rect width="112" height="48" rx="8" /><text x="12" y="21">Plate expansion</text><text x="12" y="37" class="sub">DXF · nesting</text></g>
-						<g transform="translate(392 158)"><rect width="112" height="48" rx="8" /><text x="12" y="21">Bake to Rhino</text><text x="12" y="37" class="sub">layers · names</text></g>
+					<g class="sx-nodes">
+						<g transform="translate(20 34)"><rect width="100" height="48" rx="14" /><rect class="sk" x="16" y="15" width="54" height="7" rx="3.5" /><rect class="sk sk--soft" x="16" y="28" width="34" height="6" rx="3" /><circle class="port" cx="100" cy="24" r="4" /></g>
+						<g transform="translate(20 148)"><rect width="100" height="48" rx="14" /><rect class="sk" x="16" y="15" width="44" height="7" rx="3.5" /><rect class="sk sk--soft" x="16" y="28" width="58" height="6" rx="3" /><circle class="port" cx="100" cy="24" r="4" /></g>
+						<g transform="translate(210 88)" class="is-core"><rect width="100" height="64" rx="16" /><rect class="sk sk--hot" x="16" y="18" width="62" height="8" rx="4" /><rect class="sk sk--soft" x="16" y="34" width="40" height="6" rx="3" /><rect class="sk sk--soft" x="16" y="45" width="52" height="6" rx="3" /></g>
+						<g transform="translate(390 38)"><rect width="110" height="48" rx="14" /><rect class="sk" x="16" y="15" width="64" height="7" rx="3.5" /><rect class="sk sk--soft" x="16" y="28" width="40" height="6" rx="3" /><circle class="port" cx="0" cy="24" r="4" /></g>
+						<g transform="translate(390 154)"><rect width="110" height="48" rx="14" /><rect class="sk" x="16" y="15" width="50" height="7" rx="3.5" /><rect class="sk sk--soft" x="16" y="28" width="66" height="6" rx="3" /><circle class="port" cx="0" cy="24" r="4" /></g>
 					</g>
 				</svg>
-				<pre class="se-code"><code><span class="k">var</span> frames = hull.<span class="f">Frames</span>(spacing);
-<span class="k">foreach</span> (<span class="k">var</span> f <span class="k">in</span> frames)
-    doc.<span class="f">Bake</span>(f.<span class="f">Trim</span>(deck), layer: <span class="s">"STR-FR"</span>);</code></pre>
+				<div class="sx-code">
+					<span style="--w:18%" class="t-k"></span><span style="--w:30%"></span><span style="--w:16%" class="t-f"></span>
+					<br><span style="--w:10%" class="t-k"></span><span style="--w:22%"></span><span style="--w:26%" class="t-s"></span>
+					<br><span style="--w:6%" class="t-pad"></span><span style="--w:34%" class="t-f"></span><span style="--w:20%"></span>
+				</div>
 			</div>
 		</div>
 
 	<?php elseif ( 'sim' === $kind ) : ?>
-		<div class="se-win">
-			<?php $bar( 'stability.py · run' ); ?>
-			<div class="se-win__body se-sim">
-				<pre class="se-code"><code><span class="k">def</span> <span class="f">gz_curve</span>(hull, case):
-    <span class="k">for</span> heel <span class="k">in</span> <span class="f">range</span>(<span class="n">0</span>, <span class="n">61</span>, <span class="n">5</span>):
-        wl = <span class="f">equilibrium</span>(hull, case, heel)
-        <span class="k">yield</span> heel, <span class="f">righting_arm</span>(wl)
-
-<span class="c"># checked against the approved booklet</span>
-<span class="f">assert_close</span>(<span class="f">gz_curve</span>(hull, LC3), reference)</code></pre>
-				<figure class="se-chart">
-					<svg viewBox="0 0 300 170">
-						<g class="se-chart__grid"><path d="M30 140 H290 M30 100 H290 M30 60 H290 M30 20 H290" /></g>
-						<path class="se-chart__axis" d="M30 10 V140 H290" />
-						<path class="se-chart__limit" d="M30 116 H290" />
-						<path class="se-chart__area" d="M30 140 C70 120 100 70 140 46 C175 26 200 30 225 58 C250 88 270 120 290 140 Z" />
-						<path class="se-chart__curve" d="M30 140 C70 120 100 70 140 46 C175 26 200 30 225 58 C250 88 270 120 290 140" />
-						<circle class="se-chart__dot" cx="180" cy="33" r="4" />
-						<text x="34" y="20">GZ</text><text x="262" y="158">heel°</text>
-					</svg>
-					<figcaption><span class="ok">●</span> criteria pass · LC3</figcaption>
-				</figure>
+		<div class="sx-win">
+			<div class="sx-bar"><i></i><i></i><i></i><b></b></div>
+			<div class="sx-body sx-sim">
+				<div class="sx-code">
+					<span style="--w:12%" class="t-k"></span><span style="--w:28%" class="t-f"></span><span style="--w:18%"></span>
+					<br><span style="--w:6%" class="t-pad"></span><span style="--w:10%" class="t-k"></span><span style="--w:36%"></span>
+					<br><span style="--w:12%" class="t-pad"></span><span style="--w:30%" class="t-f"></span><span style="--w:14%" class="t-n"></span>
+					<br><span style="--w:22%" class="t-c"></span><span style="--w:30%" class="t-c"></span>
+				</div>
+				<svg viewBox="0 0 300 150" class="sx-chart">
+					<path class="sx-chart__grid" d="M20 130 H290 M20 95 H290 M20 60 H290 M20 25 H290" />
+					<path class="sx-chart__area" d="M20 130 C60 112 92 62 132 40 C168 22 196 26 222 52 C248 82 270 112 290 130 Z" />
+					<path class="sx-chart__curve" d="M20 130 C60 112 92 62 132 40 C168 22 196 26 222 52 C248 82 270 112 290 130" />
+					<path class="sx-chart__limit" d="M20 104 H290" />
+					<circle class="sx-chart__dot" cx="172" cy="28" r="5" />
+				</svg>
 			</div>
 		</div>
 
 	<?php elseif ( 'web' === $kind ) : ?>
-		<div class="se-win">
-			<?php $bar( 'app.yourcompany.com/dossiers' ); ?>
-			<div class="se-win__body se-app">
-				<aside class="se-app__side">
-					<span class="is-on">Dossiers</span><span>Vessels</span><span>Customers</span><span>Payments</span><span>Reports</span>
-				</aside>
-				<div class="se-app__main">
-					<div class="se-app__kpis">
-						<div><b>24</b><span>open dossiers</span></div>
-						<div><b>7</b><span>awaiting approval</span></div>
-						<div><b>3</b><span>due this week</span></div>
+		<div class="sx-win">
+			<div class="sx-bar"><i></i><i></i><i></i><b></b></div>
+			<div class="sx-body sx-app">
+				<aside class="sx-app__side"><span class="is-on"></span><span></span><span></span><span></span><span></span></aside>
+				<div class="sx-app__main">
+					<div class="sx-app__tiles">
+						<div><i style="--c:#12c6c9"></i><b style="--w:46%"></b><em style="--w:70%"></em></div>
+						<div><i style="--c:#2f6bf2"></i><b style="--w:30%"></b><em style="--w:58%"></em></div>
+						<div><i style="--c:#ffb648"></i><b style="--w:22%"></b><em style="--w:64%"></em></div>
 					</div>
-					<div class="se-app__table">
-						<div class="row"><span>24 m steel trawler</span><em class="st st--draft">Drafting</em><i style="--w:62%"></i></div>
-						<div class="row"><span>Fishery support vessel</span><em class="st st--sent">Submitted</em><i style="--w:84%"></i></div>
-						<div class="row"><span>9.5 m passenger boat</span><em class="st st--ok">Approved</em><i style="--w:100%"></i></div>
-						<div class="row"><span>Composite trawler refit</span><em class="st st--draft">Drafting</em><i style="--w:38%"></i></div>
+					<div class="sx-app__rows">
+						<div style="--p:62%"><i></i><b style="--w:44%"></b><em class="st-a"></em><u></u></div>
+						<div style="--p:84%"><i></i><b style="--w:56%"></b><em class="st-b"></em><u></u></div>
+						<div style="--p:100%"><i></i><b style="--w:38%"></b><em class="st-c"></em><u></u></div>
+						<div style="--p:36%"><i></i><b style="--w:50%"></b><em class="st-a"></em><u></u></div>
 					</div>
-					<div class="se-app__bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:80%"></i><i style="--h:70%"></i><i style="--h:92%"></i><i style="--h:76%"></i></div>
+					<div class="sx-app__bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:80%"></i><i style="--h:70%"></i><i style="--h:92%"></i><i style="--h:76%"></i></div>
 				</div>
 			</div>
 		</div>
 
 	<?php elseif ( 'ai' === $kind ) : ?>
-		<div class="se-win">
-			<?php $bar( 'agent · technical documents' ); ?>
-			<div class="se-win__body se-agent">
-				<p class="se-agent__ask">Draft the stability section for the 24 m trawler and cite the rule clauses you used.</p>
-				<ol class="se-agent__trace">
-					<li><b>read</b> 3 project files · lines, lightship, tanks</li>
-					<li><b>search</b> your rule library · 12 clauses matched</li>
-					<li><b>draft</b> §4 Stability · loading conditions, criteria table</li>
-					<li><b>check</b> 1 value differs from the booklet → flagged</li>
-					<li class="is-wait"><b>review</b> waiting for engineer sign-off<span class="se-caret"></span></li>
+		<div class="sx-win">
+			<div class="sx-bar"><i></i><i></i><i></i><b></b></div>
+			<div class="sx-body sx-agent">
+				<div class="sx-agent__ask"><b style="--w:92%"></b><b style="--w:64%"></b></div>
+				<ol class="sx-agent__trace">
+					<li><i style="--c:#12c6c9"></i><b style="--w:58%"></b></li>
+					<li><i style="--c:#2f6bf2"></i><b style="--w:72%"></b></li>
+					<li><i style="--c:#6b5cf6"></i><b style="--w:48%"></b></li>
+					<li><i style="--c:#ffb648"></i><b style="--w:64%"></b></li>
+					<li class="is-wait"><i style="--c:#ff6b5b"></i><b style="--w:40%"></b><span class="sx-caret"></span></li>
 				</ol>
 			</div>
 		</div>

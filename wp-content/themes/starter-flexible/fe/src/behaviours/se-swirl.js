@@ -55,6 +55,7 @@ export default function seSwirl(canvas) {
 	let visible = true;
 	let allowed = motion.allowed;
 	let parts = [];
+	const buckets = Array.from({ length: LAYERS.length * SHADES }, () => []);
 	let burst = 0;
 	let spin = 0;
 	let lastScroll = window.scrollY;
@@ -64,7 +65,7 @@ export default function seSwirl(canvas) {
 	const RIN = compact ? 0.42 : 0.5;
 
 	const seed = () => {
-		const n = Math.round(Math.max(500, Math.min(1800, (w * h) / 620)));
+		const n = Math.round(Math.max(400, Math.min(1200, (w * h) / 900)));
 		parts = Array.from({ length: n }, () => {
 			const r = RIN - 0.06 + (1.3 - RIN) * Math.random() ** 0.75;
 			const th = Math.random() * Math.PI * 2;
@@ -85,7 +86,7 @@ export default function seSwirl(canvas) {
 
 	const resize = () => {
 		const rc = canvas.getBoundingClientRect();
-		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1.8e6 / Math.max(1, rc.width * rc.height)));
 		const nw = Math.max(1, rc.width);
 		const nh = Math.max(1, rc.height);
 		const reseed = !parts.length || Math.abs(nw * nh - w * h) > 0.25 * w * h;
@@ -124,7 +125,8 @@ export default function seSwirl(canvas) {
 		ctx.clearRect(0, 0, w, h);
 		ctx.lineCap = 'round';
 
-		const buckets = new Map();
+		// Reused per frame: one flat segment list per (layer, shade).
+		for (const b of buckets) b.length = 0;
 		for (const p of parts) {
 			p.th += p.om * speed * dt;
 			const L = LAYERS[p.layer];
@@ -165,12 +167,11 @@ export default function seSwirl(canvas) {
 			const hx2 = (ax / al) * p.len * 0.5;
 			const hy2 = (ay / al) * p.len * 0.5;
 
-			const key = lvl * SHADES + Math.floor(p.hue);
-			let b = buckets.get(key);
-			if (!b) buckets.set(key, (b = []));
-			b.push(x - hx2, y - hy2, x + hx2, y + hy2);
+			buckets[lvl * SHADES + Math.floor(p.hue)].push(x - hx2, y - hy2, x + hx2, y + hy2);
 		}
-		for (const [key, seg] of buckets) {
+		for (let key = 0; key < buckets.length; key++) {
+			const seg = buckets[key];
+			if (!seg.length) continue;
 			const lvl = Math.floor(key / SHADES);
 			ctx.strokeStyle = PALETTE[key % SHADES];
 			ctx.globalAlpha = LAYERS[lvl].a;

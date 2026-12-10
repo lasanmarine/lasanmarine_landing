@@ -26,24 +26,25 @@
 	background: var(--se-soft-2);
 }
 .se-feature__visual::before {
-	/* The glow: a conic ring of the five colours, blurred, turning. */
+	/* The glow: a conic ring of the five colours, blurred once, then turned
+	   with a transform — the compositor rotates it, nothing is repainted. */
 	content: '';
 	position: absolute;
-	inset: 14% 10%;
+	top: 50%;
+	left: 50%;
 	z-index: -1;
+	width: 78%;
+	aspect-ratio: 1;
+	margin: -39% 0 0 -39%;
 	border-radius: 50%;
-	background: conic-gradient(from var(--se-glow, 0deg), #ff6b5b, #ffb648, #12c6c9, #2f6bf2, #6b5cf6, #ff6b5b);
+	background: conic-gradient(#ff6b5b, #ffb648, #12c6c9, #2f6bf2, #6b5cf6, #ff6b5b);
 	filter: blur(48px);
-	opacity: 0.55;
-	animation: se-glow-turn 12s linear infinite;
-}
-@property --se-glow {
-	syntax: '<angle>';
-	initial-value: 0deg;
-	inherits: false;
+	opacity: 0.5;
+	will-change: transform;
+	animation: se-glow-turn 14s linear infinite;
 }
 @keyframes se-glow-turn {
-	to { --se-glow: 360deg; }
+	to { transform: rotate(360deg); }
 }
 @media (max-width: 960px) {
 	.se-feature__grid {

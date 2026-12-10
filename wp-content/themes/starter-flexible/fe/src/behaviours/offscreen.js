@@ -5,7 +5,7 @@
 // scroll for the whole visit. The element gets `is-offscreen` while it is out
 // of view and _motion.scss pauses it. Without this script nothing is paused.
 
-export const selector = '.ftr__wordmark, .io__arrow, .se-vis, .se-ticker';
+export const selector = '.ftr__wordmark, .io__arrow, .se-vis, .se-ticker, .se-feature__visual, .hdr__se, .hero__software';
 
 let io = null;
 

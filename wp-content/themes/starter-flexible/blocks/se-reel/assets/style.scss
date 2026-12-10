@@ -1,18 +1,37 @@
-/* SE Reel — a wide black panel, nearly full width, large radius; the glowing
-   point cloud inside (se-scan.js, reel mode); stage names at the foot. */
+/* SE Reel — the black panel with the glowing point cloud (se-scan.js, reel
+   mode). The section is taller than the screen; the panel is pinned while it
+   passes and opens from an inset, rounded card to the full screen as you
+   scroll (--g from se-grow.js: 0 card → 1 full). Only the clip changes, so
+   the canvas keeps its size and is not re-laid out. */
 .se-reel {
-	padding-inline: clamp(8px, 1vw, 16px);
+	--g: 0;
+	position: relative;
+	height: 230vh;
+	height: 230svh;
+}
+.se-reel__stick {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
 }
 .se-reel__panel {
+	--inset-y: calc((1 - var(--g)) * 14vh);
+	--inset-x: calc((1 - var(--g)) * 7vw);
+	--radius: calc((1 - var(--g)) * 44px);
 	position: relative;
+	width: 100%;
+	height: 100%;
 	overflow: hidden;
-	aspect-ratio: 16 / 8.6;
-	min-height: 420px;
-	border-radius: clamp(24px, 3vw, 44px);
 	background:
 		radial-gradient(60% 70% at 50% 55%, rgba(47, 107, 242, 0.16), transparent 70%),
 		#000;
+	clip-path: inset(var(--inset-y) var(--inset-x) round var(--radius));
 	cursor: grab;
+}
+/* Fully open: no clip at all (a rounded clip on a repainting layer is costly). */
+.se-reel.is-full .se-reel__panel {
+	clip-path: none;
 }
 .se-reel__canvas {
 	position: absolute;
@@ -23,17 +42,15 @@
 .se-reel__stages {
 	position: absolute;
 	left: 50%;
-	bottom: clamp(18px, 3vw, 36px);
+	bottom: calc(var(--inset-y) + clamp(18px, 3vw, 36px));
 	display: flex;
 	gap: 6px;
 	margin: 0;
 	padding: 6px;
 	list-style: none;
 	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.06);
+	background: rgba(255, 255, 255, 0.08);
 	transform: translateX(-50%);
-	-webkit-backdrop-filter: blur(10px);
-	backdrop-filter: blur(10px);
 }
 .se-reel__stages li {
 	padding: 8px 16px;
@@ -50,16 +67,17 @@
 }
 .se-reel__caption {
 	position: absolute;
-	top: clamp(18px, 3vw, 36px);
-	left: clamp(20px, 3vw, 40px);
+	top: calc(var(--inset-y) + clamp(18px, 3vw, 36px));
+	left: calc(var(--inset-x) + clamp(20px, 3vw, 40px));
 	margin: 0;
 	color: rgba(255, 255, 255, 0.6);
 	font-family: var(--se-mono);
 	font-size: 13px;
 }
 @media (max-width: 640px) {
-	.se-reel__panel {
-		aspect-ratio: 4 / 5;
+	.se-reel {
+		height: 190vh;
+		height: 190svh;
 	}
 	.se-reel__stages li {
 		padding: 6px 10px;

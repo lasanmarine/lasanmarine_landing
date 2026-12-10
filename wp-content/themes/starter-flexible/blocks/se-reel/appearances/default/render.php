@@ -10,8 +10,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<section class="<?php echo esc_attr( $data->module_class ); ?>"<?php if ( $data->anchor ) : ?> id="<?php echo esc_attr( $data->anchor ); ?>"<?php endif; ?>>
-	<div class="se-reel__panel" data-reveal>
+<section class="<?php echo esc_attr( $data->module_class ); ?>" data-se-grow<?php if ( $data->anchor ) : ?> id="<?php echo esc_attr( $data->anchor ); ?>"<?php endif; ?>>
+	<?php /* The panel is pinned while the section scrolls past, and opens from an inset card to the full screen (se-grow.js sets --g, 0 → 1). */ ?>
+	<div class="se-reel__stick">
+	<div class="se-reel__panel">
 		<canvas class="se-reel__canvas" data-se-scan data-mode="reel" data-hull="<?php echo esc_url( get_template_directory_uri() . '/assets/data/hull-kh2.json' ); ?>" aria-hidden="true"></canvas>
 		<ol class="se-reel__stages" aria-hidden="true">
 			<li data-se-stage="0">Point cloud</li>
@@ -21,5 +23,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php if ( '' !== $data->caption ) : ?>
 			<p class="se-reel__caption"><?php echo esc_html( $data->caption ); ?></p>
 		<?php endif; ?>
+	</div>
 	</div>
 </section>

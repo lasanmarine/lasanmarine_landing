@@ -93,7 +93,7 @@ export default function seScan(canvas) {
 	const host = canvas.closest('.se-win__body, .se-reel__panel');
 	const stages = host ? [...host.querySelectorAll('[data-se-stage]')] : [];
 
-	let cloud = mode === 'wire' ? [] : buildCloud(reel ? 6500 : 2400);
+	let cloud = mode === 'wire' ? [] : buildCloud(reel ? 3200 : 2400);
 	// Reel colours: by position along the hull, a little by height.
 	const REEL = [[255, 107, 91], [255, 182, 72], [18, 198, 201], [47, 107, 242], [107, 92, 246]];
 	const reelColour = (x, z) => {
@@ -104,6 +104,22 @@ export default function seScan(canvas) {
 		return a.map((c, j) => Math.round(c + (b[j] - c) * k));
 	};
 	for (const p of cloud) p.c = reel ? reelColour(p.x, p.z) : null;
+	// Reel: points grouped by colour (16 steps along the hull), so each group
+	// is one fill.
+	let buckets = [];
+	let bucketColour = [];
+	const bucketise = () => {
+		buckets = Array.from({ length: 16 }, () => []);
+		bucketColour = Array.from({ length: 16 }, (_, i) => {
+			const c = reelColour(((i + 0.5) / 16 - 0.5) * L, D * 0.5);
+			return `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+		});
+		for (const p of cloud) {
+			const k = Math.max(0, Math.min(15, Math.floor((p.x / L + 0.5) * 16)));
+			buckets[k].push(p);
+		}
+	};
+	if (reel) bucketise();
 
 	// The reel shows a real hull when one is given (data-hull: KH2's sections,
 	// waterlines, edges and surface points), scaled to this canvas's units.
@@ -115,13 +131,12 @@ export default function seScan(canvas) {
 			.then((data) => {
 				if (!data?.cloud?.length) return;
 				const pts = [];
-				for (const q of data.cloud) {
-					for (const side of [1, -1]) {
-						const [x, y, z] = map([q[0], q[1] * side, q[2]]);
-						pts.push({ x, y, z, n: [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5], c: reelColour(x, z) });
-					}
-				}
+				data.cloud.forEach((q, i) => {
+					const [x, y, z] = map([q[0], q[1] * (i % 2 ? -1 : 1), q[2]]);
+					pts.push({ x, y, z, n: [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5] });
+				});
 				cloud = pts;
+				bucketise();
 				const mirror = (a) => a.map(([x, y, z]) => [x, -y, z]);
 				const cs = [];
 				for (const st of data.stations) cs.push({ kind: 'station', pts: [...mirror(st.pts).reverse(), ...st.pts].map(map) });
@@ -150,7 +165,10 @@ export default function seScan(canvas) {
 
 	const resize = () => {
 		const r = canvas.getBoundingClientRect();
-		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		// Cap the backing store: a full-screen reel on a wide monitor would
+		// otherwise be several million pixels to composite every frame.
+		const budget = reel ? 1.0e6 : 0.9e6;
+		const dpr = Math.min(window.devicePixelRatio || 1, reel ? 1.25 : 1.5, Math.sqrt(budget / Math.max(1, r.width * r.height)));
 		w = Math.max(1, r.width);
 		h = Math.max(1, r.height);
 		canvas.width = Math.round(w * dpr);
@@ -212,26 +230,40 @@ export default function seScan(canvas) {
 
 		if (reel) {
 			// Glowing cloud: additive dots, bigger and brighter near the viewer.
+			// Points are pre-sorted into colour buckets; each bucket is filled in
+			// two passes (far, near) as one path — a few dozen fills a frame.
 			ctx.globalCompositeOperation = 'lighter';
 			const ca = 1 - 0.55 * lineFrac;
-			for (const p of cloud) {
-				const j = noise * 0.06;
-				const [px, py, s] = project(p.x + p.n[0] * j, p.y + p.n[1] * j, p.z + p.n[2] * j, rot);
-				const near = Math.min(1, Math.max(0, (s - 0.85) * 3));
-				ctx.fillStyle = `rgba(${p.c[0]}, ${p.c[1]}, ${p.c[2]}, ${(ca * (0.4 + 0.6 * near)).toFixed(3)})`;
-				const r = 1.4 + near * 1.6;
-				ctx.fillRect(px - r / 2, py - r / 2, r, r);
+			const j = noise * 0.06;
+			for (let b = 0; b < buckets.length; b++) {
+				const list = buckets[b];
+				if (!list.length) continue;
+				const qs = list.map((p) => project(p.x + p.n[0] * j, p.y + p.n[1] * j, p.z + p.n[2] * j, rot));
+				for (let pass = 0; pass < 2; pass++) {
+					ctx.beginPath();
+					const r = pass ? 2.6 : 1.4;
+					for (const q of qs) {
+						if ((q[2] > 0.97) !== Boolean(pass)) continue;
+						ctx.rect(q[0] - r / 2, q[1] - r / 2, r, r);
+					}
+					ctx.fillStyle = bucketColour[b];
+					ctx.globalAlpha = ca * (pass ? 0.95 : 0.5);
+					ctx.fill();
+				}
 			}
-			ctx.shadowBlur = 12;
-			ctx.lineWidth = 1.4;
+			ctx.globalAlpha = 1;
+			// Lines with a cheap glow: a wide faint stroke under a thin bright one.
 			for (const c of curves) {
 				const frac = c.kind === 'station' ? secFrac : lineFrac;
 				if (frac <= 0) continue;
-				const col = c.kind === 'station' ? `rgba(120, 240, 235, ${(0.8 * fadeOut).toFixed(3)})` : `rgba(255, 255, 255, ${(0.9 * fadeOut).toFixed(3)})`;
-				ctx.shadowColor = c.kind === 'station' ? 'rgba(18, 198, 201, 0.9)' : 'rgba(120, 170, 255, 0.9)';
-				drawCurve(c, rot, frac, col);
+				const rgb = c.kind === 'station' ? '120, 240, 235' : '200, 220, 255';
+				if (c.kind === 'sheer') {
+					ctx.lineWidth = 3.5;
+					drawCurve(c, rot, frac, `rgba(${rgb}, ${(0.12 * fadeOut).toFixed(3)})`);
+				}
+				ctx.lineWidth = 1.2;
+				drawCurve(c, rot, frac, `rgba(${rgb}, ${(0.85 * fadeOut).toFixed(3)})`);
 			}
-			ctx.shadowBlur = 0;
 			ctx.globalCompositeOperation = 'source-over';
 			return;
 		}
@@ -260,7 +292,7 @@ export default function seScan(canvas) {
 	const tick = (now) => {
 		raf = 0;
 		if (!allowed || !visible || document.hidden) return;
-		if (now - last >= FRAME_MS) {
+		if (now - last >= (reel ? 1000 / 24 : FRAME_MS)) {
 			t += Math.min(0.1, (now - last) / 1000);
 			last = now;
 			draw();
