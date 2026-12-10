@@ -21,6 +21,7 @@ $phone        = (string) starter_flexible_setting( 'phone', '' );
 $email        = (string) starter_flexible_setting( 'email', '' );
 $social       = (array) starter_flexible_setting( 'social', array() );
 $is_english   = function_exists( 'pll_current_language' ) && 'en' === pll_current_language( 'slug' );
+$se_url       = function_exists( 'starter_flexible_content_page_url' ) ? starter_flexible_content_page_url( 'se_home' ) : '';
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -62,6 +63,14 @@ $is_english   = function_exists( 'pll_current_language' ) && 'en' === pll_curren
 				</nav>
 
 				<div class="hdr__actions">
+					<?php if ( '' !== $se_url ) : ?>
+						<?php /* The software section, set apart from the ship-design menu: its own bright button. */ ?>
+						<a href="<?php echo esc_url( $se_url ); ?>" class="hdr__se" lang="en">
+							<span class="hdr__se-glyph" aria-hidden="true">&lt;/&gt;</span>
+							<span class="hdr__se-label">Software Engineering</span>
+							<span class="hdr__se-short" aria-hidden="true">SE</span>
+						</a>
+					<?php endif; ?>
 					<?php if ( '' !== $header_cta['url'] ) : ?>
 						<a href="<?php echo esc_url( $header_cta['url'] ); ?>" class="btn btn--sm hdr__cta">
 							<?php echo esc_html( $header_cta['label'] ); ?>

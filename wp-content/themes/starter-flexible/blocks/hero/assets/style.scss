@@ -473,3 +473,79 @@ html.reduce-motion .hero__software::before {
 	font-weight: 600;
 	letter-spacing: -0.04em;
 }
+
+/* --- full viewport ----------------------------------------------------------
+   The home hero is not an inset panel: its backdrop fills the whole screen,
+   edge to edge and top to bottom (behind the floating header too). */
+.lasanmarine-hero.hero.band--navy {
+	width: 100%;
+	margin-inline: 0;
+	border-radius: 0;
+	min-height: 100vh;
+	min-height: 100svh;
+	display: grid;
+	align-content: center;
+}
+@media (min-width: 1000px) {
+	.lasanmarine-hero .hero__split {
+		min-height: 100svh;
+		max-width: 1480px;
+	}
+}
+.lasanmarine-hero .hero__glow {
+	width: 56vw;
+}
+
+/* --- without a photograph -------------------------------------------------
+   The type takes the stage: centred, larger, over the moving lines, which
+   now run the full width and part around the pointer. */
+.lasanmarine-hero:not(:has(.hero__media)) .hero__split {
+	justify-items: center;
+	max-width: 1180px;
+	text-align: center;
+}
+.lasanmarine-hero:not(:has(.hero__media)) .hero__body {
+	align-items: center;
+	gap: clamp(20px, 2.2vw, 30px);
+}
+.lasanmarine-hero:not(:has(.hero__media)) .hero__headline {
+	max-width: 15em;
+	font-size: clamp(38px, 6.2vw, 92px);
+	line-height: 1.04;
+	letter-spacing: -0.035em;
+	text-wrap: balance;
+}
+.lasanmarine-hero:not(:has(.hero__media)) .hero__headline span {
+	display: block;
+	padding-bottom: 0.12em;
+	margin-bottom: -0.12em;
+	background: linear-gradient(100deg, #0fbfc6 0%, #1a86e0 30%, #2f5fe8 55%, #0fbfc6 80%, #1a86e0 100%);
+	background-size: 220% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	animation: hero-accent-drift 9s linear infinite;
+}
+@keyframes hero-accent-drift {
+	to { background-position: -220% 0; }
+}
+.lasanmarine-hero:not(:has(.hero__media)) .hero__subline {
+	max-width: 40em;
+	font-size: clamp(17px, 1.5vw, 21px);
+}
+.lasanmarine-hero:not(:has(.hero__media)) .hero__foot {
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: center;
+	max-width: 760px;
+}
+.lasanmarine-hero:not(:has(.hero__media)) .hero__actions {
+	justify-content: center;
+}
+.lasanmarine-hero:not(:has(.hero__media)) .hero__flow {
+	mask-image: radial-gradient(55% 45% at 50% 48%, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.55) 55%, #000 100%);
+}
+.lasanmarine-hero:not(:has(.hero__media)) .hero__eyebrow {
+	justify-content: center;
+}
+html.reduce-motion .lasanmarine-hero .hero__headline span {
+	animation: none;
+}
