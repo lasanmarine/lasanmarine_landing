@@ -1,9 +1,9 @@
-/* SE Grid — cards on a hairline, a light that follows the pointer, the
-   edge brightening under it. */
+/* SE Grid — white cards that lift; a gradient edge and a soft light follow
+   the pointer (se-spot.js); the tag is a gradient chip. */
 .se-cards {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 14px;
+	gap: 16px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -26,53 +26,65 @@
 	--mx: 50%;
 	--my: -20%;
 	position: relative;
+	isolation: isolate;
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
-	padding: clamp(22px, 2.4vw, 30px);
+	padding: clamp(24px, 2.4vw, 32px);
 	overflow: hidden;
-	border-radius: 16px;
+	border-radius: 22px;
 	background:
-		radial-gradient(420px circle at var(--mx) var(--my), rgba(51, 220, 214, 0.1), transparent 45%),
-		linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
-	box-shadow: inset 0 0 0 1px var(--se-line);
-	transition: box-shadow 260ms var(--ease), transform 260ms var(--ease);
+		radial-gradient(380px circle at var(--mx) var(--my), rgba(18, 198, 201, 0.12), transparent 50%),
+		var(--se-paper);
+	box-shadow: inset 0 0 0 1px var(--se-line), var(--se-shadow);
+	transition:
+		transform 360ms cubic-bezier(0.2, 0.9, 0.2, 1),
+		box-shadow 360ms var(--ease);
 }
 .se-card::before {
-	/* The edge light: a ring masked to 1px, lit where the pointer is. */
+	/* The edge light: a gradient ring, masked to 1.5px, lit near the pointer. */
 	content: '';
 	position: absolute;
 	inset: 0;
-	padding: 1px;
+	z-index: 1;
+	padding: 1.5px;
 	border-radius: inherit;
-	background: radial-gradient(260px circle at var(--mx) var(--my), rgba(51, 220, 214, 0.75), transparent 60%);
+	background: radial-gradient(240px circle at var(--mx) var(--my), #12c6c9, #2f6bf2 40%, transparent 70%);
 	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
 	-webkit-mask-composite: xor;
 	mask-composite: exclude;
 	opacity: 0;
-	transition: opacity 260ms var(--ease);
+	transition: opacity 300ms var(--ease);
+	pointer-events: none;
+}
+.se-card:hover {
+	transform: translateY(-6px);
+	box-shadow: inset 0 0 0 1px transparent, 0 30px 60px -30px rgba(26, 134, 224, 0.45);
 }
 .se-card:hover::before {
 	opacity: 1;
 }
-.se-card:hover {
-	transform: translateY(-2px);
-}
 .se-card__tag {
-	color: var(--se-aqua);
+	align-self: flex-start;
+	padding: 5px 10px;
+	border-radius: 999px;
+	background: var(--se-grad-soft);
+	color: var(--se-accent);
 	font-family: var(--se-mono);
-	font-size: 11.5px;
+	font-size: 11px;
+	font-weight: 600;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
+	box-shadow: inset 0 0 0 1px rgba(26, 134, 224, 0.18);
 }
 .se-card__title {
 	margin: 0;
-	color: #fff;
+	color: var(--se-ink);
 	font-family: var(--display);
 	font-size: clamp(19px, 1.6vw, 22px);
-	font-weight: 650;
+	font-weight: 700;
 	line-height: 1.25;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.025em;
 }
 .se-card__desc {
 	margin: 0;
@@ -80,22 +92,23 @@
 	font-size: 15px;
 	line-height: 1.65;
 }
+/* Points: one quiet mono line, separated by dots (no chips). */
 .se-card__points {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 6px;
-	margin: 4px 0 0;
+	gap: 2px 0;
+	margin: 2px 0 0;
 	padding: 0;
 	list-style: none;
-}
-.se-card__points li {
-	padding: 4px 9px;
-	border-radius: 6px;
-	color: #c9d6ea;
+	color: var(--se-accent);
 	font-family: var(--se-mono);
-	font-size: 11.5px;
-	background: rgba(255, 255, 255, 0.04);
-	box-shadow: inset 0 0 0 1px var(--se-line);
+	font-size: 12px;
+	line-height: 1.7;
+}
+.se-card__points li:not(:last-child)::after {
+	content: '·';
+	margin-inline: 8px;
+	color: var(--se-line-2);
 }
 .se-card__link {
 	margin-top: auto;

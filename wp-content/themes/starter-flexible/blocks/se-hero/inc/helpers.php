@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Starter_Flexible_Block_Se_Hero extends Starter_Flexible_Abstract_Block {
 	protected function defaults(): array {
-		return array( 'eyebrow' => '', 'headline' => '', 'headline_accent' => '', 'lead' => '', 'primary' => array(), 'secondary' => array(), 'visual' => 'scan', 'ticker' => '', 'custom_class' => '' );
+		return array( 'eyebrow' => '', 'headline' => '', 'headline_accent' => '', 'lead' => '', 'primary' => array(), 'secondary' => array(), 'visual' => 'scan', 'ticker' => '', 'stats' => '', 'custom_class' => '' );
 	}
 
 	protected function base_class(): string {
@@ -22,6 +22,22 @@ final class Starter_Flexible_Block_Se_Hero extends Starter_Flexible_Abstract_Blo
 	protected function prepare( array $data ): array {
 		$data['visual']        = in_array( $data['visual'], array( 'scan', 'none' ), true ) ? $data['visual'] : 'scan';
 		$data['ticker']        = starter_flexible_se_lines( $data['ticker'] );
+		$stats                 = array();
+		foreach ( starter_flexible_se_lines( $data['stats'] ) as $line ) {
+			$parts = array_map( 'trim', explode( '|', $line, 2 ) );
+			if ( '' !== $parts[0] ) {
+				// The digits count up from zero; what follows them (+, %) stays.
+				preg_match( '/^(\D*)(\d+)(.*)$/', $parts[0], $m );
+				$stats[] = array(
+					'value'  => $parts[0],
+					'prefix' => $m[1] ?? '',
+					'number' => isset( $m[2] ) ? (int) $m[2] : null,
+					'suffix' => $m[3] ?? '',
+					'label'  => $parts[1] ?? '',
+				);
+			}
+		}
+		$data['stats']         = $stats;
 		$data['primary_html']  = starter_flexible_se_button( $data['primary'], 'solid' );
 		$data['secondary_html'] = starter_flexible_se_button( $data['secondary'], 'ghost' );
 		$data['custom_class'] = trim( $data['custom_class'] . ( 'none' === $data['visual'] ? ' se-hero--compact' : '' ) );

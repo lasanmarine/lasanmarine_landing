@@ -35,9 +35,10 @@ $se_cta    = '' !== $se_cta ? $se_cta : 'mailto:' . (string) starter_flexible_se
 	<a href="#main" class="sr-only skip-link">Skip to main content</a>
 
 	<header class="se-hdr">
+		<span class="se-hdr__progress" data-se-progress aria-hidden="true"></span>
 		<div class="se-wrap se-hdr__bar">
 			<a href="<?php echo esc_url( '' !== $se_home ? $se_home : home_url( '/' ) ); ?>" class="se-brand">
-				<img src="<?php echo esc_url( $theme_uri . '/assets/images/logo-lasan-light.svg' ); ?>" alt="Lasan Marine" width="132" height="19" />
+				<img src="<?php echo esc_url( $theme_uri . '/assets/images/logo-lasan.svg' ); ?>" alt="Lasan Marine" width="226" height="32" />
 				<span class="se-brand__for">for Software Engineering</span>
 			</a>
 

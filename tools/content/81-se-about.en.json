@@ -14,7 +14,7 @@
 		{
 			"type": "se-hero",
 			"fields": {
-				"eyebrow": "About",
+				"eyebrow": "",
 				"headline": "Engineers first.",
 				"headline_accent": "Software that holds up.",
 				"lead": "Lasan Marine started as a ship design office in Nha Trang, Vietnam. We have prepared more than 300 vessel design packages, and wrote our own tools to do it faster and with fewer mistakes. Lasan Marine for Software Engineering is that team, building the same kind of software for you.",
@@ -33,7 +33,7 @@
 		{
 			"type": "se-feature",
 			"fields": {
-				"label": "Our story",
+				"label": "",
 				"heading": "We wrote software because our own work needed it",
 				"body": "Every vessel we design repeats the same calculations: hydrostatics, stability, resistance, power, shafting. We stopped working them by hand and copying numbers into drawings. We wrote engines that share one source of data with the drawings, then a platform to run the office, then 3D simulators to train people.\n\nThat is still how we work. The people who understand the engineering write the code, and every number is checked by someone who would put their name on the drawing.",
 				"points": "300+ vessel design packages behind our tools\nCalculation engines tested on our own approved projects\nOur management system in daily use across the office",
@@ -44,31 +44,31 @@
 		{
 			"type": "se-grid",
 			"fields": {
-				"label": "What we believe",
+				"label": "",
 				"heading": "Four rules we work by",
 				"intro": "",
 				"columns": "2",
 				"items": [
 					{
-						"tag": "01",
+						"tag": "",
 						"title": "Hard is fine. Vague is not.",
 						"desc": "We like difficult problems. We do not start them until the inputs, the outputs and how we will know it works are written down.",
 						"points": ""
 					},
 					{
-						"tag": "02",
+						"tag": "",
 						"title": "Show it working early.",
 						"desc": "You get a build you can try within weeks, not a demo at the end. Your engineers' feedback shapes the next one.",
 						"points": ""
 					},
 					{
-						"tag": "03",
+						"tag": "",
 						"title": "Numbers you can trace.",
 						"desc": "Every result can be followed back to its inputs, its method and the reference it was checked against.",
 						"points": ""
 					},
 					{
-						"tag": "04",
+						"tag": "",
 						"title": "You own everything.",
 						"desc": "Code, documents, test cases, models. Delivered to you, with nothing held back.",
 						"points": ""
@@ -79,25 +79,25 @@
 		{
 			"type": "se-grid",
 			"fields": {
-				"label": "Working together",
+				"label": "",
 				"heading": "Three ways to engage",
 				"intro": "Pick the one that fits the risk and how settled the requirements are.",
 				"columns": "3",
 				"items": [
 					{
-						"tag": "Fixed scope",
+						"tag": "",
 						"title": "For a well-defined tool",
 						"desc": "Specification and price agreed before we start. Changes go through written change requests, so the invoice holds no surprises.",
 						"points": ""
 					},
 					{
-						"tag": "Time & materials",
+						"tag": "",
 						"title": "For requirements that will move",
 						"desc": "Short iterations, a running build and a regular report of hours and progress. You can change direction at any point.",
 						"points": ""
 					},
 					{
-						"tag": "Dedicated team",
+						"tag": "",
 						"title": "For a long-running platform",
 						"desc": "Engineers who learn your domain and stay on your product, with the same people from one release to the next.",
 						"points": ""

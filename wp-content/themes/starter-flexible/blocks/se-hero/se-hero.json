@@ -56,6 +56,15 @@
       "return_format": "value"
     },
     {
+      "key": "field_seh_stats",
+      "label": "Stats (one per line: number|label)",
+      "name": "stats",
+      "type": "textarea",
+      "rows": 3,
+      "new_lines": "",
+      "instructions": "e.g. 300+|vessel design packages"
+    },
+    {
       "key": "field_seh_ticker",
       "label": "Ticker (one per line)",
       "name": "ticker",

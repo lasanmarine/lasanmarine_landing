@@ -13,7 +13,7 @@
 		{
 			"type": "se-hero",
 			"fields": {
-				"eyebrow": "Lasan Marine · Software Engineering",
+				"eyebrow": "",
 				"headline": "Engineering software for the problems",
 				"headline_accent": "off-the-shelf tools can't solve.",
 				"lead": "Scan to CAD, CAD plugins, simulation engines, technical web platforms and AI agents, built by engineers who design ships for a living and write production code. Hard geometry, real physics, messy data: bring it to us.",
@@ -26,19 +26,20 @@
 				"secondary": {
 					"label": "See what we build",
 					"page": "se_capabilities"
-				}
+				},
+				"stats": "300+|vessel design packages behind our tools\n6|kinds of engineering software, one team\n100%|of the code delivered to you"
 			}
 		},
 		{
 			"type": "se-grid",
 			"fields": {
-				"label": "What we build",
+				"label": "",
 				"heading": "Six kinds of hard problems we take on",
 				"intro": "Most of our work starts where a spreadsheet, a macro or a general-purpose app stops being enough. If it involves geometry, engineering calculations or technical documents, it is our kind of problem.",
 				"columns": "3",
 				"items": [
 					{
-						"tag": "01 · Scan",
+						"tag": "",
 						"title": "Scan to CAD & reverse engineering",
 						"desc": "Point clouds and meshes from laser scanners or photogrammetry, turned into fair surfaces, sections and drawings you can build from.",
 						"points": "Point cloud cleanup\nSurface fitting\nLines plans & offsets\nDeviation reports",
@@ -48,7 +49,7 @@
 						}
 					},
 					{
-						"tag": "02 · CAD",
+						"tag": "",
 						"title": "CAD plugins & design automation",
 						"desc": "Plugins and scripts that make your CAD software follow your rules: geometry from parameters, drawings and lists produced without the clicks.",
 						"points": "Rhino\nGrasshopper\nAutoCAD\nBatch runs & export",
@@ -58,7 +59,7 @@
 						}
 					},
 					{
-						"tag": "03 · Calc",
+						"tag": "",
 						"title": "Calculation & simulation engines",
 						"desc": "Hydrostatics, stability, resistance and structure in tested engines that reproduce the results you trust and write the report for you.",
 						"points": "Stability\nResistance & power\nCFD & FEA pipelines\nAuto reports",
@@ -68,7 +69,7 @@
 						}
 					},
 					{
-						"tag": "04 · Web",
+						"tag": "",
 						"title": "Technical web platforms",
 						"desc": "Web apps built around how your engineers, yard and clients really work: projects, documents, approvals, estimates and materials in one place.",
 						"points": "Workflows\nDocument control\nEstimating & BOM\nClient portals",
@@ -78,7 +79,7 @@
 						}
 					},
 					{
-						"tag": "05 · 3D",
+						"tag": "",
 						"title": "3D on the web",
 						"desc": "Models in the browser: viewers, configurators and training simulators that run on any laptop or phone, with nothing to install.",
 						"points": "Model viewers\nConfigurators\nTraining simulators\nMeasure & section",
@@ -88,7 +89,7 @@
 						}
 					},
 					{
-						"tag": "06 · AI",
+						"tag": "",
 						"title": "AI agents for engineering work",
 						"desc": "Agents that read your rules, specifications and drawings, draft the routine documents and flag what does not match, with an engineer signing off.",
 						"points": "Rule search\nDocument drafting\nData extraction\nHuman review",
@@ -103,7 +104,7 @@
 		{
 			"type": "se-feature",
 			"fields": {
-				"label": "Featured product",
+				"label": "",
 				"heading": "Lasan Marine MIS: every design dossier, from enquiry to approval",
 				"body": "We built our own management system to run our design office: customers, vessels, dossiers, workflows, documents, approval forms, payments and reports in one place, updating live for everyone on the job.\n\nThe team that built it can build yours, around your process, your forms and your people instead of a generic template.",
 				"points": "Every step from enquiry to approved dossier, tracked\nDocuments and revisions in one place, with an audit trail\nRoles for designers, managers, accountants and clients\nRuns in the browser, on any device",
@@ -118,7 +119,7 @@
 		{
 			"type": "se-feature",
 			"fields": {
-				"label": "CAD automation",
+				"label": "",
 				"heading": "Your design rules, turned into a button",
 				"body": "Frames, longitudinals, plate expansions, drawing sets, part lists: if your engineers rebuild them by hand on every project, we can make the CAD software do it from your rules and parameters, the same way every time.",
 				"points": "Plugins and node components inside the tools you already use\nOutputs your workshop and your approval office accept\nChanges in minutes instead of days",
@@ -133,25 +134,25 @@
 		{
 			"type": "se-grid",
 			"fields": {
-				"label": "Why Lasan Marine",
+				"label": "",
 				"heading": "Engineers who write code. Code that engineers trust.",
 				"intro": "",
 				"columns": "3",
 				"items": [
 					{
-						"tag": "No translation layer",
+						"tag": "",
 						"title": "You talk to the people writing the code",
 						"desc": "Frames, loadcases, tolerances, approval comments: you discuss them directly with engineers who also write the software, so nothing gets lost between a project manager and a developer.",
 						"points": ""
 					},
 					{
-						"tag": "Validated, not just tested",
+						"tag": "",
 						"title": "Every number traced to a reference",
 						"desc": "Calculations are checked against results you already trust: hand calculations, approved documents or the tools you use today. Differences are explained, not hidden.",
 						"points": ""
 					},
 					{
-						"tag": "Yours to keep",
+						"tag": "",
 						"title": "Code, documentation and the validation record",
 						"desc": "Everything written for your project is delivered to you. No lock-in: maintain it yourselves, with us, or with anyone else.",
 						"points": ""
@@ -162,7 +163,7 @@
 		{
 			"type": "se-steps",
 			"fields": {
-				"label": "How we work",
+				"label": "",
 				"heading": "From a hard problem to software you own",
 				"intro": "The same five stages for a one-week script and for a year-long platform; only their length changes.",
 				"items": [

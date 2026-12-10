@@ -17,13 +17,19 @@ if ( empty( $data->should_render ) ) {
 	return;
 }
 ?><section class="<?php echo esc_attr( $data->module_class ); ?>"<?php if ( $data->anchor ) : ?> id="<?php echo esc_attr( $data->anchor ); ?>"<?php endif; ?>>
-	<div class="se-hero__bg" aria-hidden="true"></div>
+	<div class="se-hero__bg" aria-hidden="true">
+		<span class="se-orb se-orb--a"></span>
+		<span class="se-orb se-orb--b"></span>
+		<span class="se-orb se-orb--c"></span>
+		<span class="se-hero__grid-lines"></span>
+		<canvas class="se-hero__field" data-se-field></canvas>
+	</div>
 	<div class="se-wrap se-hero__grid">
 		<div class="se-hero__copy" data-reveal>
 			<?php if ( '' !== trim( (string) $data->eyebrow ) ) : ?>
 				<p class="se-kicker"><span class="se-kicker__dot"></span><?php echo esc_html( $data->eyebrow ); ?></p>
 			<?php endif; ?>
-			<h1 class="se-hero__title">
+			<h1 class="se-hero__title" data-se-words>
 				<?php echo esc_html( $data->headline ); ?>
 				<?php if ( '' !== trim( (string) $data->headline_accent ) ) : ?>
 					<span class="se-grad"><?php echo esc_html( $data->headline_accent ); ?></span>
@@ -40,10 +46,30 @@ if ( empty( $data->should_render ) ) {
 		</div>
 		<?php if ( 'scan' === $data->visual ) : ?>
 			<div class="se-hero__visual" data-reveal>
-				<?php get_template_part( 'template-parts/se/visual', null, array( 'kind' => 'scan', 'hero' => true ) ); ?>
+				<div data-se-tilt>
+					<?php get_template_part( 'template-parts/se/visual', null, array( 'kind' => 'scan', 'hero' => true ) ); ?>
+				</div>
 			</div>
 		<?php endif; ?>
 	</div>
+	<?php if ( $data->stats ) : ?>
+		<div class="se-wrap">
+			<dl class="se-stats" data-reveal-stagger>
+				<?php foreach ( $data->stats as $stat ) : ?>
+					<div class="se-stat">
+						<dt class="se-stat__value">
+							<?php if ( null !== $stat['number'] ) : ?>
+								<?php echo esc_html( $stat['prefix'] ); ?><span data-se-count="<?php echo esc_attr( (string) $stat['number'] ); ?>"><?php echo esc_html( (string) $stat['number'] ); ?></span><?php echo esc_html( $stat['suffix'] ); ?>
+							<?php else : ?>
+								<?php echo esc_html( $stat['value'] ); ?>
+							<?php endif; ?>
+						</dt>
+						<dd class="se-stat__label"><?php echo esc_html( $stat['label'] ); ?></dd>
+					</div>
+				<?php endforeach; ?>
+			</dl>
+		</div>
+	<?php endif; ?>
 	<?php if ( $data->ticker ) : ?>
 		<div class="se-ticker" aria-label="What we build">
 			<?php /* Two copies run end to end; the second is hidden from readers. */ ?>

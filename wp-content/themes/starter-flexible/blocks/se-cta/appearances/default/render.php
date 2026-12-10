@@ -19,7 +19,8 @@ if ( empty( $data->should_render ) ) {
 ?><section class="<?php echo esc_attr( $data->module_class ); ?>"<?php if ( $data->anchor ) : ?> id="<?php echo esc_attr( $data->anchor ); ?>"<?php endif; ?>>
 	<div class="se-wrap">
 		<div class="se-cta__panel" data-reveal data-se-spot>
-			<h2 class="se-cta__title"><?php echo esc_html( $data->heading ); ?></h2>
+			<span class="se-cta__mesh" aria-hidden="true"><i></i><i></i><i></i></span>
+			<h2 class="se-cta__title" data-se-words><?php echo esc_html( $data->heading ); ?></h2>
 			<?php if ( '' !== trim( (string) $data->lead ) ) : ?>
 				<p class="se-intro"><?php echo esc_html( $data->lead ); ?></p>
 			<?php endif; ?>

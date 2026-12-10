@@ -24,7 +24,7 @@ if ( empty( $data->should_render ) ) {
 					<p class="se-kicker"><?php echo esc_html( $data->label ); ?></p>
 				<?php endif; ?>
 				<?php if ( '' !== trim( (string) $data->heading ) ) : ?>
-					<h2 class="se-h2"><?php echo esc_html( $data->heading ); ?></h2>
+					<h2 class="se-h2" data-se-words><?php echo esc_html( $data->heading ); ?></h2>
 				<?php endif; ?>
 				<?php if ( '' !== trim( (string) $data->intro ) ) : ?>
 					<p class="se-intro"><?php echo esc_html( $data->intro ); ?></p>

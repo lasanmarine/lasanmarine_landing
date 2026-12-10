@@ -14,7 +14,7 @@
 		{
 			"type": "se-hero",
 			"fields": {
-				"eyebrow": "Capabilities",
+				"eyebrow": "",
 				"headline": "If it is geometry, physics or paperwork,",
 				"headline_accent": "we can build software for it.",
 				"lead": "Six areas where engineering teams bring us their hardest problems. Small ones are welcome too: a script that saves an engineer an hour a day is worth building.",
@@ -33,7 +33,7 @@
 		{
 			"type": "se-feature",
 			"fields": {
-				"label": "01 · Scan to CAD",
+				"label": "",
 				"heading": "Scan to CAD and reverse engineering",
 				"body": "A vessel with no drawings, a part that has to be replaced, a hull that needs converting: we take the point cloud or mesh from a laser scanner, handheld scanner or photogrammetry and turn it into geometry you can design and build from.\n\nWe write the pipeline, not just the model, so the next scan goes through the same steps in hours.",
 				"points": "Registration, cleanup and decimation of large point clouds\nFair NURBS surfaces fitted to the scan, within your tolerance\nSections, waterlines, lines plans and offset tables\nDeviation maps between scan and design",
@@ -45,7 +45,7 @@
 		{
 			"type": "se-feature",
 			"fields": {
-				"label": "02 · CAD automation",
+				"label": "",
 				"heading": "CAD plugins and design automation",
 				"body": "Plugins, node components and scripts for the CAD software your team already uses, so geometry, drawings and lists come from rules and parameters instead of hours of clicking.",
 				"points": "Rhino plugins and Grasshopper components\nAutoCAD automation: drawings, title blocks, tables, batch plotting\nPlate expansion, nesting and DXF export for the workshop\nData exchange between CAD, calculation tools and spreadsheets",
@@ -57,7 +57,7 @@
 		{
 			"type": "se-feature",
 			"fields": {
-				"label": "03 · Calculation engines",
+				"label": "",
 				"heading": "Calculation and simulation engines",
 				"body": "Engineering calculations rebuilt as tested software: the method made explicit, validated against the results you already trust, and the calculation report written from the same inputs.",
 				"points": "Hydrostatics, intact and damage stability\nResistance, powering, propeller and shafting\nPre- and post-processing for CFD and FEA, batch runs\nReports to Word, Excel and PDF in your template",
@@ -69,7 +69,7 @@
 		{
 			"type": "se-feature",
 			"fields": {
-				"label": "04 · Web platforms",
+				"label": "",
 				"heading": "Technical web platforms",
 				"body": "Management software shaped around how a design office, yard or engineering team actually works: projects, documents, approvals, estimates, materials and clients, in one system everyone uses.",
 				"points": "Workflows and approvals with an audit trail\nDocument and drawing control with revisions\nEstimating, take-off and bills of materials\nRoles for staff, subcontractors and clients",
@@ -81,7 +81,7 @@
 		{
 			"type": "se-feature",
 			"fields": {
-				"label": "05 · 3D on the web",
+				"label": "",
 				"heading": "3D viewers, configurators and simulators",
 				"body": "Engineering models in the browser, fast on an ordinary laptop or phone: for clients to review, for sales to configure, for new staff to learn how a structure goes together.",
 				"points": "Model viewers with sections and measurement\nProduct configurators driven by real parameters\nTraining simulators with step-by-step assembly\nModels prepared and optimised from your CAD data",
@@ -93,7 +93,7 @@
 		{
 			"type": "se-feature",
 			"fields": {
-				"label": "06 · AI agents",
+				"label": "",
 				"heading": "AI agents for engineering work",
 				"body": "Agents that do the reading and the first draft around engineering work: searching rules and specifications, pulling data out of PDFs and drawings, drafting routine documents. An engineer reviews before anything goes out.",
 				"points": "Search across your rules, standards and past projects, with citations\nDrafts of routine reports and correspondence\nData extracted from specifications, datasheets and drawings\nChecks that flag values that do not match",

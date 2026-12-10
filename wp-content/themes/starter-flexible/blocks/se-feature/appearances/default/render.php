@@ -22,7 +22,7 @@ if ( empty( $data->should_render ) ) {
 			<?php if ( '' !== trim( (string) $data->label ) ) : ?>
 				<p class="se-kicker"><?php echo esc_html( $data->label ); ?></p>
 			<?php endif; ?>
-			<h2 class="se-h2"><?php echo esc_html( $data->heading ); ?></h2>
+			<h2 class="se-h2" data-se-words><?php echo esc_html( $data->heading ); ?></h2>
 			<?php foreach ( $data->paragraphs as $paragraph ) : ?>
 				<p class="se-body"><?php echo esc_html( $paragraph ); ?></p>
 			<?php endforeach; ?>
@@ -39,7 +39,9 @@ if ( empty( $data->should_render ) ) {
 		</div>
 		<?php if ( 'none' !== $data->visual ) : ?>
 			<div class="se-feature__visual" data-reveal>
-				<?php get_template_part( 'template-parts/se/visual', null, array( 'kind' => $data->visual ) ); ?>
+				<div data-se-tilt>
+					<?php get_template_part( 'template-parts/se/visual', null, array( 'kind' => $data->visual ) ); ?>
+				</div>
 			</div>
 		<?php endif; ?>
 	</div>

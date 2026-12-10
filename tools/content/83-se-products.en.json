@@ -14,7 +14,7 @@
 		{
 			"type": "se-hero",
 			"fields": {
-				"eyebrow": "Products & Projects",
+				"eyebrow": "",
 				"headline": "Built for our own work.",
 				"headline_accent": "Ready to build for yours.",
 				"lead": "Our first customer was our own design office. These are the systems we run every day, and the kinds of projects we take on for engineering teams.",
@@ -33,7 +33,7 @@
 		{
 			"type": "se-feature",
 			"fields": {
-				"label": "Product · Lasan Marine MIS",
+				"label": "",
 				"heading": "One system for every vessel design dossier",
 				"body": "Lasan Marine MIS runs our design office: customers, vessels, dossiers, workflows, documents, approval forms, payments and reports. Everyone on a job sees the same state, live, from the first enquiry to the approved dossier.\n\nWe build systems like it for yards, design offices and engineering firms, fitted to their own process.",
 				"points": "Dossier workflow from enquiry to approval\nDocuments, revisions and generated forms\nPayments and reports per customer and vessel\nRoles, audit log and notifications",
@@ -48,7 +48,7 @@
 		{
 			"type": "se-feature",
 			"fields": {
-				"label": "Capability · CAD plugins",
+				"label": "",
 				"heading": "Design automation inside your CAD software",
 				"body": "Structure generated from the hull surface and your rules, plate expansions ready for the workshop, drawing sets and part lists produced in one run. The tools live inside the CAD software your engineers already know.",
 				"points": "Rhino and Grasshopper\nAutoCAD\nShop outputs: DXF, nesting, part lists",
@@ -63,7 +63,7 @@
 		{
 			"type": "se-feature",
 			"fields": {
-				"label": "Capability · AI agents",
+				"label": "",
 				"heading": "AI agents for technical documents",
 				"body": "Agents that know where your rules and past projects are, find the clause that applies, draft the routine section and point out the value that does not match the booklet. The engineer stays in charge of what goes out.",
 				"points": "Answers with citations to your own documents\nDrafts in your templates\nA review step built into the workflow",
@@ -78,43 +78,43 @@
 		{
 			"type": "se-grid",
 			"fields": {
-				"label": "Typical projects",
+				"label": "",
 				"heading": "Hard or easy, bring it",
 				"intro": "The kind of problems engineering teams bring us, and what we build for them.",
 				"columns": "3",
 				"items": [
 					{
-						"tag": "Scan to CAD",
+						"tag": "",
 						"title": "A 30-year-old hull with no drawings",
 						"desc": "We scan it in the yard, fit fair surfaces and deliver a lines plan, offsets and a 3D model ready for the conversion design.",
 						"points": ""
 					},
 					{
-						"tag": "Calculation engine",
+						"tag": "",
 						"title": "A stability workbook only one person understands",
 						"desc": "We document its method and rebuild it as a tested engine that gives the same answers and writes the report.",
 						"points": ""
 					},
 					{
-						"tag": "CAD automation",
+						"tag": "",
 						"title": "Frames and plates remodelled by hand on every hull",
 						"desc": "A Grasshopper definition built from your own rules, with plate expansions and DXF for the workshop.",
 						"points": ""
 					},
 					{
-						"tag": "Web platform",
+						"tag": "",
 						"title": "Dossiers tracked in email and spreadsheets",
 						"desc": "A web platform with workflows, approvals, documents and client access, replacing a dozen shared files.",
 						"points": ""
 					},
 					{
-						"tag": "AI agent",
+						"tag": "",
 						"title": "Rules and specifications searched by hand",
 						"desc": "An agent over the rule library that answers with citations and drafts the routine sections.",
 						"points": ""
 					},
 					{
-						"tag": "3D on the web",
+						"tag": "",
 						"title": "New fitters learning hull assembly",
 						"desc": "A browser simulator of parts, panels and blocks, with the assembly sequence and graded exercises.",
 						"points": ""
