@@ -29,6 +29,13 @@ $slide_label = __( 'Slide %d', 'starter-flexible' );
 	<?php if ( $data->anchor ) : ?> id="<?php echo esc_attr( $data->anchor ); ?>"<?php endif; ?>
 	<?php if ( $data->is_slider ) : ?> data-hero data-hero-autoplay="<?php echo esc_attr( (string) $data->autoplay ); ?>"<?php endif; ?>
 >
+	<?php /* The moving backdrop: a gradient field and contour lines that drift, drawn by the hero-flow behaviour (still when motion is off). */ ?>
+	<div class="hero__bg" aria-hidden="true">
+		<span class="hero__glow hero__glow--a"></span>
+		<span class="hero__glow hero__glow--b"></span>
+		<canvas class="hero__flow" data-hero-flow></canvas>
+	</div>
+
 	<div class="container hero__split">
 		<?php if ( $data->has_media ) : ?>
 		<div class="hero__media">
@@ -89,6 +96,13 @@ $slide_label = __( 'Slide %d', 'starter-flexible' );
 					starter_flexible_render_hero_button( $data->primary, 'primary', 'arrow' );
 					starter_flexible_render_hero_button( $data->secondary, 'secondary', 'arrowUpRight' );
 					?>
+					<?php if ( ! empty( $data->tertiary ) ) : ?>
+						<a class="btn btn--lg hero__software" href="<?php echo esc_url( $data->tertiary['url'] ); ?>"<?php echo '_blank' === $data->tertiary['target'] ? ' target="_blank" rel="noopener"' : ''; ?>>
+							<span class="hero__software-glyph" aria-hidden="true">&lt;/&gt;</span>
+							<?php echo esc_html( $data->tertiary['label'] ); ?>
+							<?php echo starter_flexible_icon_swap( 'arrowUpRight', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						</a>
+					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 			<?php if ( $data->badges ) : ?>

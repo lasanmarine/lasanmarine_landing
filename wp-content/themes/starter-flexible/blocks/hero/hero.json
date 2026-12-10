@@ -118,6 +118,14 @@
       "return_format": "array"
     },
     {
+      "key": "field_hero_tertiary",
+      "label": "Software link",
+      "name": "tertiary",
+      "type": "link",
+      "return_format": "array",
+      "instructions": "Nút thứ ba, kiểu riêng (nền tối, viền chạy) — dẫn tới Software Engineering."
+    },
+    {
       "key": "field_hero_badges",
       "label": "Huy hiệu (mỗi dòng một ý)",
       "name": "badges",

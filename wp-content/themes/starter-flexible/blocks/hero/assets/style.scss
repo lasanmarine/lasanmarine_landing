@@ -360,3 +360,116 @@
 	white-space: nowrap !important;
 	border: 0 !important;
 }
+
+/* --- moving backdrop -------------------------------------------------------
+   A light gradient field (paper → aqua haze → marine at the far corner), two
+   soft glows that drift, and the contour lines of `hero-flow.js` on top. The
+   content sits above it; the photograph covers part of it on wide screens. */
+.lasanmarine-hero.hero {
+	isolation: isolate;
+	background:
+		radial-gradient(70% 60% at 88% 8%, rgba(20, 200, 200, 0.16), transparent 70%),
+		radial-gradient(60% 70% at 4% 96%, rgba(10, 114, 200, 0.12), transparent 70%),
+		linear-gradient(165deg, #ffffff 0%, #f1f8fc 48%, #e6f3fa 100%);
+}
+.hero__bg {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+}
+.hero__flow {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	/* The lines fade out under the text column, so they never cross the type. */
+	mask-image: linear-gradient(100deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.55) 35%, #000 60%);
+}
+.hero__glow {
+	position: absolute;
+	width: 46vw;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	filter: blur(70px);
+	opacity: 0.55;
+	will-change: transform;
+}
+.hero__glow--a {
+	top: -18vw;
+	right: -10vw;
+	background: radial-gradient(circle, rgba(20, 200, 200, 0.55), transparent 65%);
+	animation: hero-drift-a 22s ease-in-out infinite alternate;
+}
+.hero__glow--b {
+	bottom: -24vw;
+	left: 18vw;
+	background: radial-gradient(circle, rgba(77, 163, 232, 0.45), transparent 65%);
+	animation: hero-drift-b 28s ease-in-out infinite alternate;
+}
+@keyframes hero-drift-a {
+	to { transform: translate(-9vw, 7vw) scale(1.12); }
+}
+@keyframes hero-drift-b {
+	to { transform: translate(12vw, -6vw) scale(0.92); }
+}
+html.reduce-motion .hero__glow,
+html.reduce-motion .hero__software::before {
+	animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.hero__glow,
+	.hero__software::before {
+		animation: none;
+	}
+}
+.lasanmarine-hero .hero__split {
+	position: relative;
+}
+
+/* --- the software button ----------------------------------------------------
+   Same size as its neighbours, but its own kind: deep navy, a gradient edge
+   that travels round it, and the code glyph in front. */
+@property --hero-sw-angle {
+	syntax: '<angle>';
+	initial-value: 0deg;
+	inherits: false;
+}
+.hero__software {
+	position: relative;
+	isolation: isolate;
+	gap: 10px;
+	border: 0;
+	background: var(--navy-deep);
+	color: #fff;
+	box-shadow: 0 14px 34px -18px rgba(10, 114, 200, 0.7);
+}
+.hero__software::before {
+	/* The travelling edge: a conic gradient seen through a 1.5px ring. */
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	padding: 1.5px;
+	border-radius: inherit;
+	background: conic-gradient(from var(--hero-sw-angle), var(--aqua), var(--marine-bright, #4da3e8), transparent 40%, transparent 60%, var(--aqua));
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	animation: hero-sw-spin 4s linear infinite;
+}
+@keyframes hero-sw-spin {
+	to { --hero-sw-angle: 360deg; }
+}
+.hero__software:hover {
+	background: #0b1f4f;
+	color: #fff;
+}
+.hero__software-glyph {
+	color: var(--aqua);
+	font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+	font-size: 0.9em;
+	font-weight: 600;
+	letter-spacing: -0.04em;
+}

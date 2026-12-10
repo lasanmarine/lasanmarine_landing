@@ -29,6 +29,7 @@ final class Starter_Flexible_Block_Hero extends Starter_Flexible_Abstract_Block 
 			'lead'            => '',
 			'primary'         => array(),
 			'secondary'       => array(),
+			'tertiary'        => array(),
 			'autoplay'        => 4,
 			'heading_level'   => 'h1',
 			'custom_class'    => '',
@@ -72,9 +73,10 @@ final class Starter_Flexible_Block_Hero extends Starter_Flexible_Abstract_Block 
 		$data['badges']    = array_values( array_filter( array_map( 'trim', preg_split( '/\R/', (string) $data['badges'] ) ?: array() ) ) );
 		$data['primary']   = starter_flexible_hero_link( $data['primary'] );
 		$data['secondary'] = starter_flexible_hero_link( $data['secondary'] );
+		$data['tertiary']  = starter_flexible_hero_link( $data['tertiary'] );
 
 		$data['heading_level'] = in_array( $data['heading_level'], array( 'h1', 'h2' ), true ) ? $data['heading_level'] : 'h1';
-		$data['has_actions']   = ! empty( $data['primary'] ) || ! empty( $data['secondary'] );
+		$data['has_actions']   = ! empty( $data['primary'] ) || ! empty( $data['secondary'] ) || ! empty( $data['tertiary'] );
 		$data['is_slider']     = count( $slides ) > 1;
 		$data['has_lead']      = (bool) array_filter( array_column( $slides, 'has_lead' ) );
 		$data['has_media']     = (bool) array_filter( array_column( $slides, 'image_html' ) );
