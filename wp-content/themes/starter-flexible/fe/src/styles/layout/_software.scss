@@ -411,11 +411,18 @@ html:not(.reduce-motion) .se-words:not(.is-in) .w {
 	gap: 0.3em;
 	color: #fff;
 	font-family: var(--display);
-	font-size: clamp(34px, 5.6vw, 88px);
+	/* On a phone the whole address still fits the column. */
+	font-size: clamp(22px, 7vw, 88px);
 	font-weight: 450;
 	line-height: 1.05;
 	letter-spacing: -0.045em;
 	text-decoration: none;
+	overflow-wrap: anywhere;
+}
+@media (min-width: 900px) {
+	.se-ftr__mail {
+		font-size: clamp(34px, 5.6vw, 88px);
+	}
 }
 .se-ftr__mail svg {
 	width: 0.55em;
@@ -1439,5 +1446,53 @@ html.reduce-motion .se-chart__curve { stroke-dashoffset: 0; }
 	}
 	.sx-app__side {
 		display: none;
+	}
+}
+
+/* --- touch devices: lighter motion ------------------------------------------
+   Phones repaint expensively: headings arrive without the blur, the glow
+   behind the product windows holds still, the pinned panels lose their
+   costly rounded clip a little sooner. */
+@media (hover: none), (pointer: coarse) {
+	html:not(.reduce-motion) .se-words:not(.is-in) .w {
+		filter: none;
+	}
+	.se-words .w {
+		transition-property: opacity, transform;
+	}
+	.se-feature__visual::before {
+		animation: none;
+		filter: blur(36px);
+	}
+	.se-kicker::before,
+	.se-type__caret {
+		animation-duration: 2s;
+	}
+	.se-cta__panel,
+	.se-reel__panel {
+		--radius: calc((1 - var(--g)) * 28px);
+	}
+}
+
+/* The smallest phones: a compact brand so the menu button keeps its room. */
+@media (max-width: 380px) {
+	.se-hdr__bar {
+		gap: 12px;
+	}
+	.se-brand {
+		gap: 8px;
+		min-width: 0;
+	}
+	.se-brand img {
+		height: 18px;
+	}
+	.se-brand__for {
+		padding-left: 8px;
+		font-size: 11px;
+		max-width: 7em;
+	}
+	.se-menu summary {
+		width: 40px;
+		height: 40px;
 	}
 }

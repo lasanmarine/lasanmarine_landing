@@ -2480,6 +2480,18 @@ html[data-nav-open='true'] .hdr.is-tucked {
 		padding-inline: 12px;
 		font-size: 13px;
 	}
+}
+/* The smallest phones: the code glyph alone, so the bar keeps its menu. */
+@media (max-width: 380px) {
+	.hdr__se {
+		padding-inline: 10px;
+		gap: 0;
+	}
+	.hdr__se-short {
+		display: none !important;
+	}
+}
+@media (max-width: 600px) {
 	.hdr__se-label {
 		display: none;
 	}

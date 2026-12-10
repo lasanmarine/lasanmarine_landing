@@ -84,3 +84,13 @@
 		font-size: 12px;
 	}
 }
+@media (max-width: 400px) {
+	.se-reel__stages {
+		gap: 2px;
+		padding: 4px;
+	}
+	.se-reel__stages li {
+		padding: 5px 8px;
+		font-size: 11px;
+	}
+}
