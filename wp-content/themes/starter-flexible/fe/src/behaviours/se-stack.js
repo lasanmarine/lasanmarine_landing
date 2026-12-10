@@ -45,7 +45,11 @@ export default function seStack(root) {
 	let tops = null;
 	let tw = -1;
 
-	const read = () => sets.map((cards) => cards.map((c) => c.getBoundingClientRect()));
+	// Rects for the motion; layout heights (no transform) for the fit below.
+	const read = () => ({
+		rects: sets.map((cards) => cards.map((c) => c.getBoundingClientRect())),
+		hs: sets.map((cards) => cards.map((c) => c.offsetHeight)),
+	});
 	const set = (card, name, v) => {
 		const seen = last.get(card) || {};
 		if (seen[name] === v) return;
@@ -53,19 +57,31 @@ export default function seStack(root) {
 		last.set(card, seen);
 		card.style.setProperty(name, String(v));
 	};
-	const write = ({ width: vw, height: vh }, rects) => {
-		if (!rects) return;
+	// A card with --pin (the feature runs) that is taller than the room under
+	// the bar is pinned higher, by --fit, so that it scrolls on until its
+	// bottom meets the screen's and nothing of it stays hidden under the next.
+	const pinOf = (c) => {
+		const cs = getComputedStyle(c);
+		const pin = parseFloat(cs.getPropertyValue('--pin'));
+		return Number.isFinite(pin) ? { pin, fit: true } : { pin: parseFloat(cs.top) || 0, fit: false };
+	};
+	const write = ({ width: vw, height: vh }, got) => {
+		if (!got) return;
+		const { rects, hs } = got;
 		if (!tops || tw !== vw) {
 			tw = vw;
-			tops = sets.map((cards) => cards.map((c) => parseFloat(getComputedStyle(c).top) || 0));
+			tops = sets.map((cards) => cards.map(pinOf));
 		}
 		sets.forEach((cards, s) => {
 			cards.forEach((card, i) => {
 				const r = rects[s][i];
 				const next = rects[s][i + 1];
-				const top = tops[s][i];
+				const { pin, fit } = tops[s][i];
+				const top = fit ? Math.min(pin, Math.round(vh - hs[s][i])) : pin;
+				if (fit) set(card, '--fit', `${top}px`);
 				const p = next ? Math.max(0, Math.min(1, (r.bottom - next.top) / Math.max(1, r.height))) : 0;
-				let e = Math.max(0, Math.min(1, (vh - r.top) / Math.max(1, vh - top)));
+				// Fully open by the time it reaches the bar, wherever it then pins.
+				let e = Math.max(0, Math.min(1, (vh - r.top) / Math.max(1, vh - pin)));
 				e = e * e * (3 - 2 * e);
 				const leave = Math.max(0, Math.min(1, (top - r.top) / Math.max(1, r.height * 0.5)));
 				const k = e * (1 - Math.min(1, p * 1.6)) * (1 - leave);

@@ -1761,8 +1761,10 @@ html.reduce-motion .se-orbit {
 		--k: 0;
 		/* Opened, a card fills the screen under the bar (the SE header is 80px
 		   and a 1px rule), each one pinned at the same place over the last. */
+		--pin: 81px;
 		position: sticky;
-		top: 81px;
+		/* --fit: pinned higher when the card is taller than the room left. */
+		top: var(--fit, var(--pin));
 		display: flex;
 		align-items: center;
 		width: 100%;
