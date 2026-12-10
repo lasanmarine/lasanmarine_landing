@@ -79,7 +79,7 @@
 						"desc": "Systems and digital tools built around each organisation's real processes, data and needs.",
 						"link": {
 							"label": "Explore digital solutions",
-							"page": "service_03_en"
+							"page": "se_home"
 						},
 						"children": [
 							{
@@ -109,20 +109,20 @@
 					"media": "look-up-look-down-photography-pl-vqprmpzi-unsplash"
 				},
 				"caption": "Ship design",
-				"heading": "Ship design experience",
-				"body": "",
+				"heading": "300+ design packages, from 7 m speedboats to 35 m support vessels",
+				"body": "Fishing vessels, fishery support vessels, speedboats and passenger craft for owners across Vietnam. Each package runs from lines plan to calculations and drawings, enough for the yard to build and for approval.",
 				"items": [
 					{
-						"text": "300+ ship design packages"
+						"text": "Wood, steel and composite hulls"
 					},
 					{
-						"text": "Wood · Steel · Composite"
+						"text": "Newbuild, conversion and re-rigging, re-engining, as-built records"
 					},
 					{
-						"text": "Newbuild · Conversion · As-built"
+						"text": "Hydrostatics, stability, resistance, structure, propulsion: calculated in-house, from the same data as the drawings"
 					},
 					{
-						"text": "Hydrostatics · Stability · Resistance · Structure · Propulsion"
+						"text": "To the rules in force, including QCVN 91 and 92:2025/BNNMT"
 					}
 				],
 				"cta": {

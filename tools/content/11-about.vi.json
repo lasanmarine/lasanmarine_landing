@@ -5,16 +5,16 @@
 	"lang": "vi",
 	"seo": {
 		"title": "Về chúng tôi: thiết kế tàu & phần mềm | Công ty TNHH Lasan Marine",
-		"description": "Chuyên môn chính của Lasan Marine là thiết kế tàu. Từ công việc thực tế, công ty phát triển thêm R&D và phần mềm thành hai hướng dịch vụ riêng.",
+		"description": "Lasan Marine thiết kế tàu cá, tàu hậu cần, cano và tàu khách cho chủ tàu khắp cả nước: hơn 300 bộ hồ sơ, cùng công cụ tính toán tự viết. Văn phòng tại Nha Trang.",
 		"keywords": "thiết kế tàu, công ty thiết kế tàu, Lasan Marine"
 	},
 	"blocks": [
 		{
 			"type": "page-hero",
 			"fields": {
-				"headline": "Chuyên môn cốt lõi của chúng tôi là thiết kế tàu",
+				"headline": "Chúng tôi thiết kế tàu, và tự viết công cụ để thiết kế tàu tốt hơn",
 				"heading_level": "h1",
-				"lead": "Công ty TNHH Lasan Marine (Nha Trang, Khánh Hòa) thực hiện thiết kế đóng mới, cải hoán, tính toán kỹ thuật và hoàn thiện hồ sơ cho các phương tiện thủy. Từ những bài toán phát sinh trong quá trình làm việc, chúng tôi phát triển thêm năng lực R&D và các giải pháp số phục vụ công việc thực tế.",
+				"lead": "Công ty TNHH Lasan Marine là văn phòng thiết kế tàu ở Nha Trang, Khánh Hòa. Chúng tôi đã lập hơn 300 bộ hồ sơ đóng mới, hoán cải và hoàn công cho tàu cá, tàu hậu cần nghề cá, cano và tàu khách của chủ tàu khắp cả nước.",
 				"height": 420,
 				"actions": []
 			}
@@ -22,8 +22,8 @@
 		{
 			"type": "image-text",
 			"fields": {
-				"heading": "Từ công việc kỹ thuật thực tế đến R&D và giải pháp số",
-				"content": "<p>Các hướng R&amp;D và giải pháp số của chúng tôi không được phát triển tách rời công việc kỹ thuật. Chúng xuất phát từ những bài toán cần mô phỏng, đo kiểm, xử lý dữ liệu hoặc tự động hóa trong quá trình thiết kế và triển khai dự án.</p>",
+				"heading": "Phần mềm của chúng tôi bắt đầu từ bàn vẽ",
+				"content": "<p>Bộ hồ sơ tàu nào cũng lặp lại những phép tính giống nhau: thủy tĩnh, ổn định, sức cản, công suất, hệ trục. Thay vì tính tay rồi chép số sang bản vẽ, chúng tôi viết công cụ riêng để bản vẽ và bản tính dùng chung một nguồn số liệu. Nhờ vậy có thể thử nhiều phương án máy, chân vịt và bố trí trước khi chốt, và hồ sơ ít phải sửa đi sửa lại.</p><p>Khi bài toán vượt khỏi quy trình tính thông thường, chúng tôi chuyển sang mô phỏng CFD, đo kiểm và thực nghiệm. Một phần các công cụ đó đang mở miễn phí trên website này.</p>",
 				"cta": {
 					"label": "Xem năng lực",
 					"page": "capabilities"
@@ -42,20 +42,20 @@
 				"heading": "Cách chúng tôi làm việc",
 				"items": [
 					{
-						"title": "Thống nhất phạm vi ngay từ đầu",
-						"desc": "Trước khi triển khai, hai bên thống nhất phạm vi công việc, dữ liệu đầu vào, kết quả cần bàn giao và những thông tin còn thiếu.",
+						"title": "Rõ phạm vi và giá trước khi làm",
+						"desc": "Bạn biết trước mình nhận những bản vẽ, bản tính nào, khi nào bàn giao và chi phí bao nhiêu. Giấy tờ còn thiếu được chỉ ra từ đầu, không để đến lúc trình thẩm định mới lộ ra.",
 						"link": [],
 						"icon": "ruler"
 					},
 					{
-						"title": "Làm rõ cơ sở tính toán",
-						"desc": "Các giả thiết, dữ liệu đầu vào, phương pháp và kết quả được trình bày rõ để thuận tiện kiểm tra và đối chiếu.",
+						"title": "Con số nào cũng kiểm tra được",
+						"desc": "Giả thiết, số liệu đầu vào và phương pháp tính được ghi rõ trong thuyết minh, để xưởng, đăng kiểm viên hay một kỹ sư khác đều lần lại được từng kết quả.",
 						"link": [],
 						"icon": "calculator"
 					},
 					{
-						"title": "Bám sát điều kiện thực tế",
-						"desc": "Phương án được xem xét cùng hiện trạng, điều kiện thi công và giới hạn vận hành, không chỉ dựa trên bản vẽ.",
+						"title": "Thiết kế để xưởng đóng được",
+						"desc": "Phương án được cân cùng hiện trạng tàu, cách làm của xưởng và vùng khai thác thực tế. Đúng quy chuẩn trên giấy là chưa đủ.",
 						"link": [],
 						"icon": "wrench"
 					}
@@ -67,52 +67,17 @@
 			"type": "geo-operations",
 			"fields": {
 				"label": "",
-				"heading": "Kinh nghiệm thiết kế tàu trên nhiều địa bàn",
-				"note": "Các dự án của chúng tôi trải rộng trên nhiều tỉnh thành, loại phương tiện và điều kiện khai thác khác nhau.",
+				"heading": "Tàu chúng tôi thiết kế có mặt trên khắp cả nước",
+				"note": "Từ tàu cá vỏ gỗ, vỏ thép, tàu composite đến tàu hậu cần nghề cá và cano chở khách, ở hầu hết các tỉnh ven biển. Mỗi vùng một nghề khai thác, một điều kiện sóng gió và một cách đóng tàu riêng, và bộ hồ sơ phải tính đến cả ba.",
 				"provinces": []
 			},
 			"anchor": "dia-ban"
 		},
 		{
-			"type": "spec-list",
-			"fields": {
-				"heading": "Thông tin doanh nghiệp",
-				"heading_level": "h2",
-				"note": "Thông tin pháp lý và kênh liên hệ chính thức của Công ty TNHH Lasan Marine.",
-				"rows": [
-					{
-						"label": "Tên công ty",
-						"value": "Công ty TNHH Lasan Marine"
-					},
-					{
-						"label": "Tên quốc tế",
-						"value": "Lasan Marine CO., LTD."
-					},
-					{
-						"label": "Mã số thuế",
-						"value": "4202063521"
-					},
-					{
-						"label": "Địa chỉ",
-						"value": "03 Trần Lư, Phường Bắc Nha Trang, tỉnh Khánh Hòa"
-					},
-					{
-						"label": "Điện thoại và Zalo",
-						"value": "0834 310 781"
-					},
-					{
-						"label": "Email",
-						"value": "hello@lasanmarine.com"
-					}
-				]
-			},
-			"anchor": "thong-tin-doanh-nghiep"
-		},
-		{
 			"type": "contact-statement",
 			"fields": {
-				"heading": "<p>Có một dự án cần trao đổi?</p>",
-				"description": "Gửi cho chúng tôi yêu cầu, hồ sơ hoặc mô tả ngắn về công việc. Chúng tôi sẽ xem thông tin và trao đổi cụ thể về phạm vi có thể thực hiện.",
+				"heading": "<p>Bạn có tàu cần thiết kế, hay bài toán cần tính?</p>",
+				"description": "Gửi loại tàu, kích thước dự kiến và giấy tờ hiện có qua Zalo, điện thoại hoặc email. Chúng tôi trả lời phương án, những giấy tờ cần chuẩn bị và báo giá theo phạm vi.",
 				"phone": "0834 310 781",
 				"email": "hello@lasanmarine.com",
 				"cta": {

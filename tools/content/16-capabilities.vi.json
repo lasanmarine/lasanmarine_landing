@@ -78,7 +78,7 @@
 						"desc": "Phát triển hệ thống và công cụ số theo quy trình, dữ liệu và nhu cầu sử dụng thực tế của từng đơn vị.",
 						"link": {
 							"label": "Xem giải pháp số",
-							"page": "service_03"
+							"page": "se_home"
 						},
 						"children": [
 							{
@@ -108,20 +108,20 @@
 					"media": "look-up-look-down-photography-pl-vqprmpzi-unsplash"
 				},
 				"caption": "Thiết kế tàu",
-				"heading": "Kinh nghiệm thiết kế tàu",
-				"body": "",
+				"heading": "Hơn 300 bộ hồ sơ, từ cano 7 m đến tàu hậu cần 35 m",
+				"body": "Tàu cá, tàu hậu cần nghề cá, cano và tàu khách cho chủ tàu khắp cả nước. Mỗi bộ đi từ tuyến hình đến bản tính và bản vẽ, đủ để xưởng thi công và trình thẩm định.",
 				"items": [
 					{
-						"text": "300+ hồ sơ thiết kế tàu"
+						"text": "Vỏ gỗ, thép và composite"
 					},
 					{
-						"text": "Gỗ · Thép · Composite"
+						"text": "Đóng mới, hoán cải chuyển nghề, thay máy, hồ sơ hoàn công"
 					},
 					{
-						"text": "Đóng mới · Cải hoán · Hoàn công"
+						"text": "Thủy tĩnh, ổn định, sức cản, kết cấu, hệ động lực: tính trong nhà, chung số liệu với bản vẽ"
 					},
 					{
-						"text": "Thủy tĩnh · Ổn định · Sức cản · Kết cấu · Hệ động lực"
+						"text": "Theo quy chuẩn đang áp dụng, gồm QCVN 91, 92:2025/BNNMT"
 					}
 				],
 				"cta": {

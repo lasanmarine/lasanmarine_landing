@@ -6,16 +6,16 @@
 	"translation_of": "about",
 	"seo": {
 		"title": "About Us: Ship Design & Software | Lasan Marine Co., Ltd.",
-		"description": "Ship design is the discipline at the centre of Lasan Marine. Our R&D and software work grew from real technical and workflow problems in practice.",
+		"description": "Lasan Marine designs fishing vessels, fishery support vessels, speedboats and passenger craft for owners across Vietnam: 300+ design packages, and calculation tools we write ourselves.",
 		"keywords": "ship design, naval architecture, Lasan Marine"
 	},
 	"blocks": [
 		{
 			"type": "page-hero",
 			"fields": {
-				"headline": "Ship design is our core expertise",
+				"headline": "We design ships, and write our own tools to design them better",
 				"heading_level": "h1",
-				"lead": "Lasan Marine Co., Ltd. (Nha Trang, Vietnam) designs newbuilds and conversions, carries out engineering calculations and completes technical documentation for vessels. From problems that arise in that work, we have built R&D and digital solutions for real-world use.",
+				"lead": "Lasan Marine Co., Ltd. is a ship design office in Nha Trang, Vietnam. We have prepared more than 300 design packages for newbuilds, conversions and as-built records: fishing vessels, fishery support vessels, speedboats and passenger craft, for owners across the country.",
 				"height": 420,
 				"actions": []
 			}
@@ -23,8 +23,8 @@
 		{
 			"type": "image-text",
 			"fields": {
-				"heading": "From real engineering work to R&D and digital solutions",
-				"content": "<p>Our R&amp;D and digital work did not grow apart from its engineering. It comes from problems that need simulation, measurement, data handling or automation during design and project delivery.</p>",
+				"heading": "Our software started at the drawing board",
+				"content": "<p>Every vessel package repeats the same calculations: hydrostatics, stability, resistance, power, shafting. Rather than work them by hand and copy the numbers onto the drawings, we wrote our own tools so drawings and calculations share one source of data. That lets us try several engine, propeller and layout options before committing, and the package needs fewer rounds of correction.</p><p>When a problem goes beyond the usual calculation route, we turn to CFD, measurement and testing. Some of those tools are free to use on this site.</p>",
 				"cta": {
 					"label": "See capabilities",
 					"page": "capabilities_en"
@@ -43,20 +43,20 @@
 				"heading": "How we work",
 				"items": [
 					{
-						"title": "Agree the scope from the start",
-						"desc": "Before work begins, both sides agree the scope, the input data, the deliverables and any missing information.",
+						"title": "Scope and price before we start",
+						"desc": "You know in advance which drawings and calculations you will receive, when they are due and what they cost. Missing documents are pointed out at the start, not discovered at approval.",
 						"link": [],
 						"icon": "ruler"
 					},
 					{
-						"title": "Make the basis of calculation clear",
-						"desc": "Assumptions, inputs, methods and results are set out clearly so they are easy to check and compare.",
+						"title": "Every number can be checked",
+						"desc": "Assumptions, inputs and methods are written into the report, so the yard, the surveyor or another engineer can trace each result back.",
 						"link": [],
 						"icon": "calculator"
 					},
 					{
-						"title": "Stay close to real conditions",
-						"desc": "Each solution is weighed against existing conditions, construction constraints and operating limits, not the drawings alone.",
+						"title": "Designed for the yard to build",
+						"desc": "Each solution is weighed against the vessel as it is, the way the yard works and the waters it will operate in. Compliant on paper is not enough.",
 						"link": [],
 						"icon": "wrench"
 					}
@@ -68,52 +68,17 @@
 			"type": "geo-operations",
 			"fields": {
 				"label": "",
-				"heading": "Ship design experience across many regions",
-				"note": "Our projects span many provinces, vessel types and operating conditions.",
+				"heading": "Vessels we have designed, all along Vietnam",
+				"note": "Wooden, steel and composite fishing vessels, fishery support vessels and passenger speedboats, in most of the coastal provinces. Each region has its own fishing gear, sea conditions and way of building, and the design package has to allow for all three.",
 				"provinces": []
 			},
 			"anchor": "where-we-work"
 		},
 		{
-			"type": "spec-list",
-			"fields": {
-				"heading": "Company information",
-				"heading_level": "h2",
-				"note": "Legal details and official contact channels of Lasan Marine Co., Ltd.",
-				"rows": [
-					{
-						"label": "Company name",
-						"value": "Lasan Marine COMPANY LIMITED"
-					},
-					{
-						"label": "International name",
-						"value": "Lasan Marine CO., LTD."
-					},
-					{
-						"label": "Tax code",
-						"value": "4202063521"
-					},
-					{
-						"label": "Address",
-						"value": "No. 03 Tran Lu Street, Bac Nha Trang Ward, Khanh Hoa Province, Vietnam"
-					},
-					{
-						"label": "Phone and Zalo",
-						"value": "0834 310 781"
-					},
-					{
-						"label": "Email",
-						"value": "hello@lasanmarine.com"
-					}
-				]
-			},
-			"anchor": "company-information"
-		},
-		{
 			"type": "contact-statement",
 			"fields": {
-				"heading": "<p>Have a project to discuss?</p>",
-				"description": "Send us your request, documents or a short description of the work. We’ll review it and discuss what we can take on.",
+				"heading": "<p>A vessel to design, or a problem to calculate?</p>",
+				"description": "Send the vessel type, the planned size and the documents you already have, by Zalo, phone or email. We will reply with an approach, the documents to prepare and a quote for the scope.",
 				"phone": "0834 310 781",
 				"email": "hello@lasanmarine.com",
 				"cta": {
