@@ -1,0 +1,22 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "acf/se-feature",
+    "title": "SE — Feature",
+    "description": "Software Engineering: one capability or product, with text, points and a live visual beside it.",
+    "category": "flexible-blocks",
+    "icon": "align-pull-left",
+    "keywords": [
+        "software",
+        "engineering"
+    ],
+    "supports": {
+        "anchor": true,
+        "jsx": false
+    },
+    "acf": {
+        "blockVersion": 3,
+        "mode": "preview",
+        "renderCallback": "AcfBlockRenderCallback"
+    }
+}

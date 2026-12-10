@@ -1,0 +1,114 @@
+/* SE Hero — copy on the left, the scan-to-CAD window on the right, a ticker
+   of disciplines under both. The backdrop: a hairline grid that fades out,
+   and two slow glows. */
+.se-hero {
+	padding-block: clamp(56px, 7vw, 104px) 0;
+	overflow: hidden;
+}
+.se-hero__bg {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background:
+		radial-gradient(50% 45% at 78% 30%, rgba(51, 220, 214, 0.16), transparent 70%),
+		radial-gradient(40% 50% at 10% 10%, rgba(77, 184, 240, 0.14), transparent 70%),
+		linear-gradient(var(--se-line) 1px, transparent 1px) 0 0 / 56px 56px,
+		linear-gradient(90deg, var(--se-line) 1px, transparent 1px) 0 0 / 56px 56px;
+	mask-image: radial-gradient(120% 90% at 50% 0%, #000 40%, transparent 85%);
+	animation: se-hero-grid 40s linear infinite;
+}
+@keyframes se-hero-grid {
+	to { background-position: 0 0, 0 0, 0 56px, 56px 0; }
+}
+.se-hero__grid {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(36px, 5vw, 80px);
+	padding-bottom: clamp(56px, 7vw, 96px);
+}
+.se-hero__title {
+	margin: 0;
+	color: #fff;
+	font-family: var(--display);
+	font-size: clamp(38px, 4.4vw, 64px);
+	font-weight: 700;
+	line-height: 1.04;
+	letter-spacing: -0.04em;
+	text-wrap: balance;
+}
+.se-hero__title .se-grad {
+	display: block;
+	padding-bottom: 0.06em;
+}
+.se-hero__lead {
+	max-width: 34em;
+	margin: 26px 0 0;
+	color: var(--se-mute);
+	font-size: clamp(16.5px, 1.4vw, 19px);
+	line-height: 1.7;
+}
+.se-hero--compact .se-hero__grid {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 900px;
+}
+.se-hero--compact .se-hero__title {
+	font-size: clamp(38px, 5vw, 68px);
+}
+@media (max-width: 960px) {
+	.se-hero__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* The ticker: two identical lists end to end, moved by half its width. */
+.se-ticker {
+	position: relative;
+	z-index: 1;
+	overflow: hidden;
+	border-top: 1px solid var(--se-line);
+	border-bottom: 1px solid var(--se-line);
+	background: rgba(255, 255, 255, 0.015);
+	mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.se-ticker__track {
+	display: flex;
+	width: max-content;
+	animation: se-ticker 48s linear infinite;
+}
+.se-ticker:hover .se-ticker__track {
+	animation-play-state: paused;
+}
+.se-ticker__list {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.se-ticker__list li {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	padding: 18px 0 18px 28px;
+	color: var(--se-mute);
+	font-family: var(--se-mono);
+	font-size: 13px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.se-ticker__list li::after {
+	content: '';
+	width: 5px;
+	height: 5px;
+	border-radius: 1px;
+	background: var(--se-aqua);
+	transform: rotate(45deg);
+	opacity: 0.7;
+}
+@keyframes se-ticker {
+	to { transform: translateX(-50%); }
+}

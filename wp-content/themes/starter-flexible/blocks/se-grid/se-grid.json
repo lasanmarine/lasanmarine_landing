@@ -1,0 +1,99 @@
+{
+  "key": "group_se_grid",
+  "title": "SE — Grid",
+  "fields": [
+    {
+      "key": "field_seg_label",
+      "label": "Label",
+      "name": "label",
+      "type": "text"
+    },
+    {
+      "key": "field_seg_heading",
+      "label": "Heading",
+      "name": "heading",
+      "type": "text"
+    },
+    {
+      "key": "field_seg_intro",
+      "label": "Intro",
+      "name": "intro",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": ""
+    },
+    {
+      "key": "field_seg_columns",
+      "label": "Columns",
+      "name": "columns",
+      "type": "select",
+      "choices": {
+        "3": "3",
+        "2": "2"
+      },
+      "default_value": "3",
+      "return_format": "value"
+    },
+    {
+      "key": "field_seg_items",
+      "label": "Items",
+      "name": "items",
+      "type": "repeater",
+      "layout": "block",
+      "button_label": "Add card",
+      "sub_fields": [
+        {
+          "key": "field_seg_item_tag",
+          "label": "Tag",
+          "name": "tag",
+          "type": "text",
+          "instructions": "Short mono label, e.g. 01 · SCAN"
+        },
+        {
+          "key": "field_seg_item_title",
+          "label": "Title",
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "key": "field_seg_item_desc",
+          "label": "Text",
+          "name": "desc",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": ""
+        },
+        {
+          "key": "field_seg_item_points",
+          "label": "Points (one per line)",
+          "name": "points",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": ""
+        },
+        {
+          "key": "field_seg_item_link",
+          "label": "Link",
+          "name": "link",
+          "type": "link",
+          "return_format": "array"
+        }
+      ]
+    },
+    {
+      "key": "field_segrid_custom_class",
+      "label": "Custom Class",
+      "name": "custom_class",
+      "type": "text"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/se-grid"
+      }
+    ]
+  ]
+}

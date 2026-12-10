@@ -1,0 +1,240 @@
+{
+	"key": "se_home",
+	"title": "Software Engineering",
+	"slug": "software-engineering",
+	"lang": "en",
+	"template": "page-software.php",
+	"seo": {
+		"title": "Engineering Software Development & Scan to CAD | Lasan Marine",
+		"description": "Custom engineering software by engineers who code: scan to CAD, Rhino and AutoCAD plugins, simulation engines, technical web platforms and AI agents.",
+		"keywords": "engineering software development, scan to CAD, CAD plugin development, reverse engineering, custom engineering software"
+	},
+	"blocks": [
+		{
+			"type": "se-hero",
+			"fields": {
+				"eyebrow": "Lasan Marine · Software Engineering",
+				"headline": "Engineering software for the problems",
+				"headline_accent": "off-the-shelf tools can't solve.",
+				"lead": "Scan to CAD, CAD plugins, simulation engines, technical web platforms and AI agents, built by engineers who design ships for a living and write production code. Hard geometry, real physics, messy data: bring it to us.",
+				"visual": "scan",
+				"ticker": "Scan to CAD\nReverse engineering\nPoint cloud processing\nRhino & Grasshopper plugins\nAutoCAD automation\nHydrostatics & stability\nCFD & FEA pipelines\n3D on the web\nEngineering web platforms\nAI agents\nCalculation reports",
+				"primary": {
+					"label": "Start a project",
+					"page": "contact_en"
+				},
+				"secondary": {
+					"label": "See what we build",
+					"page": "se_capabilities"
+				}
+			}
+		},
+		{
+			"type": "se-grid",
+			"fields": {
+				"label": "What we build",
+				"heading": "Six kinds of hard problems we take on",
+				"intro": "Most of our work starts where a spreadsheet, a macro or a general-purpose app stops being enough. If it involves geometry, engineering calculations or technical documents, it is our kind of problem.",
+				"columns": "3",
+				"items": [
+					{
+						"tag": "01 · Scan",
+						"title": "Scan to CAD & reverse engineering",
+						"desc": "Point clouds and meshes from laser scanners or photogrammetry, turned into fair surfaces, sections and drawings you can build from.",
+						"points": "Point cloud cleanup\nSurface fitting\nLines plans & offsets\nDeviation reports",
+						"link": {
+							"label": "Scan to CAD",
+							"url": "/en/software-engineering/capabilities/#scan-to-cad"
+						}
+					},
+					{
+						"tag": "02 · CAD",
+						"title": "CAD plugins & design automation",
+						"desc": "Plugins and scripts that make your CAD software follow your rules: geometry from parameters, drawings and lists produced without the clicks.",
+						"points": "Rhino\nGrasshopper\nAutoCAD\nBatch runs & export",
+						"link": {
+							"label": "CAD automation",
+							"url": "/en/software-engineering/capabilities/#cad-automation"
+						}
+					},
+					{
+						"tag": "03 · Calc",
+						"title": "Calculation & simulation engines",
+						"desc": "Hydrostatics, stability, resistance and structure in tested engines that reproduce the results you trust and write the report for you.",
+						"points": "Stability\nResistance & power\nCFD & FEA pipelines\nAuto reports",
+						"link": {
+							"label": "Calculation engines",
+							"url": "/en/software-engineering/capabilities/#calculation-engines"
+						}
+					},
+					{
+						"tag": "04 · Web",
+						"title": "Technical web platforms",
+						"desc": "Web apps built around how your engineers, yard and clients really work: projects, documents, approvals, estimates and materials in one place.",
+						"points": "Workflows\nDocument control\nEstimating & BOM\nClient portals",
+						"link": {
+							"label": "Web platforms",
+							"url": "/en/software-engineering/capabilities/#web-platforms"
+						}
+					},
+					{
+						"tag": "05 · 3D",
+						"title": "3D on the web",
+						"desc": "Models in the browser: viewers, configurators and training simulators that run on any laptop or phone, with nothing to install.",
+						"points": "Model viewers\nConfigurators\nTraining simulators\nMeasure & section",
+						"link": {
+							"label": "3D on the web",
+							"url": "/en/software-engineering/capabilities/#3d-web"
+						}
+					},
+					{
+						"tag": "06 · AI",
+						"title": "AI agents for engineering work",
+						"desc": "Agents that read your rules, specifications and drawings, draft the routine documents and flag what does not match, with an engineer signing off.",
+						"points": "Rule search\nDocument drafting\nData extraction\nHuman review",
+						"link": {
+							"label": "AI agents",
+							"url": "/en/software-engineering/capabilities/#ai-agents"
+						}
+					}
+				]
+			}
+		},
+		{
+			"type": "se-feature",
+			"fields": {
+				"label": "Featured product",
+				"heading": "Lasan Marine MIS: every design dossier, from enquiry to approval",
+				"body": "We built our own management system to run our design office: customers, vessels, dossiers, workflows, documents, approval forms, payments and reports in one place, updating live for everyone on the job.\n\nThe team that built it can build yours, around your process, your forms and your people instead of a generic template.",
+				"points": "Every step from enquiry to approved dossier, tracked\nDocuments and revisions in one place, with an audit trail\nRoles for designers, managers, accountants and clients\nRuns in the browser, on any device",
+				"visual": "web",
+				"reverse": 0,
+				"link": {
+					"label": "Products & projects",
+					"page": "se_products"
+				}
+			}
+		},
+		{
+			"type": "se-feature",
+			"fields": {
+				"label": "CAD automation",
+				"heading": "Your design rules, turned into a button",
+				"body": "Frames, longitudinals, plate expansions, drawing sets, part lists: if your engineers rebuild them by hand on every project, we can make the CAD software do it from your rules and parameters, the same way every time.",
+				"points": "Plugins and node components inside the tools you already use\nOutputs your workshop and your approval office accept\nChanges in minutes instead of days",
+				"visual": "cad",
+				"reverse": 1,
+				"link": {
+					"label": "CAD automation",
+					"url": "/en/software-engineering/capabilities/#cad-automation"
+				}
+			}
+		},
+		{
+			"type": "se-grid",
+			"fields": {
+				"label": "Why Lasan Marine",
+				"heading": "Engineers who write code. Code that engineers trust.",
+				"intro": "",
+				"columns": "3",
+				"items": [
+					{
+						"tag": "No translation layer",
+						"title": "You talk to the people writing the code",
+						"desc": "Frames, loadcases, tolerances, approval comments: you discuss them directly with engineers who also write the software, so nothing gets lost between a project manager and a developer.",
+						"points": ""
+					},
+					{
+						"tag": "Validated, not just tested",
+						"title": "Every number traced to a reference",
+						"desc": "Calculations are checked against results you already trust: hand calculations, approved documents or the tools you use today. Differences are explained, not hidden.",
+						"points": ""
+					},
+					{
+						"tag": "Yours to keep",
+						"title": "Code, documentation and the validation record",
+						"desc": "Everything written for your project is delivered to you. No lock-in: maintain it yourselves, with us, or with anyone else.",
+						"points": ""
+					}
+				]
+			}
+		},
+		{
+			"type": "se-steps",
+			"fields": {
+				"label": "How we work",
+				"heading": "From a hard problem to software you own",
+				"intro": "The same five stages for a one-week script and for a year-long platform; only their length changes.",
+				"items": [
+					{
+						"title": "Talk",
+						"desc": "A call about the task, the people who will use it and the files involved. We sign your NDA before you share anything."
+					},
+					{
+						"title": "Specify",
+						"desc": "Inputs, outputs, methods, reference cases and acceptance tests in writing, with a fixed quote or a time-and-materials estimate."
+					},
+					{
+						"title": "Build in increments",
+						"desc": "Working builds every few weeks, tried by your engineers on real projects while changes are still cheap."
+					},
+					{
+						"title": "Validate",
+						"desc": "Results checked against the references you trust. Every difference is explained in writing."
+					},
+					{
+						"title": "Hand over",
+						"desc": "Source code, documentation and training, then maintenance if you want it."
+					}
+				]
+			}
+		},
+		{
+			"type": "accordion",
+			"fields": {
+				"heading": "Questions engineering teams ask us",
+				"items": [
+					{
+						"title": "Can you take on a problem other developers would not quote?",
+						"content": "<p>Probably. Messy point clouds, undocumented spreadsheets, CAD software with a thin API, rules that change every year: these are normal for us. Send a sample file and we will tell you honestly what is possible, what is risky and what it would take.</p>"
+					},
+					{
+						"title": "Do you only work on ships?",
+						"content": "<p>Our engineers come from naval architecture, so marine work is home ground. The same skills apply to any field with geometry, calculations or technical documents: plant, structures, fabrication, manufacturing.</p>"
+					},
+					{
+						"title": "Who owns the source code?",
+						"content": "<p>You do. Source code, models and documentation written for your project belong to you, and the contract says so. The code is delivered to your repository.</p>"
+					},
+					{
+						"title": "Will you sign an NDA before we share details?",
+						"content": "<p>Yes. We sign yours, or provide ours, before you send drawings, models, scans or internal methods. Your data is used only for your project and is returned or deleted at the end if you ask.</p>"
+					},
+					{
+						"title": "How do you price a project?",
+						"content": "<p>A fixed price for a well-defined scope, agreed in a written specification. Time and materials for work whose requirements will evolve, with regular reports. A small paid prototype first when the risk is high.</p>"
+					},
+					{
+						"title": "Where are you, and how do we work across time zones?",
+						"content": "<p>In Nha Trang, Vietnam (GMT+7). We work in English, overlap with Asia, Australia and European mornings, and keep progress visible through shared builds and short written updates.</p>"
+					}
+				]
+			}
+		},
+		{
+			"type": "se-cta",
+			"fields": {
+				"heading": "Have an engineering problem that needs software?",
+				"lead": "Send a short description and a sample file. An engineer will reply with how we would approach it.",
+				"primary": {
+					"label": "Start a project",
+					"page": "contact_en"
+				},
+				"secondary": {
+					"label": "Email an engineer",
+					"url": "mailto:hello@lasanmarine.com"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,82 @@
+{
+  "key": "group_se_hero",
+  "title": "SE — Hero",
+  "fields": [
+    {
+      "key": "field_seh_eyebrow",
+      "label": "Eyebrow",
+      "name": "eyebrow",
+      "type": "text"
+    },
+    {
+      "key": "field_seh_headline",
+      "label": "Headline",
+      "name": "headline",
+      "type": "text"
+    },
+    {
+      "key": "field_seh_accent",
+      "label": "Headline accent",
+      "name": "headline_accent",
+      "type": "text",
+      "instructions": "Second line, in the gradient."
+    },
+    {
+      "key": "field_seh_lead",
+      "label": "Lead",
+      "name": "lead",
+      "type": "textarea",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_seh_primary",
+      "label": "Primary button",
+      "name": "primary",
+      "type": "link",
+      "return_format": "array"
+    },
+    {
+      "key": "field_seh_secondary",
+      "label": "Secondary button",
+      "name": "secondary",
+      "type": "link",
+      "return_format": "array"
+    },
+    {
+      "key": "field_seh_visual",
+      "label": "Visual",
+      "name": "visual",
+      "type": "select",
+      "choices": {
+        "scan": "Scan to CAD (point cloud → hull)",
+        "none": "None (compact hero)"
+      },
+      "default_value": "scan",
+      "return_format": "value"
+    },
+    {
+      "key": "field_seh_ticker",
+      "label": "Ticker (one per line)",
+      "name": "ticker",
+      "type": "textarea",
+      "rows": 4,
+      "new_lines": ""
+    },
+    {
+      "key": "field_sehero_custom_class",
+      "label": "Custom Class",
+      "name": "custom_class",
+      "type": "text"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/se-hero"
+      }
+    ]
+  ]
+}

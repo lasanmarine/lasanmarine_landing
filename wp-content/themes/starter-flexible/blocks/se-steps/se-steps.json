@@ -1,0 +1,65 @@
+{
+  "key": "group_se_steps",
+  "title": "SE — Steps",
+  "fields": [
+    {
+      "key": "field_ses_label",
+      "label": "Label",
+      "name": "label",
+      "type": "text"
+    },
+    {
+      "key": "field_ses_heading",
+      "label": "Heading",
+      "name": "heading",
+      "type": "text"
+    },
+    {
+      "key": "field_ses_intro",
+      "label": "Intro",
+      "name": "intro",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": ""
+    },
+    {
+      "key": "field_ses_items",
+      "label": "Steps",
+      "name": "items",
+      "type": "repeater",
+      "layout": "table",
+      "button_label": "Add step",
+      "sub_fields": [
+        {
+          "key": "field_ses_item_title",
+          "label": "Title",
+          "name": "title",
+          "type": "text"
+        },
+        {
+          "key": "field_ses_item_desc",
+          "label": "Text",
+          "name": "desc",
+          "type": "textarea",
+          "rows": 2,
+          "new_lines": ""
+        }
+      ]
+    },
+    {
+      "key": "field_sesteps_custom_class",
+      "label": "Custom Class",
+      "name": "custom_class",
+      "type": "text"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/se-steps"
+      }
+    ]
+  ]
+}

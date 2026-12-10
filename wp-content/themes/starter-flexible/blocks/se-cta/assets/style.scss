@@ -1,0 +1,36 @@
+/* SE CTA — one wide panel, a gradient field and the grid, the light under
+   the pointer. */
+.se-cta__panel {
+	--mx: 70%;
+	--my: 0%;
+	position: relative;
+	overflow: hidden;
+	padding: clamp(40px, 6vw, 88px);
+	border-radius: 22px;
+	background:
+		radial-gradient(600px circle at var(--mx) var(--my), rgba(51, 220, 214, 0.18), transparent 55%),
+		radial-gradient(70% 90% at 100% 100%, rgba(77, 184, 240, 0.16), transparent 70%),
+		linear-gradient(var(--se-line) 1px, transparent 1px) 0 0 / 44px 44px,
+		linear-gradient(90deg, var(--se-line) 1px, transparent 1px) 0 0 / 44px 44px,
+		var(--se-panel);
+	box-shadow: inset 0 0 0 1px var(--se-line-2);
+}
+.se-cta__title {
+	max-width: 16em;
+	margin: 0;
+	color: #fff;
+	font-family: var(--display);
+	font-size: clamp(32px, 4.4vw, 60px);
+	font-weight: 700;
+	line-height: 1.05;
+	letter-spacing: -0.04em;
+	text-wrap: balance;
+}
+.se-cta__mail {
+	margin: 22px 0 0;
+	color: var(--se-mute);
+	font-size: 14.5px;
+}
+.se-cta__mail a {
+	color: var(--se-aqua);
+}

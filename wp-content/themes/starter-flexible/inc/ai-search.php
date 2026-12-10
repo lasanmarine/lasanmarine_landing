@@ -111,7 +111,7 @@ function starter_flexible_llms_txt(): string {
 	}
 	$t .= '- Website: ' . home_url( '/' ) . "\n\n";
 
-	$t .= "## Dịch vụ (Tiếng Việt)\n\n" . starter_flexible_ai_list( array( 'service_01', 'design_steel', 'design_composite', 'design_conversion', 'design_passenger', 'approval_docs', 'service_rnd', 'service_03', 'capabilities' ) ) . "\n";
+	$t .= "## Dịch vụ (Tiếng Việt)\n\n" . starter_flexible_ai_list( array( 'service_01', 'design_steel', 'design_composite', 'design_conversion', 'design_passenger', 'approval_docs', 'service_rnd', 'capabilities' ) ) . "\n";
 	$t .= "## Công ty, dự án, liên hệ\n\n" . starter_flexible_ai_list( array( 'about', 'projects', 'publications', 'insights', 'contact', 'design_brief' ) ) . "\n";
 	$t .= "## Công cụ tính toán miễn phí\n\n" . starter_flexible_ai_list( array( 'tools', 'app_stability', 'app_resistance', 'app_structure', 'tool_power', 'tool_shaft', 'tool_engine' ) ) . "\n";
 
@@ -125,7 +125,8 @@ function starter_flexible_llms_txt(): string {
 		$t .= "\n";
 	}
 
-	$t .= "## English\n\n" . starter_flexible_ai_list( array( 'home_en', 'about_en', 'service_01_en', 'design_steel_en', 'design_composite_en', 'design_conversion_en', 'design_passenger_en', 'approval_docs_en', 'service_03_en', 'service_rnd_en', 'projects_en', 'tools_en', 'contact_en' ) ) . "\n";
+	$t .= "## Software Engineering (English)\n\n" . starter_flexible_ai_list( array( 'se_home', 'se_about', 'se_capabilities', 'se_products' ) ) . "\n";
+	$t .= "## English\n\n" . starter_flexible_ai_list( array( 'home_en', 'about_en', 'service_01_en', 'design_steel_en', 'design_composite_en', 'design_conversion_en', 'design_passenger_en', 'approval_docs_en', 'service_rnd_en', 'projects_en', 'tools_en', 'contact_en' ) ) . "\n";
 	$t .= "## Optional\n\n" . starter_flexible_ai_list( array( 'accessibility', 'accessibility_en' ) );
 	$t .= '- [Sitemap](' . home_url( '/sitemaps.xml' ) . ")\n";
 	return $t;

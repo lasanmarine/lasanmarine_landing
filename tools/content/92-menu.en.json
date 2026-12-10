@@ -59,18 +59,18 @@
 					]
 				},
 				{
-					"label": "Software",
-					"page": "service_03_en",
-					"description": "Management systems, websites, automation and applied AI.",
+					"label": "Software Engineering",
+					"page": "se_home",
+					"description": "Scan to CAD, CAD plugins, simulation engines, web platforms and AI agents.",
 					"children": [
 						{
-							"label": "Custom management systems"
+							"label": "Scan to CAD, CAD plugins"
 						},
 						{
-							"label": "Websites and web products"
+							"label": "Calculation and simulation engines"
 						},
 						{
-							"label": "Automation and applied AI"
+							"label": "Web platforms, AI agents"
 						}
 					]
 				}
@@ -128,8 +128,8 @@
 					"page": "service_rnd_en"
 				},
 				{
-					"label": "Software",
-					"page": "service_03_en"
+					"label": "Software Engineering",
+					"page": "se_home"
 				}
 			]
 		}

@@ -36,7 +36,11 @@
 					"label": "Liên hệ chúng tôi",
 					"page": "contact"
 				},
-				"badges": "Thiết kế theo QCVN 91, 92:2025\nĐứng tên cơ sở thiết kế, nộp hồ sơ thẩm định\nBàn giao bản vẽ DWG, PDF và mô hình 3D"
+				"badges": "Thiết kế theo QCVN 91, 92:2025\nĐứng tên cơ sở thiết kế, nộp hồ sơ thẩm định\nBàn giao bản vẽ DWG, PDF và mô hình 3D",
+				"tertiary": {
+					"label": "Software Engineering",
+					"page": "se_home"
+				}
 			}
 		},
 		{
@@ -147,7 +151,7 @@
 					},
 					{
 						"title": "Văn phòng tại Nha Trang, Khánh Hòa",
-						"desc": "Nhận thông tin qua Zalo, điện thoại, email; báo giá rõ phạm vi và mốc bàn giao trước khi làm. Các tàu đã thiết kế nằm ở nhiều tỉnh, từ Nghệ An đến Bà Rịa – Vũng Tàu.",
+						"desc": "Nhận thông tin qua Zalo, điện thoại, email; báo giá rõ phạm vi và mốc bàn giao trước khi làm. Các tàu đã thiết kế có mặt trên khắp cả nước.",
 						"link": {
 							"label": "Nhận báo giá",
 							"page": "contact"
@@ -165,7 +169,7 @@
 				"content": "Bên cạnh thiết kế tàu, chúng tôi còn phát triển phần mềm cho ngành đóng tàu, từ công cụ tính toán, dự toán, quản lý vật tư và hồ sơ cho đến plugin cho phần mềm CAD và AI agent. Vì người viết phần mềm cũng chính là người thiết kế tàu, chúng tôi hiểu bài toán của bạn ngay từ đầu mà không cần ai đứng giữa diễn giải lại.",
 				"primary_cta": {
 					"label": "Xem dịch vụ phần mềm",
-					"page": "service_03"
+					"page": "se_home"
 				},
 				"secondary_cta": {
 					"label": "Dùng thử công cụ miễn phí",

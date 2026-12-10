@@ -36,7 +36,11 @@
 					"label": "Send a request",
 					"page": "contact_en"
 				},
-				"badges": "Designer of record for plan approval\nDWG, PDF and 3D model deliverables\nWe work in English"
+				"badges": "Designer of record for plan approval\nDWG, PDF and 3D model deliverables\nWe work in English",
+				"tertiary": {
+					"label": "Software Engineering",
+					"page": "se_home"
+				}
 			}
 		},
 		{
@@ -168,7 +172,7 @@
 				},
 				"secondary_cta": {
 					"label": "Software development",
-					"page": "service_03_en"
+					"page": "se_home"
 				},
 				"theme": "pale",
 				"custom_class": ""
@@ -185,7 +189,7 @@
 						"desc": "Stability, hydrostatics, resistance and power, and structural calculations that also generate the calculation document.",
 						"link": {
 							"label": "Marine engineering software",
-							"page": "service_03_en"
+							"page": "se_home"
 						},
 						"children": [],
 						"icon": "calculator"
@@ -196,7 +200,7 @@
 						"desc": "Rhino/Grasshopper plugins, AutoCAD automation and Maxsurf batch runs for the repetitive steps in design work.",
 						"link": {
 							"label": "Marine engineering software",
-							"page": "service_03_en"
+							"page": "se_home"
 						},
 						"children": [],
 						"icon": "compass"
@@ -207,7 +211,7 @@
 						"desc": "Estimating, material take-off and BOM, drawing and document control built around your own workflow.",
 						"link": {
 							"label": "Marine engineering software",
-							"page": "service_03_en"
+							"page": "se_home"
 						},
 						"children": [],
 						"icon": "link"
@@ -218,7 +222,7 @@
 						"desc": "Rule and standard look-up, drafting of routine technical documents and data extraction, with an engineer in the loop.",
 						"link": {
 							"label": "Marine engineering software",
-							"page": "service_03_en"
+							"page": "se_home"
 						},
 						"children": [],
 						"icon": "scan"

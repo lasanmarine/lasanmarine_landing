@@ -1,0 +1,22 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "acf/se-steps",
+    "title": "SE — Steps",
+    "description": "Software Engineering: numbered process on a rail.",
+    "category": "flexible-blocks",
+    "icon": "editor-ol",
+    "keywords": [
+        "software",
+        "engineering"
+    ],
+    "supports": {
+        "anchor": true,
+        "jsx": false
+    },
+    "acf": {
+        "blockVersion": 3,
+        "mode": "preview",
+        "renderCallback": "AcfBlockRenderCallback"
+    }
+}

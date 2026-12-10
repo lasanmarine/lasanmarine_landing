@@ -63,18 +63,18 @@
 					]
 				},
 				{
-					"label": "Giải pháp số",
-					"page": "service_03",
-					"description": "Hệ thống quản lý, website, tự động hóa và ứng dụng AI.",
+					"label": "Software Engineering",
+					"page": "se_home",
+					"description": "Scan to CAD, plugin CAD, phần mềm tính toán, nền tảng web và AI agent.",
 					"children": [
 						{
-							"label": "Hệ thống phần mềm quản lý"
+							"label": "Scan to CAD, plugin CAD"
 						},
 						{
-							"label": "Website và sản phẩm số"
+							"label": "Phần mềm tính toán, mô phỏng"
 						},
 						{
-							"label": "Tự động hóa và ứng dụng AI"
+							"label": "Nền tảng web, AI agent"
 						}
 					]
 				}

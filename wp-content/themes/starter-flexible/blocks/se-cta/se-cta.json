@@ -1,0 +1,49 @@
+{
+  "key": "group_se_cta",
+  "title": "SE — Call to action",
+  "fields": [
+    {
+      "key": "field_sec_heading",
+      "label": "Heading",
+      "name": "heading",
+      "type": "text"
+    },
+    {
+      "key": "field_sec_lead",
+      "label": "Lead",
+      "name": "lead",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": ""
+    },
+    {
+      "key": "field_sec_primary",
+      "label": "Primary button",
+      "name": "primary",
+      "type": "link",
+      "return_format": "array"
+    },
+    {
+      "key": "field_sec_secondary",
+      "label": "Secondary button",
+      "name": "secondary",
+      "type": "link",
+      "return_format": "array"
+    },
+    {
+      "key": "field_secta_custom_class",
+      "label": "Custom Class",
+      "name": "custom_class",
+      "type": "text"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/se-cta"
+      }
+    ]
+  ]
+}

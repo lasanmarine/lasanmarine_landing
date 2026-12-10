@@ -1,0 +1,22 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "acf/se-cta",
+    "title": "SE — Call to action",
+    "description": "Software Engineering: closing call to action with the email address.",
+    "category": "flexible-blocks",
+    "icon": "megaphone",
+    "keywords": [
+        "software",
+        "engineering"
+    ],
+    "supports": {
+        "anchor": true,
+        "jsx": false
+    },
+    "acf": {
+        "blockVersion": 3,
+        "mode": "preview",
+        "renderCallback": "AcfBlockRenderCallback"
+    }
+}

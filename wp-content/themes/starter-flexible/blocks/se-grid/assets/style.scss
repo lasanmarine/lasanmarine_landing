@@ -1,0 +1,103 @@
+/* SE Grid — cards on a hairline, a light that follows the pointer, the
+   edge brightening under it. */
+.se-cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.se-cards--2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 1024px) {
+	.se-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 640px) {
+	.se-cards,
+	.se-cards--2 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+.se-card {
+	--mx: 50%;
+	--my: -20%;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: clamp(22px, 2.4vw, 30px);
+	overflow: hidden;
+	border-radius: 16px;
+	background:
+		radial-gradient(420px circle at var(--mx) var(--my), rgba(51, 220, 214, 0.1), transparent 45%),
+		linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+	box-shadow: inset 0 0 0 1px var(--se-line);
+	transition: box-shadow 260ms var(--ease), transform 260ms var(--ease);
+}
+.se-card::before {
+	/* The edge light: a ring masked to 1px, lit where the pointer is. */
+	content: '';
+	position: absolute;
+	inset: 0;
+	padding: 1px;
+	border-radius: inherit;
+	background: radial-gradient(260px circle at var(--mx) var(--my), rgba(51, 220, 214, 0.75), transparent 60%);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	opacity: 0;
+	transition: opacity 260ms var(--ease);
+}
+.se-card:hover::before {
+	opacity: 1;
+}
+.se-card:hover {
+	transform: translateY(-2px);
+}
+.se-card__tag {
+	color: var(--se-aqua);
+	font-family: var(--se-mono);
+	font-size: 11.5px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.se-card__title {
+	margin: 0;
+	color: #fff;
+	font-family: var(--display);
+	font-size: clamp(19px, 1.6vw, 22px);
+	font-weight: 650;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+}
+.se-card__desc {
+	margin: 0;
+	color: var(--se-mute);
+	font-size: 15px;
+	line-height: 1.65;
+}
+.se-card__points {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 4px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.se-card__points li {
+	padding: 4px 9px;
+	border-radius: 6px;
+	color: #c9d6ea;
+	font-family: var(--se-mono);
+	font-size: 11.5px;
+	background: rgba(255, 255, 255, 0.04);
+	box-shadow: inset 0 0 0 1px var(--se-line);
+}
+.se-card__link {
+	margin-top: auto;
+	padding-top: 10px;
+}

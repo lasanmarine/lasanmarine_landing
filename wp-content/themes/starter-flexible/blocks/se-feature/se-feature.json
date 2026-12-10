@@ -1,0 +1,81 @@
+{
+  "key": "group_se_feature",
+  "title": "SE — Feature",
+  "fields": [
+    {
+      "key": "field_sef_label",
+      "label": "Label",
+      "name": "label",
+      "type": "text"
+    },
+    {
+      "key": "field_sef_heading",
+      "label": "Heading",
+      "name": "heading",
+      "type": "text"
+    },
+    {
+      "key": "field_sef_body",
+      "label": "Body (blank line = new paragraph)",
+      "name": "body",
+      "type": "textarea",
+      "rows": 5,
+      "new_lines": ""
+    },
+    {
+      "key": "field_sef_points",
+      "label": "Points (one per line)",
+      "name": "points",
+      "type": "textarea",
+      "rows": 4,
+      "new_lines": ""
+    },
+    {
+      "key": "field_sef_visual",
+      "label": "Visual",
+      "name": "visual",
+      "type": "select",
+      "choices": {
+        "none": "None",
+        "scan": "Scan to CAD (point cloud → hull)",
+        "cad": "CAD plugin (node graph)",
+        "sim": "Calculation engine (code + curve)",
+        "web": "Web platform (dashboard)",
+        "ai": "AI agent (trace)",
+        "viz": "3D viewer (wireframe)"
+      },
+      "default_value": "cad",
+      "return_format": "value"
+    },
+    {
+      "key": "field_sef_link",
+      "label": "Link",
+      "name": "link",
+      "type": "link",
+      "return_format": "array"
+    },
+    {
+      "key": "field_sef_reverse",
+      "label": "Visual on the left",
+      "name": "reverse",
+      "type": "true_false",
+      "ui": 1,
+      "default_value": 0
+    },
+    {
+      "key": "field_sefeature_custom_class",
+      "label": "Custom Class",
+      "name": "custom_class",
+      "type": "text"
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "block",
+        "operator": "==",
+        "value": "acf/se-feature"
+      }
+    ]
+  ]
+}

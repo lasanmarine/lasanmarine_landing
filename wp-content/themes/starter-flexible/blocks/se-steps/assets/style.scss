@@ -1,0 +1,72 @@
+/* SE Steps — numbered stations along one rail; the rail lights left to right
+   as the steps arrive. */
+.se-steps__list {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+	gap: 28px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.se-steps__list::before {
+	content: '';
+	position: absolute;
+	top: 19px;
+	left: 0;
+	right: 0;
+	height: 1px;
+	background: linear-gradient(90deg, var(--se-aqua), rgba(77, 184, 240, 0.4) 60%, var(--se-line));
+}
+.se-step {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.se-step__num {
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	margin-bottom: 8px;
+	border-radius: 10px;
+	background: var(--se-bg);
+	color: var(--se-aqua);
+	font-family: var(--se-mono);
+	font-size: 13px;
+	box-shadow: inset 0 0 0 1px rgba(51, 220, 214, 0.5);
+}
+.se-step__title {
+	margin: 0;
+	color: #fff;
+	font-family: var(--display);
+	font-size: 18px;
+	font-weight: 650;
+	letter-spacing: -0.01em;
+}
+.se-step__desc {
+	margin: 0;
+	color: var(--se-mute);
+	font-size: 14.5px;
+	line-height: 1.65;
+}
+@media (max-width: 640px) {
+	.se-steps__list::before {
+		top: 0;
+		bottom: 0;
+		left: 19px;
+		right: auto;
+		width: 1px;
+		height: auto;
+		background: linear-gradient(180deg, var(--se-aqua), var(--se-line));
+	}
+	.se-step {
+		padding-left: 60px;
+	}
+	.se-step__num {
+		position: absolute;
+		left: 0;
+		top: 0;
+	}
+}

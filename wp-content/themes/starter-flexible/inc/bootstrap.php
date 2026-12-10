@@ -38,6 +38,7 @@ require_once __DIR__ . '/widgets.php';
 require_once __DIR__ . '/blocks.php';
 require_once __DIR__ . '/seo.php';
 require_once __DIR__ . '/seo-head.php';
+require_once __DIR__ . '/software.php';
 require_once __DIR__ . '/accessibility.php';
 require_once __DIR__ . '/consent.php';
 require_once __DIR__ . '/performance.php';
