@@ -1,9 +1,10 @@
 <?php
 /**
- * Footer of the Software Engineering section, on deep navy: the address to
- * write to, large; what we build in one line, the section's pages, how to
- * reach us, the way back to the ship-design site; and the name, very large,
- * rising from the bottom edge.
+ * Footer of the Software Engineering section, in the main footer's shape on
+ * a bright ground: a wave signature in the Lasan gradient, the company line
+ * very large (its last word in the gradient) with "Start a project" beside
+ * it, one row of links, and a base row (logo, socials, back to top). The
+ * company details and map of the main footer are left out.
  *
  * @package Starter_Flexible
  */
@@ -15,56 +16,75 @@ if ( ! defined( 'ABSPATH' ) ) {
 $theme_uri = defined( 'STARTER_FLEXIBLE_THEME_URI' ) ? STARTER_FLEXIBLE_THEME_URI : get_template_directory_uri();
 $se_home   = starter_flexible_content_page_url( 'se_home' );
 $email     = (string) starter_flexible_setting( 'email', '' );
-$phone     = (string) starter_flexible_setting( 'phone', '' );
 $main_site = starter_flexible_content_page_url( 'home_en' );
 $main_site = '' !== $main_site ? $main_site : home_url( '/' );
-// The company line (Settings → Wordmark, the same as the main footer's),
-// laid out as two lines: the first word, then the rest with the last word lit.
+// "Start a project" goes where the header's does.
+$se_cta    = starter_flexible_content_page_url( 'contact_en' );
+$se_cta    = '' !== $se_cta ? $se_cta : 'mailto:' . ( '' !== $email ? $email : 'hello@lasanmarine.com' );
+// The company line (Settings → Wordmark, the same as the main footer's).
 $slogan    = array_values( array_filter( array_map( 'trim', explode( '|', (string) starter_flexible_setting( 'wordmark', 'Engineering|Tomorrow’s|Oceans' ) ) ) ) );
-$slogan    = array_map( static fn( $w ) => mb_strtolower( $w ), $slogan );
+
+// The wave signature, generated like the main footer's: one number for the density.
+$waves = array();
+for ( $i = 0; $i < 8; $i++ ) {
+	$y       = 40 + $i * 40;
+	$waves[] = array(
+		'd'       => sprintf( 'M-80 %1$d C300 %2$d 520 %3$d 830 %4$d C1090 %5$d 1280 %6$d 1520 %7$d', $y - 4, $y + 26, $y - 17, $y + 4, $y + 21, $y + 29, $y + 22 ),
+		'width'   => number_format( max( 1.6 - $i * 0.1, 0.7 ), 2, '.', '' ),
+		'opacity' => number_format( max( 0.75 - $i * 0.085, 0.1 ), 3, '.', '' ),
+	);
+}
 ?>
 	</main>
 
 	<footer class="se-ftr">
-		<div class="se-ftr__glow" aria-hidden="true"></div>
-		<div class="se-wrap">
-			<?php if ( '' !== $email ) : ?>
-				<div class="se-ftr__lead">
-					<p class="se-ftr__kicker">Talk to an engineer</p>
-					<a class="se-ftr__mail" href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?><?php echo starter_flexible_icon( 'arrowUpRight', 40 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
-				</div>
-			<?php endif; ?>
-			<div class="se-ftr__top">
-				<div class="se-ftr__brand">
-					<a href="<?php echo esc_url( '' !== $se_home ? $se_home : home_url( '/' ) ); ?>" class="se-brand">
-						<img src="<?php echo esc_url( $theme_uri . '/assets/images/logo-lasan-light.svg' ); ?>" alt="Lasan Marine" width="226" height="32" />
-						<span class="se-brand__for">for Software Engineering</span>
+		<svg viewBox="0 0 1440 400" preserveAspectRatio="none" class="se-ftr__wave" data-wave="1.2" aria-hidden="true">
+			<defs>
+				<linearGradient id="se-ftr-wave" x1="0" y1="0" x2="1" y2="0">
+					<stop offset="0" stop-color="#123a86" />
+					<stop offset="0.45" stop-color="#0a72c8" />
+					<stop offset="0.75" stop-color="#4da3e8" />
+					<stop offset="1" stop-color="#14c8c8" />
+				</linearGradient>
+			</defs>
+			<?php foreach ( $waves as $wave ) : ?>
+				<path d="<?php echo esc_attr( $wave['d'] ); ?>" fill="none" stroke="url(#se-ftr-wave)" stroke-width="<?php echo esc_attr( $wave['width'] ); ?>" stroke-opacity="<?php echo esc_attr( $wave['opacity'] ); ?>" />
+			<?php endforeach; ?>
+		</svg>
+
+		<div class="se-wrap se-ftr__inner">
+			<div class="se-ftr__statement">
+				<?php if ( $slogan ) : ?>
+					<p class="se-ftr__word" lang="en">
+						<?php foreach ( $slogan as $i => $line ) : ?>
+							<span<?php echo count( $slogan ) - 1 === $i && $i > 0 ? ' class="is-lit"' : ''; ?>><?php echo esc_html( $line ); ?></span>
+						<?php endforeach; ?>
+					</p>
+				<?php endif; ?>
+				<div class="se-ftr__act">
+					<a href="<?php echo esc_url( $se_cta ); ?>" class="se-ftr__cta">
+						<span>Start a project</span>
+						<i aria-hidden="true"><?php echo starter_flexible_icon( 'arrowUpRight', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></i>
 					</a>
-					<p>Engineering software for problems off-the-shelf tools do not solve: scan to CAD, CAD automation, simulation, technical web platforms and AI agents.</p>
-				</div>
-
-				<nav class="se-ftr__col" aria-label="Software Engineering pages">
-					<p class="se-ftr__title">Explore</p>
-					<?php foreach ( starter_flexible_se_nav() as $item ) : ?>
-						<a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['label'] ); ?></a>
-					<?php endforeach; ?>
-					<a href="<?php echo esc_url( $main_site ); ?>">Lasan Marine ship design <?php echo starter_flexible_icon( 'arrowUpRight', 14 ); // phpcs:ignore ?></a>
-				</nav>
-
-				<div class="se-ftr__col">
-					<p class="se-ftr__title">Talk to an engineer</p>
 					<?php if ( '' !== $email ) : ?>
-						<a href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a>
+						<a class="se-ftr__mail" href="mailto:<?php echo esc_attr( $email ); ?>"><?php echo esc_html( $email ); ?></a>
 					<?php endif; ?>
-					<?php if ( '' !== $phone ) : ?>
-						<a href="tel:<?php echo esc_attr( '+84' . ltrim( preg_replace( '/\D+/', '', $phone ), '0' ) ); ?>">+84 <?php echo esc_html( ltrim( $phone, '0' ) ); ?> <span class="se-ftr__note">(WhatsApp, Zalo)</span></a>
-					<?php endif; ?>
-					<span class="se-ftr__note">Nha Trang, Vietnam · GMT+7</span>
 				</div>
 			</div>
 
+			<nav class="se-ftr__links" aria-label="Software Engineering pages">
+				<?php foreach ( starter_flexible_se_nav() as $item ) : ?>
+					<a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['label'] ); ?></a>
+				<?php endforeach; ?>
+				<a href="<?php echo esc_url( $main_site ); ?>">Lasan Marine ship design <?php echo starter_flexible_icon( 'arrowUpRight', 14 ); // phpcs:ignore ?></a>
+			</nav>
+
 			<div class="se-ftr__base">
-				<span>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> Lasan Marine Co., Ltd.</span>
+				<a href="<?php echo esc_url( '' !== $se_home ? $se_home : home_url( '/' ) ); ?>" class="se-brand se-ftr__brand">
+					<img src="<?php echo esc_url( $theme_uri . '/assets/images/logo-lasan.svg' ); ?>" alt="Lasan Marine" width="226" height="32" loading="lazy" />
+					<span class="se-brand__for">for Software Engineering</span>
+				</a>
+				<span class="se-ftr__copy">&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> Lasan Marine Co., Ltd.</span>
 				<?php $profiles = starter_flexible_social_profiles(); ?>
 				<?php if ( $profiles ) : ?>
 					<ul class="se-ftr__social" aria-label="Social media">
@@ -82,15 +102,6 @@ $slogan    = array_map( static fn( $w ) => mb_strtolower( $w ), $slogan );
 				</a>
 			</div>
 		</div>
-		<?php if ( count( $slogan ) > 1 ) : ?>
-			<?php /* The company line, very large, on the content column; rises as the page ends. */ ?>
-			<div class="se-wrap">
-			<p class="se-ftr__word" lang="en">
-				<span><?php echo esc_html( ucfirst( $slogan[0] ) ); ?></span>
-				<span><?php echo esc_html( implode( ' ', array_slice( $slogan, 1, -1 ) ) ); ?> <em><?php echo esc_html( end( $slogan ) ); ?></em></span>
-			</p>
-			</div>
-		<?php endif; ?>
 	</footer>
 
 	<?php wp_footer(); ?>

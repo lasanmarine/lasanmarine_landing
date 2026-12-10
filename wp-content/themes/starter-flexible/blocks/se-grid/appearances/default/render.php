@@ -33,11 +33,17 @@ if ( empty( $data->should_render ) ) {
 		<?php endif; ?>
 		<?php if ( 'stack' === $data->layout ) : ?>
 			<?php /* Stacking cards: each pinned in turn, the next sliding over it (se-stack.js sets --p on the covered one). */ ?>
+			<?php $total = count( $data->items ); ?>
 			<ol class="se-stack" data-se-stack>
 				<?php foreach ( $data->items as $i => $item ) : ?>
 					<li class="se-stack__card" style="--i: <?php echo (int) $i; ?>">
 						<div class="se-stack__copy">
-							<span class="se-stack__num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
+							<?php /* Where this card is in the set: the number, then one tick per card, this one lit. */ ?>
+							<span class="se-stack__count" aria-hidden="true">
+								<b><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></b>
+								<span class="se-stack__ticks"><?php for ( $t = 0; $t < $total; $t++ ) : ?><i<?php echo $t === $i ? ' class="is-on"' : ( $t < $i ? ' class="is-done"' : '' ); ?>></i><?php endfor; ?></span>
+								<span class="se-stack__of"><?php echo esc_html( sprintf( '%02d', $total ) ); ?></span>
+							</span>
 							<h3 class="se-stack__title"><?php echo esc_html( $item['title'] ); ?></h3>
 							<?php if ( '' !== $item['desc'] ) : ?>
 								<p class="se-stack__desc"><?php echo esc_html( $item['desc'] ); ?></p>
@@ -53,10 +59,13 @@ if ( empty( $data->should_render ) ) {
 								<div class="se-stack__link"><?php echo $item['link_html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 							<?php endif; ?>
 						</div>
+						<?php /* An abstract orbit: rings around a glass tile with the icon, on the brand gradient. */ ?>
 						<div class="se-stack__art" aria-hidden="true">
-							<span class="se-stack__big"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
+							<span class="se-orbit se-orbit--1"><i></i></span>
+							<span class="se-orbit se-orbit--2"><i></i></span>
+							<span class="se-orbit se-orbit--3"></span>
 							<?php if ( '' !== $item['icon'] ) : ?>
-								<span class="se-stack__icon"><?php echo starter_flexible_se_icon( $item['icon'], 56 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+								<span class="se-stack__icon"><?php echo starter_flexible_se_icon( $item['icon'], 52 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							<?php endif; ?>
 						</div>
 					</li>
