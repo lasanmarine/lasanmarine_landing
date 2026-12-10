@@ -74,7 +74,7 @@ Hover and press responses live next to the element's styles in the same file.
 | enquiry-form | fields rise in turn | field focus: label shifts, ring grows (`--spring-snappy`) |
 | cta-banner | panel scales from .96, text rises | — |
 | use-case | cases arrive along the row (x 32px) | card hover lift |
-| deliverables | items tick in: marker pops, text follows | — |
+| deliverables | rows arrive top to bottom: number, then text and format | — |
 | process-timeline | rail fills with the scroll (existing); each node pops as the rail reaches it | — |
 | accordion | items rise in turn | open/close: `grid-template-rows` 0fr → 1fr + chevron turns on `--spring-snappy` |
 | service-architecture | layers stack up bottom to top | layer hover highlight |

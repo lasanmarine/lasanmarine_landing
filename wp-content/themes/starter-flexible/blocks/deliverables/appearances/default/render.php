@@ -21,14 +21,12 @@ if ( empty( $data->should_render ) ) {
 <section class="<?php echo esc_attr( $data->module_class ); ?>" data-reveal<?php if ( $data->anchor ) : ?> id="<?php echo esc_attr( $data->anchor ); ?>"<?php endif; ?>>
 	<div class="dl">
 		<div class="dl__lead">
-			<div class="dl__lead-top">
-				<?php if ( '' !== trim( (string) $data->heading ) ) : ?>
-					<h2 class="h3 dl__heading"><?php echo esc_html( $data->heading ); ?></h2>
-				<?php endif; ?>
-				<?php if ( '' !== trim( (string) $data->intro ) ) : ?>
-					<p class="dl__intro"><?php echo esc_html( $data->intro ); ?></p>
-				<?php endif; ?>
-			</div>
+			<?php if ( '' !== trim( (string) $data->heading ) ) : ?>
+				<h2 class="h3 dl__heading"><?php echo esc_html( $data->heading ); ?></h2>
+			<?php endif; ?>
+			<?php if ( '' !== trim( (string) $data->intro ) ) : ?>
+				<p class="dl__intro"><?php echo esc_html( $data->intro ); ?></p>
+			<?php endif; ?>
 			<?php if ( $data->has_note ) : ?>
 				<p class="dl__note">
 					<?php if ( '' !== trim( (string) $data->note_label ) ) : ?>
@@ -39,9 +37,9 @@ if ( empty( $data->should_render ) ) {
 			<?php endif; ?>
 		</div>
 		<ol class="dl__list" data-reveal-stagger>
-			<?php foreach ( $data->items as $item ) : ?>
+			<?php foreach ( $data->items as $i => $item ) : ?>
 				<li class="dl__item">
-					<span class="dl__check" aria-hidden="true"><?php echo starter_flexible_icon( 'check', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+					<span class="dl__num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
 					<span class="dl__text">
 						<span class="dl__title"><?php echo esc_html( $item['title'] ); ?></span>
 						<?php if ( '' !== $item['desc'] ) : ?>

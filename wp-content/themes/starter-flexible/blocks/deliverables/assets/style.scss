@@ -1,166 +1,136 @@
-/* Deliverables — a navy brand tile (what you get, and how long) beside the
-   list of files the customer receives. */
+/* Deliverables — laid out like a drawing register: the heading, intro and
+   one note on the left; on the right a numbered list of what the customer
+   receives, one hairline per row, the file format in the right margin.
+   Same 5/7 split as the Spec List block. No cards, chips or tinted panels. */
 .dl {
 	display: grid;
-	grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
-	gap: 12px;
-	align-items: stretch;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 28px;
+	align-items: start;
 }
-.dl__lead {
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
-	gap: 24px;
-	padding: clamp(26px, 3vw, 44px);
-	overflow: hidden;
-	border-radius: var(--r-xl);
-	color: #fff;
-	background:
-		radial-gradient(120% 80% at 100% 0%, rgba(20, 200, 200, 0.4), transparent 60%),
-		radial-gradient(90% 70% at 0% 100%, rgba(77, 163, 232, 0.3), transparent 60%),
-		linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+@media (min-width: 1025px) {
+	.dl {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: clamp(28px, 4vw, 72px);
+	}
+	.dl__lead {
+		position: sticky;
+		top: 140px;
+	}
 }
-.dl__lead-top {
-	display: flex;
-	flex-direction: column;
-	gap: 14px;
+.dl > * {
+	min-width: 0;
 }
+
+/* --- lead ----------------------------------------------------------------- */
 .dl__heading {
-	color: #fff;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
 }
 .dl__intro {
-	color: rgba(255, 255, 255, 0.78);
-	font-size: 15.5px;
-	line-height: 1.7;
+	max-width: 30em;
+	margin-top: 14px;
+	color: var(--steel);
+	font-size: 16px;
+	line-height: 1.75;
 }
 .dl__note {
 	display: flex;
 	flex-direction: column;
-	gap: 4px;
-	padding: 16px 18px;
-	border-radius: var(--r-md);
-	background: rgba(255, 255, 255, 0.1);
+	gap: 6px;
+	max-width: 30em;
+	margin-top: 28px;
+	padding-top: 20px;
+	border-top: 1px solid var(--line);
+	color: var(--steel);
 	font-size: 15px;
-	line-height: 1.5;
+	line-height: 1.7;
 }
 .dl__note-label {
-	color: var(--aqua);
-	font-size: 12.5px;
+	color: var(--navy);
+	font-family: var(--display);
+	font-size: 14px;
 	font-weight: 600;
 }
+
+/* --- register ------------------------------------------------------------- */
 .dl__list {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
+	border-top: 1px solid var(--navy);
 }
 .dl__item {
 	display: grid;
-	grid-template-columns: auto minmax(0, 1fr) auto;
-	align-items: center;
-	gap: 16px;
-	padding: 18px 20px;
-	border-radius: var(--r-lg);
-	background: var(--surface);
-	transition:
-		background 260ms var(--ease),
-		box-shadow 260ms var(--ease);
+	grid-template-columns: 2.75em minmax(0, 1fr) auto;
+	align-items: baseline;
+	column-gap: 16px;
+	padding: 22px 0;
+	border-bottom: 1px solid var(--line);
 }
-.dl__item:hover {
-	background: var(--grad-surface);
-	box-shadow: inset 0 0 0 1px var(--line-soft), 0 16px 34px -24px rgba(10, 114, 200, 0.4);
-}
-.dl__check {
-	display: grid;
-	place-items: center;
-	width: 34px;
-	height: 34px;
-	border-radius: 999px;
-	background: var(--paper);
+.dl__num {
 	color: var(--aqua-deep);
-	box-shadow: inset 0 0 0 1px var(--line-soft);
+	font-family: var(--display);
+	font-size: 14px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
 }
 .dl__text {
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
+	gap: 4px;
 }
 .dl__title {
 	color: var(--navy);
 	font-family: var(--display);
-	font-size: 16.5px;
+	font-size: 18px;
 	font-weight: 600;
-	line-height: 1.35;
+	line-height: 1.4;
+	letter-spacing: -0.01em;
 }
 .dl__desc {
 	color: var(--steel);
-	font-size: 14px;
-	line-height: 1.55;
+	font-size: 15px;
+	line-height: 1.6;
 }
 .dl__format {
-	padding: 5px 10px;
-	border-radius: var(--r-pill);
-	background: var(--paper);
 	color: var(--mute);
-	font-size: 12px;
-	font-weight: 500;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
 	white-space: nowrap;
-	box-shadow: inset 0 0 0 1px var(--line-soft);
-}
-@media (max-width: 900px) {
-	.dl {
-		grid-template-columns: minmax(0, 1fr);
-	}
 }
 @media (max-width: 520px) {
 	.dl__item {
-		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-columns: 2.25em minmax(0, 1fr);
+		padding: 18px 0;
 	}
 	.dl__format {
 		grid-column: 2;
-		justify-self: start;
+		margin-top: 6px;
 	}
 }
 
 /* --- motion (MOTION.md: deliverables) ------------------------------------
-   Each item ticks in: the row fades up (reveal kit), its check mark pops on
-   the soft spring, then the text and the format tag follow. */
+   Rows arrive top to bottom (reveal kit); in each, the number comes with its
+   row and the text and format follow a beat later. */
 .lasanmarine-deliverables {
 	--reveal-y: 14px;
 	--reveal-scale: 1;
-}
-.reveal-on .lasanmarine-deliverables .dl__item[data-reveal-item]:not(.reveal-instant) {
-	transition:
-		opacity calc(var(--reveal-ms, var(--spring-out-ms)) * 0.78) var(--spring-out) var(--reveal-delay, 0ms),
-		transform var(--reveal-ms, var(--spring-out-ms)) var(--spring-out) var(--reveal-delay, 0ms),
-		background 260ms var(--ease),
-		box-shadow 260ms var(--ease);
-}
-.dl__item[data-reveal-item] .dl__check {
-	transition:
-		opacity 200ms var(--ease),
-		transform var(--spring-soft-ms) var(--spring-soft);
-	transition-delay: calc(var(--reveal-delay, 0ms) + 90ms);
 }
 .dl__item[data-reveal-item] :is(.dl__text, .dl__format) {
 	transition:
 		opacity calc(var(--spring-out-ms) * 0.78) var(--spring-out),
 		transform var(--spring-out-ms) var(--spring-out);
-	transition-delay: calc(var(--reveal-delay, 0ms) + 200ms);
+	transition-delay: calc(var(--reveal-delay, 0ms) + 110ms);
 }
-/* Hidden only while the item waits for its entrance — never when motion is
+/* Hidden only while the row waits for its entrance — never when motion is
    off (no `reveal-on`, or the footer toggle). */
-html.reveal-on:not(.reduce-motion) .dl__item[data-reveal-item]:not(.is-revealed) .dl__check {
-	opacity: 0;
-	transform: scale(0.6);
-}
 html.reveal-on:not(.reduce-motion) .dl__item[data-reveal-item]:not(.is-revealed) :is(.dl__text, .dl__format) {
 	opacity: 0;
-	transform: translateX(-10px);
+	transform: translateY(10px);
 }
 /* Already on screen at load (the kit's `reveal-instant`): no motion at all. */
-.dl__item.reveal-instant :is(.dl__check, .dl__text, .dl__format) {
+.dl__item.reveal-instant :is(.dl__text, .dl__format) {
 	transition: none !important;
 }
