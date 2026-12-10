@@ -1,13 +1,39 @@
 /* SE CTA — a wide soft panel, the heading centred and large, a field of dots
    behind it that ripples and swells under the pointer (se-dots.js). */
+.se-cta {
+	--g: 0;
+	position: relative;
+	height: 190vh;
+	height: 190svh;
+	padding-block: 0;
+}
+.se-cta__stick {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+}
+/* Pinned and opening: a card the width of the content column at first, the
+   whole screen once --g reaches 1 (se-grow.js). Only the clip changes. */
 .se-cta__panel {
+	--inset-y: calc((1 - var(--g)) * 16vh);
+	--inset-x: calc((1 - var(--g)) * max(20px, (100vw - 1296px) / 2));
+	--radius: calc((1 - var(--g)) * 44px);
 	position: relative;
 	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
 	overflow: hidden;
-	padding: clamp(72px, 10vw, 152px) clamp(24px, 6vw, 96px);
-	border-radius: clamp(24px, 3vw, 44px);
+	padding: 0 clamp(24px, 6vw, 96px);
 	background: var(--se-soft-2);
 	text-align: center;
+	clip-path: inset(var(--inset-y) var(--inset-x) round var(--radius));
+}
+.se-cta.is-full .se-cta__panel {
+	clip-path: none;
 }
 .se-cta__dots {
 	position: absolute;

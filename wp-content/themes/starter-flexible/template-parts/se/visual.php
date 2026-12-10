@@ -22,8 +22,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 $kind = (string) ( $args['kind'] ?? 'scan' );
 $hero = ! empty( $args['hero'] );
 
-$bar = static function ( string $title ): void {
-	echo '<div class="se-win__bar"><i></i><i></i><i></i><span>' . esc_html( $title ) . '</span></div>';
+// The window bar: three dots and a blank title pill (no words, like the rest).
+$bar = static function ( string $title = '' ): void {
+	echo '<div class="se-win__bar"><i></i><i></i><i></i><b class="se-win__title"></b></div>';
 };
 ?>
 <div class="se-vis se-vis--<?php echo esc_attr( $kind ); ?><?php echo $hero ? ' se-vis--hero' : ''; ?>" aria-hidden="true">
@@ -39,7 +40,7 @@ $bar = static function ( string $title ): void {
 						<li data-se-stage="2"><b>03</b> CAD model</li>
 					</ol>
 				<?php else : ?>
-					<div class="se-scan__hud"><span>orbit</span><span>section</span><span>measure</span></div>
+					<div class="se-scan__hud"><span></span><span></span><span></span></div>
 				<?php endif; ?>
 			</div>
 		</div>

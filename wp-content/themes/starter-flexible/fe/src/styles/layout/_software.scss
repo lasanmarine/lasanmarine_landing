@@ -368,19 +368,95 @@ html:not(.reduce-motion) .se-words:not(.is-in) .w {
 	padding-block: var(--se-pad);
 }
 
-/* --- footer -------------------------------------------------------------- */
+/* --- footer: deep navy ---------------------------------------------------
+   The address to write to, large; three columns; and the name, very large
+   and in the brand gradient, cut by the bottom edge and rising as the page
+   ends (a view timeline; where unsupported it simply sits in place). */
 .se-ftr {
+	--se-ink: #ffffff;
+	--se-text: #e6ecf6;
+	--se-mute: rgba(214, 224, 240, 0.62);
+	--se-line: rgba(160, 190, 240, 0.14);
 	position: relative;
-	border-top: 1px solid var(--se-line);
-	background: var(--se-soft-2);
+	overflow: hidden;
+	isolation: isolate;
+	background: #061230;
 	color: var(--se-mute);
 	font-size: 15px;
+}
+.se-ftr__glow {
+	position: absolute;
+	inset: -30% -10% auto 30%;
+	z-index: -1;
+	height: 120%;
+	background:
+		radial-gradient(40% 40% at 70% 30%, rgba(20, 200, 200, 0.18), transparent 70%),
+		radial-gradient(35% 45% at 30% 60%, rgba(10, 114, 200, 0.22), transparent 70%);
+	pointer-events: none;
+}
+.se-ftr__lead {
+	padding-block: clamp(72px, 9vw, 128px) clamp(40px, 5vw, 64px);
+	border-bottom: 1px solid var(--se-line);
+}
+.se-ftr__kicker {
+	margin: 0 0 18px;
+	color: var(--se-mute);
+	font-family: var(--display);
+	font-size: 17px;
+}
+.se-ftr__mail {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	color: #fff;
+	font-family: var(--display);
+	font-size: clamp(34px, 5.6vw, 88px);
+	font-weight: 450;
+	line-height: 1.05;
+	letter-spacing: -0.045em;
+	text-decoration: none;
+}
+.se-ftr__mail svg {
+	width: 0.55em;
+	height: 0.55em;
+	color: #14c8c8;
+	transition: transform 400ms var(--ease);
+}
+.se-ftr__mail::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0.7em;
+	bottom: -0.08em;
+	height: 3px;
+	border-radius: 3px;
+	background: linear-gradient(90deg, #0a72c8, #4da3e8, #14c8c8);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 600ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.se-ftr__mail:hover {
+	color: #fff;
+}
+.se-ftr__mail:hover::after {
+	transform: scaleX(1);
+}
+.se-ftr__mail:hover svg {
+	transform: translate(6px, -6px);
+}
+.se-ftr .se-brand,
+.se-ftr .se-brand__for {
+	color: #fff;
+}
+.se-ftr .se-brand__for {
+	border-color: rgba(255, 255, 255, 0.2);
 }
 .se-ftr__top {
 	display: grid;
 	grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
 	gap: 40px;
-	padding-block: 72px 56px;
+	padding-block: 56px 48px;
 }
 .se-ftr__brand p {
 	max-width: 30em;
@@ -395,12 +471,12 @@ html:not(.reduce-motion) .se-words:not(.is-in) .w {
 }
 .se-ftr__title {
 	margin: 0 0 4px;
-	color: var(--se-ink);
+	color: #fff;
 	font-family: var(--display);
 	font-size: 15px;
 	font-weight: 600;
 }
-.se-ftr a {
+.se-ftr a:not(.se-ftr__mail) {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -408,18 +484,20 @@ html:not(.reduce-motion) .se-words:not(.is-in) .w {
 	text-decoration: none;
 	transition: color 200ms var(--ease);
 }
-.se-ftr a:hover {
-	color: var(--se-ink);
+.se-ftr a:not(.se-ftr__mail):hover {
+	color: #fff;
 }
 .se-ftr__note {
-	color: #80868b;
+	color: rgba(214, 224, 240, 0.45);
 }
 .se-ftr__base {
+	position: relative;
+	z-index: 1;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 16px 28px;
-	padding-block: 24px 32px;
+	padding-block: 24px 28px;
 	border-top: 1px solid var(--se-line);
 	font-size: 14px;
 }
@@ -431,13 +509,98 @@ html:not(.reduce-motion) .se-words:not(.is-in) .w {
 	list-style: none;
 }
 .se-ftr__social a {
-	display: grid;
+	display: grid !important;
 	place-items: center;
-	width: 36px;
-	height: 36px;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.06);
 }
+.se-ftr__word {
+	display: flex;
+	flex-direction: column;
+	margin: clamp(32px, 4vw, 56px) 0 -0.06em;
+	padding-inline: clamp(20px, 5vw, 72px);
+	color: rgba(255, 255, 255, 0.92);
+	font-family: var(--display);
+	font-size: clamp(56px, 10.4vw, 200px);
+	font-weight: 500;
+	line-height: 0.92;
+	letter-spacing: -0.055em;
+	white-space: nowrap;
+	user-select: none;
+	animation: se-word-rise linear both;
+	animation-timeline: view();
+	animation-range: entry 0% entry 100%;
+}
+.se-ftr__word em {
+	background: linear-gradient(100deg, #0a72c8 0%, #4da3e8 40%, #14c8c8 80%, #a8f0ef 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	font-style: normal;
+}
+@keyframes se-word-rise {
+	from { transform: translateY(30%); opacity: 0.15; }
+	to { transform: translateY(0); opacity: 1; }
+}
+
+/* Back to top: a ring that fills with the page read (--se-progress from
+   se-progress.js), an arrow that leaps on hover. */
 .se-ftr__top-link {
 	margin-left: auto;
+	gap: 14px !important;
+	color: #fff !important;
+	font-family: var(--display);
+	font-size: 15px;
+	font-weight: 500;
+}
+.se-totop {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.06);
+	transition: background 300ms var(--ease), transform 300ms var(--ease);
+}
+.se-totop > svg:first-child {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	transform: rotate(-90deg);
+}
+.se-totop > svg:not(:first-child) {
+	width: 18px;
+	height: 18px;
+	color: #fff;
+}
+.se-totop circle {
+	fill: none;
+	stroke-width: 2;
+}
+.se-totop__track {
+	stroke: rgba(255, 255, 255, 0.14);
+}
+.se-totop__fill {
+	stroke: #14c8c8;
+	stroke-linecap: round;
+	stroke-dasharray: 100;
+	stroke-dashoffset: calc((1 - var(--se-progress, 0)) * 100);
+}
+.se-totop > svg + svg,
+.se-totop > :not(svg:first-child) {
+	position: relative;
+	transition: transform 400ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.se-ftr__top-link:hover .se-totop {
+	background: rgba(20, 200, 200, 0.16);
+	transform: translateY(-3px);
+}
+.se-ftr__top-link:hover .se-totop > :not(svg:first-child) {
+	transform: translateY(-4px);
 }
 @media (max-width: 860px) {
 	.se-ftr__top {
@@ -531,6 +694,17 @@ html:not(.reduce-motion) .se-words:not(.is-in) .w {
 	height: 9px;
 	border-radius: 50%;
 	background: rgba(150, 180, 230, 0.22);
+}
+.se-win__title {
+	width: 30%;
+	height: 9px;
+	margin-left: 12px;
+	border-radius: 99px;
+	background: rgba(150, 180, 230, 0.16);
+}
+.se-scan__hud span:empty {
+	width: 44px;
+	height: 22px;
 }
 .se-win__bar span {
 	margin-left: 10px;

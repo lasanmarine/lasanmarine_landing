@@ -16,9 +16,10 @@ if ( empty( $data->should_render ) ) {
 	}
 	return;
 }
-?><section class="<?php echo esc_attr( $data->module_class ); ?>"<?php if ( $data->anchor ) : ?> id="<?php echo esc_attr( $data->anchor ); ?>"<?php endif; ?>>
-	<div class="se-wrap">
-		<div class="se-cta__panel" data-reveal>
+?><section class="<?php echo esc_attr( $data->module_class ); ?>" data-se-grow<?php if ( $data->anchor ) : ?> id="<?php echo esc_attr( $data->anchor ); ?>"<?php endif; ?>>
+	<?php /* Pinned while the section passes; opens from a card to the full screen (se-grow.js, --g). */ ?>
+	<div class="se-cta__stick">
+		<div class="se-cta__panel">
 			<canvas class="se-cta__dots" data-se-dots aria-hidden="true"></canvas>
 			<h2 class="se-cta__title" data-se-words><?php echo esc_html( $data->heading ); ?></h2>
 			<?php if ( '' !== trim( (string) $data->lead ) ) : ?>
