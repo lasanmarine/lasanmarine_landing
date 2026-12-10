@@ -134,7 +134,7 @@ export default function hullGL(canvas) {
 	};
 
 	upload(mode === 'wire' ? [] : buildCloud(reel ? 3200 : 2400), buildCurves());
-	if (reel && canvas.dataset.hull) {
+	if (canvas.dataset.hull) {
 		fetch(canvas.dataset.hull)
 			.then((r) => (r.ok ? r.json() : null))
 			.then((data) => {

@@ -35,6 +35,18 @@
       "return_format": "value"
     },
     {
+      "key": "field_seg_layout",
+      "label": "Layout",
+      "name": "layout",
+      "type": "select",
+      "choices": {
+        "grid": "Grid of cards",
+        "stack": "Stacking cards (pinned, each slides over the last)"
+      },
+      "default_value": "grid",
+      "return_format": "value"
+    },
+    {
       "key": "field_seg_items",
       "label": "Items",
       "name": "items",
@@ -42,6 +54,13 @@
       "layout": "block",
       "button_label": "Add card",
       "sub_fields": [
+        {
+          "key": "field_seg_item_icon",
+          "label": "Icon",
+          "name": "icon",
+          "type": "text",
+          "instructions": "Stacking layout: an icon name from inc/se-icons.php (e.g. viewfinder-circle)"
+        },
         {
           "key": "field_seg_item_tag",
           "label": "Tag",

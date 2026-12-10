@@ -59,7 +59,8 @@
 						"link": {
 							"label": "Scan to CAD",
 							"url": "/en/software-engineering/capabilities/#scan-to-cad"
-						}
+						},
+						"icon": "viewfinder-circle"
 					},
 					{
 						"tag": "",
@@ -69,7 +70,8 @@
 						"link": {
 							"label": "CAD automation",
 							"url": "/en/software-engineering/capabilities/#cad-automation"
-						}
+						},
+						"icon": "cube-transparent"
 					},
 					{
 						"tag": "",
@@ -79,7 +81,8 @@
 						"link": {
 							"label": "Calculation engines",
 							"url": "/en/software-engineering/capabilities/#calculation-engines"
-						}
+						},
+						"icon": "calculator"
 					},
 					{
 						"tag": "",
@@ -89,7 +92,8 @@
 						"link": {
 							"label": "Web platforms",
 							"url": "/en/software-engineering/capabilities/#web-platforms"
-						}
+						},
+						"icon": "squares-plus"
 					},
 					{
 						"tag": "",
@@ -99,7 +103,8 @@
 						"link": {
 							"label": "3D on the web",
 							"url": "/en/software-engineering/capabilities/#3d-web"
-						}
+						},
+						"icon": "cube"
 					},
 					{
 						"tag": "",
@@ -109,9 +114,11 @@
 						"link": {
 							"label": "AI agents",
 							"url": "/en/software-engineering/capabilities/#ai-agents"
-						}
+						},
+						"icon": "sparkles"
 					}
-				]
+				],
+				"layout": "stack"
 			}
 		},
 		{

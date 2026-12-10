@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Starter_Flexible_Block_Se_Grid extends Starter_Flexible_Abstract_Block {
 	protected function defaults(): array {
-		return array( 'label' => '', 'heading' => '', 'intro' => '', 'columns' => '3', 'items' => array(), 'custom_class' => '' );
+		return array( 'label' => '', 'heading' => '', 'intro' => '', 'columns' => '3', 'layout' => 'grid', 'items' => array(), 'custom_class' => '' );
 	}
 
 	protected function base_class(): string {
@@ -27,6 +27,7 @@ final class Starter_Flexible_Block_Se_Grid extends Starter_Flexible_Abstract_Blo
 			}
 			$items[] = array(
 				'tag'       => trim( (string) ( $item['tag'] ?? '' ) ),
+				'icon'      => trim( (string) ( $item['icon'] ?? '' ) ),
 				'title'     => $title,
 				'desc'      => trim( (string) ( $item['desc'] ?? '' ) ),
 				'points'    => starter_flexible_se_lines( $item['points'] ?? '' ),
@@ -35,6 +36,7 @@ final class Starter_Flexible_Block_Se_Grid extends Starter_Flexible_Abstract_Blo
 		}
 		$data['items']         = $items;
 		$data['columns']       = '2' === (string) $data['columns'] ? 2 : 3;
+		$data['layout']        = 'stack' === $data['layout'] ? 'stack' : 'grid';
 		$data['should_render'] = ! empty( $items );
 		return $data;
 	}

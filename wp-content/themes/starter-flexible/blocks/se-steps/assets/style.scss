@@ -120,3 +120,82 @@ html.reveal-on:not(.reduce-motion) .se-step[data-reveal-item]:not(.is-revealed) 
 		left: 28px;
 	}
 }
+
+/* Sideways (se-steps behaviour, .is-h: wide screen, motion allowed). The
+   section is as tall as the screen plus the row's overflow; its content is
+   pinned and the row slides left by --h × --dist. The rail runs under the
+   whole row, a brighter line fills it as you go, and each numeral fills with
+   colour as its step reaches the middle of the screen. */
+.se-steps.is-h {
+	height: calc(100vh + var(--dist, 0px));
+	height: calc(100svh + var(--dist, 0px));
+	padding-block: 0;
+}
+.se-steps.is-h .se-steps__stick {
+	position: sticky;
+	top: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: clamp(32px, 5vh, 64px);
+	height: 100vh;
+	height: 100svh;
+	padding-top: 72px;
+	overflow: hidden;
+}
+.se-steps.is-h .se-head {
+	margin-bottom: 0;
+}
+.se-steps.is-h .se-steps__list {
+	--num: clamp(120px, min(13vw, 24vh), 230px);
+	display: flex;
+	gap: clamp(40px, 5vw, 96px);
+	width: max-content;
+	transform: translate3d(calc(var(--h, 0) * var(--dist, 0px) * -1), 0, 0);
+	will-change: transform;
+}
+.se-steps.is-h .se-steps__list::before {
+	right: calc(-1 * clamp(40px, 5vw, 96px));
+	background: rgba(18, 19, 23, 0.12);
+	animation: none;
+	transform: none;
+}
+.se-steps.is-h .se-steps__list::after {
+	content: '';
+	position: absolute;
+	top: calc(var(--num) * 1.02 + 13.5px);
+	left: 0;
+	right: calc(-1 * clamp(40px, 5vw, 96px));
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, #0b1b4c, #123a86 20%, #0a72c8 45%, #4da3e8 70%, #14c8c8);
+	transform: scaleX(calc(0.06 + var(--h, 0) * 0.94));
+	transform-origin: left;
+}
+.se-steps.is-h .se-step {
+	--reveal-delay: 0ms !important;
+	flex: 0 0 clamp(320px, 28vw, 460px);
+	padding-top: calc(var(--num) * 1.02 + 44px);
+}
+.se-steps.is-h .se-step::after {
+	z-index: 1;
+	transition: box-shadow 400ms var(--ease), background-color 400ms var(--ease);
+}
+.se-steps.is-h .se-step.is-lit::after {
+	background: var(--from);
+	box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--from), 0 0 18px 4px color-mix(in srgb, var(--to) 45%, transparent);
+}
+.se-steps.is-h .se-step__num {
+	-webkit-text-stroke-width: 1.5px;
+	transition-delay: 0ms;
+}
+.se-steps.is-h .se-step:not(.is-lit) .se-step__num {
+	background-size: 100% 0%;
+}
+.se-steps.is-h .se-step__title {
+	font-size: clamp(20px, 1.7vw, 26px);
+}
+.se-steps.is-h .se-step__desc {
+	max-width: 34ch;
+	font-size: 16px;
+}

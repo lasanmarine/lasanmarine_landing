@@ -58,9 +58,9 @@ export default function seScan(canvas) {
 	};
 	if (reel) bucketise();
 
-	// The reel shows a real hull when one is given (data-hull: KH2's sections,
+	// Every mode shows a real hull when one is given (data-hull: KH2's sections,
 	// waterlines, edges and surface points), scaled to this canvas's units.
-	if (reel && canvas.dataset.hull) {
+	if (canvas.dataset.hull) {
 		const K = L;
 		const map = ([x, y, z]) => [x * K, y * K, z * K - 0.3];
 		fetch(canvas.dataset.hull)
@@ -72,7 +72,7 @@ export default function seScan(canvas) {
 					const [x, y, z] = map([q[0], q[1] * (i % 2 ? -1 : 1), q[2]]);
 					pts.push({ x, y, z, n: [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5] });
 				});
-				cloud = LITE ? pts.filter((_, i) => i % 2 === 0) : pts;
+				cloud = mode === 'wire' ? [] : LITE ? pts.filter((_, i) => i % 2 === 0) : pts;
 				bucketise();
 				const mirror = (a) => a.map(([x, y, z]) => [x, -y, z]);
 				const cs = [];
