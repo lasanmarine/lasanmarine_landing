@@ -29,18 +29,12 @@ $slide_label = __( 'Slide %d', 'starter-flexible' );
 	<?php if ( $data->anchor ) : ?> id="<?php echo esc_attr( $data->anchor ); ?>"<?php endif; ?>
 	<?php if ( $data->is_slider ) : ?> data-hero data-hero-autoplay="<?php echo esc_attr( (string) $data->autoplay ); ?>"<?php endif; ?>
 >
-	<?php /* The moving backdrop: a gradient field and contour lines that drift, drawn by the hero-flow behaviour (still when motion is off). */ ?>
+	<?php /* The moving backdrop: a wireframe fishing vessel riding a slow swell (behaviours/hero-flow.js; still when motion is off). */ ?>
 	<div class="hero__bg" aria-hidden="true">
-		<canvas class="hero__flow" data-hero-flow></canvas>
+		<canvas class="hero__flow" data-hero-flow data-hull="<?php echo esc_url( get_template_directory_uri() . '/assets/data/hull-kh2.json' ); ?>"></canvas>
 	</div>
 
 	<div class="container hero__split">
-		<?php if ( ! $data->has_media ) : ?>
-			<?php /* No photograph: a lines plan draws itself (behaviours/hero-lines.js). */ ?>
-			<div class="hero__plan" aria-hidden="true">
-				<svg class="hero__plan-svg" viewBox="0 0 1000 660" data-hero-lines></svg>
-			</div>
-		<?php endif; ?>
 		<?php if ( $data->has_media ) : ?>
 		<div class="hero__media">
 			<?php foreach ( $data->slides as $i => $slide ) : ?>
