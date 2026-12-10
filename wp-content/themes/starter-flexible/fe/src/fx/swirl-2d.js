@@ -10,8 +10,9 @@
 // a frame; runs only on screen in a visible tab; one still frame without
 // motion.
 import { motion } from '../lib/stores/motion.svelte.js';
+import { LITE } from './_device.js';
 
-export const selector = '[data-se-swirl]';
+
 
 // Warm → aqua → blue → violet, round the circle.
 const STOPS = [
@@ -86,7 +87,7 @@ export default function seSwirl(canvas) {
 
 	const resize = () => {
 		const rc = canvas.getBoundingClientRect();
-		const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1.8e6 / Math.max(1, rc.width * rc.height)));
+		const dpr = Math.min(window.devicePixelRatio || 1, LITE ? 1.25 : 2, 1.5, Math.sqrt(1.8e6 / Math.max(1, rc.width * rc.height)));
 		const nw = Math.max(1, rc.width);
 		const nh = Math.max(1, rc.height);
 		const reseed = !parts.length || Math.abs(nw * nh - w * h) > 0.25 * w * h;

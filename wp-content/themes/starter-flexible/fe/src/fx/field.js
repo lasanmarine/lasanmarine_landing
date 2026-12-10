@@ -8,8 +8,9 @@
 //
 // ~40 fps, only on screen in a visible tab; with motion off, one still frame.
 import { motion } from '../lib/stores/motion.svelte.js';
+import { LITE } from './_device.js';
 
-export const selector = '[data-se-field]';
+
 
 const FRAME_MS = 1000 / 40;
 const PHI = (1 + Math.sqrt(5)) / 2;
@@ -74,7 +75,7 @@ export default function seField(canvas) {
 
 	const resize = () => {
 		const r = canvas.getBoundingClientRect();
-		const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+		const dpr = Math.min(window.devicePixelRatio || 1, LITE ? 1.25 : 2, 1.75);
 		const nw = Math.max(1, r.width);
 		const nh = Math.max(1, r.height);
 		const reseed = Math.abs(nw - w) > 80 || !dots.length;

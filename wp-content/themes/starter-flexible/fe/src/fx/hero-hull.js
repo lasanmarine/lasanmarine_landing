@@ -14,10 +14,11 @@
 // ~30 fps, only on screen in a visible tab; drawn complete and still without
 // motion.
 import { motion } from '../lib/stores/motion.svelte.js';
+import { LITE } from './_device.js';
 
-export const selector = '[data-hero-flow]';
 
-const FRAME_MS = 1000 / 30;
+
+const FRAME_MS = 1000 / (LITE ? 24 : 30);
 
 // Hull, length 1 (u: 0 transom … 1 stem).
 const B = 0.3;
@@ -266,7 +267,7 @@ export default function heroFlow(canvas) {
 
 	const resize = () => {
 		const r = canvas.getBoundingClientRect();
-		const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(1.6e6 / Math.max(1, r.width * r.height)));
+		const dpr = Math.min(window.devicePixelRatio || 1, LITE ? 1.25 : 1.5, Math.sqrt((LITE ? 0.8e6 : 1.6e6) / Math.max(1, r.width * r.height)));
 		w = Math.max(1, Math.round(r.width));
 		h = Math.max(1, Math.round(r.height));
 		canvas.width = Math.round(w * dpr);

@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php /* The panel is pinned while the section scrolls past, and opens from an inset card to the full screen (se-grow.js sets --g, 0 → 1). */ ?>
 	<div class="se-reel__stick">
 	<div class="se-reel__panel">
-		<canvas class="se-reel__canvas" data-se-scan data-mode="reel" data-hull="<?php echo esc_url( get_template_directory_uri() . '/assets/data/hull-kh2.json' ); ?>" aria-hidden="true"></canvas>
+		<?php starter_flexible_fx( 'hull', 'se-reel__canvas', array( 'mode' => 'reel', 'hull' => get_template_directory_uri() . '/assets/data/hull-kh2.json' ) ); ?>
 		<ol class="se-reel__stages" aria-hidden="true">
 			<li data-se-stage="0">Point cloud</li>
 			<li data-se-stage="1">Fit surfaces</li>

@@ -20,7 +20,7 @@ if ( empty( $data->should_render ) ) {
 	<?php /* Pinned while the section passes; opens from a card to the full screen (se-grow.js, --g). */ ?>
 	<div class="se-cta__stick">
 		<div class="se-cta__panel">
-			<canvas class="se-cta__dots" data-se-dots aria-hidden="true"></canvas>
+			<?php starter_flexible_fx( 'dots', 'se-cta__dots' ); ?>
 			<h2 class="se-cta__title" data-se-words><?php echo esc_html( $data->heading ); ?></h2>
 			<?php if ( '' !== trim( (string) $data->lead ) ) : ?>
 				<p class="se-intro"><?php echo esc_html( $data->lead ); ?></p>

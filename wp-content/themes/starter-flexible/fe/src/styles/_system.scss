@@ -1254,3 +1254,11 @@ html body .hdr__panel--intro .hdr__panel-intro {
 .hdr__bar.is-stuck {
 	background: rgba(255, 255, 255, 0.96);
 }
+
+/* Canvas effects mounted as deferred islands (inc/islands.php: starter_flexible_fx):
+   the shell carries the placement class, the canvas fills it. */
+.fx > canvas {
+	display: block;
+	width: 100%;
+	height: 100%;
+}

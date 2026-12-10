@@ -42,25 +42,48 @@ export async function mountIsland(name, target, props = {}) {
 	return () => unmount(instance);
 }
 
-/** Mount every island shell under `root`. Resolves once all are in the DOM. */
+async function mountHost(host) {
+	mounted.set(host, null);
+	const props = readProps(host);
+	// The shell may hold a server-rendered placeholder; the island replaces it.
+	host.querySelectorAll(':scope > :not(script[data-props])').forEach((el) => el.remove());
+	const destroy = await mountIsland(host.dataset.island, host, props);
+	mounted.set(host, destroy);
+	host.dataset.islandReady = '';
+	return host;
+}
+
+// Deferred islands (`data-island-defer`): neither their code nor their work
+// starts until they come within about a screen of the viewport.
+let deferIO = null;
+function deferUntilNear(host) {
+	if (!('IntersectionObserver' in window)) return mountHost(host);
+	deferIO ??= new IntersectionObserver(
+		(entries) => {
+			for (const e of entries) {
+				if (!e.isIntersecting) continue;
+				deferIO.unobserve(e.target);
+				mountHost(e.target);
+			}
+		},
+		{ rootMargin: '100% 0px' },
+	);
+	mounted.set(host, null);
+	deferIO.observe(host);
+	return null;
+}
+
+/** Mount every island shell under `root`. Resolves once the eager ones are in the DOM. */
 export function mountIslands(root = document) {
 	const hosts = [...root.querySelectorAll('[data-island]')].filter((host) => !mounted.has(host));
-	return Promise.all(
-		hosts.map(async (host) => {
-			mounted.set(host, null);
-			const props = readProps(host);
-			// The shell may hold a server-rendered placeholder; the island replaces it.
-			host.querySelectorAll(':scope > :not(script[data-props])').forEach((el) => el.remove());
-			const destroy = await mountIsland(host.dataset.island, host, props);
-			mounted.set(host, destroy);
-			host.dataset.islandReady = '';
-			return host;
-		}),
+	return Promise.all(hosts.map((host) => (host.hasAttribute('data-island-defer') ? deferUntilNear(host) : mountHost(host)))).then((list) =>
+		list.filter(Boolean),
 	);
 }
 
 export function unmountIslands(root) {
 	root.querySelectorAll?.('[data-island]').forEach((host) => {
+		deferIO?.unobserve(host);
 		mounted.get(host)?.();
 		mounted.delete(host);
 	});

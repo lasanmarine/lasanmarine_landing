@@ -32,7 +32,7 @@ $bar = static function ( string $title = '' ): void {
 		<div class="se-win">
 			<?php $bar( 'scan' === $kind ? 'hull_scan.e57 → hull.3dm' : 'viewer · hull.glb' ); ?>
 			<div class="se-win__body se-scan">
-				<canvas data-se-scan data-mode="<?php echo esc_attr( 'scan' === $kind ? 'scan' : 'wire' ); ?>"></canvas>
+				<?php starter_flexible_fx( 'hull', 'se-scan__canvas', array( 'mode' => 'scan' === $kind ? 'scan' : 'wire' ) ); ?>
 				<?php if ( 'scan' === $kind ) : ?>
 					<ol class="se-stages">
 						<li data-se-stage="0"><b>01</b> Point cloud</li>

@@ -5,8 +5,9 @@
 // it and redraws the few dots near the pointer. Without a pointer over the
 // panel nothing runs at all.
 import { motion } from '../lib/stores/motion.svelte.js';
+import { LITE } from './_device.js';
 
-export const selector = '[data-se-dots]';
+
 
 const STEP = 20;
 const R = 190; // reach of the pointer, px
@@ -15,7 +16,7 @@ const COLS = [[11, 27, 76], [18, 58, 134], [10, 114, 200], [77, 163, 232], [20, 
 export default function seDots(canvas) {
 	const ctx = canvas.getContext('2d');
 	if (!ctx) return null;
-	const host = canvas.parentElement;
+	const host = canvas.closest('.se-cta__panel') || canvas.parentElement;
 	const base = document.createElement('canvas');
 	const bctx = base.getContext('2d');
 	let w = 0;
@@ -27,7 +28,7 @@ export default function seDots(canvas) {
 
 	const resize = () => {
 		const r = canvas.getBoundingClientRect();
-		dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+		dpr = Math.min(window.devicePixelRatio || 1, LITE ? 1.25 : 2, 1.5);
 		w = r.width;
 		h = r.height;
 		for (const c of [canvas, base]) {

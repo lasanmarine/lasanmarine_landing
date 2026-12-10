@@ -31,7 +31,7 @@ $slide_label = __( 'Slide %d', 'starter-flexible' );
 >
 	<?php /* The moving backdrop: a wireframe fishing vessel riding a slow swell (behaviours/hero-flow.js; still when motion is off). */ ?>
 	<div class="hero__bg" aria-hidden="true">
-		<canvas class="hero__flow" data-hero-flow data-hull="<?php echo esc_url( get_template_directory_uri() . '/assets/data/hull-kh2.json' ); ?>"></canvas>
+		<?php starter_flexible_fx( 'hero-hull', 'hero__flow', array( 'hull' => get_template_directory_uri() . '/assets/data/hull-kh2.json' ) ); ?>
 	</div>
 
 	<div class="container hero__split">

@@ -61,3 +61,29 @@ function starter_flexible_island_icons( array $map ): array {
 function starter_flexible_island_noscript(): string {
 	return '<noscript><p class="island__noscript">' . esc_html__( 'Công cụ này cần bật JavaScript.', 'starter-flexible' ) . '</p></noscript>';
 }
+
+/**
+ * A canvas effect as a deferred island (fe/src/islands/Fx.svelte): nothing is
+ * downloaded or drawn until it comes near the viewport. `$class` places the
+ * shell (the canvas fills it); `$data` becomes data-* on the canvas.
+ *
+ * @param string                $effect Effect module in fe/src/fx ("swirl", "hull", "hero-hull", "dots", "field").
+ * @param string                $class  Classes for the shell.
+ * @param array<string, string> $data   Effect settings.
+ */
+function starter_flexible_fx( string $effect, string $class, array $data = array() ): void {
+	starter_flexible_island(
+		'Fx',
+		array(
+			'effect' => $effect,
+			'data'   => (object) $data,
+		),
+		array(
+			'class' => 'fx ' . $class,
+			'attrs' => array(
+				'data-island-defer' => true,
+				'aria-hidden'       => 'true',
+			),
+		)
+	);
+}
