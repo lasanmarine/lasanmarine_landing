@@ -80,6 +80,32 @@ không phục vụ nhầm bản cũ.
 - Muốn công cụ chiếm toàn màn hình: chọn template "Ứng dụng toàn màn hình".
 - Trang giới thiệu nên là trang con (…/gioi-thieu/).
 
+## App có đường dẫn riêng và app gọi API
+
+App viết cho gốc tên miền (React Router, Vue Router… với `/login`,
+`/student`) nằm ở thư mục phiên bản chứ không ở gốc, nên mở ra bị trống,
+và `location.href = "/login"` đưa ra trang 404 của site. Không cần build
+lại: bật **"App có đường dẫn riêng"** trong "Sửa thông tin" (tự bật khi
+plugin thấy app chuyển trang tới đường dẫn cố định).
+
+- Plugin ghi vào `index.html` của mọi phiên bản một `<base>` và đoạn script
+  `assets/app-shim.js` (giữa `<!--lsa-shim-->` và `<!--/lsa-shim-->`).
+  - Trong khung, app thấy mình ở `/`.
+  - Lần tải trang tới một route của app được đổi thành chuyển trang trong
+    app (Navigation API).
+  - Mở file app trực tiếp thì app tự đặt mình vào một khung toàn cửa sổ.
+- Lưới an toàn phía server (`includes/class-frame.php`):
+  - Khung xin một route của app như một trang (Firefox tải lại khung ở địa
+    chỉ cũ, trình duyệt không có Navigation API) thì được trả về chính app
+    thay vì trang 404.
+  - Chỉ áp dụng cho yêu cầu có `Sec-Fetch-Dest: iframe`; lượt xem trang bình
+    thường không bị đụng tới, và không vào cache trang.
+
+**Máy chủ API:** app gọi `/api…` trên máy chủ của nó thì điền địa chỉ máy
+chủ đó vào ô "Máy chủ API". Lệnh `fetch` / `XMLHttpRequest` tới các đường
+dẫn đó được gửi sang máy chủ này; máy chủ phải cho phép lasanmarine.com gọi
+(CORS).
+
 ## Chuẩn bị bản build
 
 - **Nén thư mục build** (ví dụ `dist/`). `index.html` phải ở gốc file zip,
@@ -104,7 +130,7 @@ không phục vụ nhầm bản cũ.
 ## Dữ liệu và nâng cấp plugin
 
 - `lasan_static_apps`: danh sách app và phiên bản.
-- `lasan_static_apps_schema`: phiên bản cấu trúc dữ liệu (hiện là 2).
+- `lasan_static_apps_schema`: phiên bản cấu trúc dữ liệu (hiện là 4).
 - `lasan_static_apps_bundled`: số phiên bản trong gói plugin đã đồng bộ.
 
 Khi plugin lên phiên bản có cấu trúc dữ liệu mới, dữ liệu được nâng cấp tự
@@ -116,6 +142,12 @@ trong bản build.
 không hiện app.
 
 ## Lịch sử
+
+- **1.4.0:**
+  - App có đường dẫn riêng (`/login`…) chạy được trong website: tự bật khi
+    phát hiện, kèm lưới an toàn phía server.
+  - Ô "Máy chủ API" cho app gọi `/api`.
+  - Cảnh báo chỉ hiện khi vấn đề chưa được xử lý.
 
 - **1.3.0:**
   - Màn hình quản trị làm lại ("Công cụ web"): kéo thả zip, thanh tiến trình

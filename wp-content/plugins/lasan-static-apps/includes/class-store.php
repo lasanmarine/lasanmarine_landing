@@ -36,10 +36,13 @@ final class Store {
 	const SCHEMA_OPT = 'lasan_static_apps_schema';
 	const SEEN_OPT   = 'lasan_static_apps_bundled';
 	const ALIAS_OPT  = 'lasan_static_apps_aliases';
-	const SCHEMA     = 3;
+	const SCHEMA     = 4;
 	/** On an app's own index.html: not a page of its own, but indexable as part of the tool page that frames it. */
 	const ROBOTS     = '<meta name="robots" content="noindex, indexifembedded">';
 	const DIR        = 'static-apps';
+	/** Markers around what the plugin writes into an app's index.html for routes / API. */
+	const SHIM_OPEN  = '<!--lsa-shim-->';
+	const SHIM_CLOSE = '<!--/lsa-shim-->';
 
 	/** MAJOR.MINOR.PATCH with an optional pre-release tag: 1.2.0, 2.0.0-beta.1. Also a safe folder name. */
 	const VERSION_RE = '/^(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})\.(0|[1-9]\d{0,3})(-[0-9a-z]+(\.[0-9a-z]+)*)?$/';
@@ -355,6 +358,7 @@ final class Store {
 		self::rebase( $dir, self::version_path( $slug, $version ) );
 		self::harden();
 		$warnings = self::analyze( $dir );
+		$found    = self::scan( $dir );
 
 		[ $files, $bytes ] = self::measure( $dir );
 
@@ -368,12 +372,20 @@ final class Store {
 			'source'   => $source,
 			'notes'    => $meta['notes'],
 			'warnings' => $warnings,
+			'routes'   => $found['routes'],
+			'prefixes' => $found['prefixes'],
 		);
+		// An app that sends the browser to its own fixed paths (/login) gets route
+		// handling on its first such version; after that the admin's choice stands.
+		if ( ! isset( $app['routing'] ) && isset( $warnings['nav'] ) ) {
+			$app['routing'] = true;
+		}
 		if ( $meta['activate'] || empty( $app['active'] ) ) {
 			$app['active'] = $version;
 		}
 		$apps[ $slug ] = $app;
 		self::save( $apps );
+		self::apply_shim( $slug );
 		self::changed();
 
 		return $version;
@@ -457,6 +469,9 @@ final class Store {
 		if ( $from < 3 ) {
 			self::upgrade_to_3();
 		}
+		if ( $from < 4 ) {
+			self::upgrade_to_4();
+		}
 		update_option( self::SCHEMA_OPT, self::SCHEMA, true );
 	}
 
@@ -503,6 +518,31 @@ final class Store {
 	}
 
 	/** 1.2: installed apps let their content count for the page framing them. */
+	/**
+	 * 1.4: routes and API prefixes recorded per version, and route handling
+	 * turned on for apps whose version in use moves to fixed paths (/login).
+	 */
+	private static function upgrade_to_4(): void {
+		$apps = self::all();
+		foreach ( $apps as $slug => $app ) {
+			foreach ( array_keys( (array) ( $app['versions'] ?? array() ) ) as $version ) {
+				$found = self::scan( self::version_dir( (string) $slug, (string) $version ) );
+				$apps[ $slug ]['versions'][ $version ]['routes']   = $found['routes'];
+				$apps[ $slug ]['versions'][ $version ]['prefixes'] = $found['prefixes'];
+			}
+		}
+		self::save( $apps );
+		foreach ( array_keys( $apps ) as $slug ) {
+			if ( ! isset( $apps[ $slug ]['routing'] ) && self::has_warning( (string) $slug, 'nav' ) ) {
+				$all                     = self::all();
+				$all[ $slug ]['routing'] = true;
+				self::save( $all );
+			}
+			self::apply_shim( (string) $slug );
+		}
+		self::changed();
+	}
+
 	private static function upgrade_to_3(): void {
 		foreach ( self::all() as $slug => $app ) {
 			foreach ( array_keys( (array) ( $app['versions'] ?? array() ) ) as $version ) {
@@ -594,6 +634,7 @@ final class Store {
 		$apps[ $new ] = $apps[ $old ];
 		unset( $apps[ $old ] );
 		self::save( $apps );
+		self::apply_shim( $new ); // its <base> and config name the new folder
 
 		unset( $aliases[ $new ] ); // renaming back to an old slug
 		foreach ( $aliases as $from => $to ) {
@@ -817,7 +858,166 @@ final class Store {
 				$found['nav'] = sprintf( __( 'App chuyển trang tới đường dẫn cố định của máy chủ (%s), sẽ ra trang lỗi 404 khi chạy trong website.', 'lasan-static-apps' ), $m[1] );
 			}
 		}
-		return array_values( $found );
+		return $found; // keyed: 'api', 'nav' (stored that way since schema 4)
+	}
+
+	/**
+	 * What the route and API handling needs from a build: the first segments
+	 * of the paths it routes on or sends the browser to ("login", "student"),
+	 * and the path prefixes of its API calls ("/api").
+	 *
+	 * @return array{routes:string[],prefixes:string[]}
+	 */
+	public static function scan( string $dir ): array {
+		$routes   = array();
+		$prefixes = array();
+		if ( ! is_dir( $dir ) ) {
+			return array( 'routes' => array(), 'prefixes' => array() );
+		}
+		$it = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $dir, \FilesystemIterator::SKIP_DOTS ) );
+		foreach ( $it as $f ) {
+			if ( ! in_array( strtolower( $f->getExtension() ), array( 'js', 'mjs', 'html' ), true ) ) {
+				continue;
+			}
+			$text = (string) file_get_contents( (string) $f->getPathname() );
+			// Route tables (React Router, Vue Router…: path:"/student") and hard moves (location.href="/login").
+			if ( preg_match_all( '#(?:\bpath\s*:\s*|location\.(?:href|pathname)\s*=\s*)["\'`]/([a-z][a-z0-9_-]{0,40})#i', $text, $m ) ) {
+				$routes = array_merge( $routes, array_map( 'strtolower', $m[1] ) );
+			}
+			if ( preg_match_all( '#(?:fetch|axios(?:\.\w+)?|baseURL\s*:)\s*\(?\s*["\'`](/(?:api|graphql|auth|socket\.io))\b#i', $text, $m )
+				|| preg_match_all( '#["\'`](/(?:api|graphql))["\'`]\s*\+#i', $text, $m ) ) {
+				$prefixes = array_merge( $prefixes, array_map( 'strtolower', $m[1] ) );
+			}
+		}
+		$routes   = array_values( array_unique( $routes ) );
+		$prefixes = array_values( array_unique( $prefixes ) );
+		sort( $routes );
+		sort( $prefixes );
+		return array( 'routes' => $routes, 'prefixes' => $prefixes );
+	}
+
+	/** Route handling on for the app (see assets/app-shim.js). */
+	public static function routing( string $slug ): bool {
+		return ! empty( self::get( $slug )['routing'] );
+	}
+
+	/** Server the app's API calls go to, '' for none. */
+	public static function api( string $slug ): string {
+		return (string) ( self::get( $slug )['api'] ?? '' );
+	}
+
+	/** Turn route handling on or off and set the API server, then rewrite every version. */
+	public static function set_handling( string $slug, bool $routing, string $api ): void {
+		$apps = self::all();
+		if ( ! isset( $apps[ $slug ] ) ) {
+			return;
+		}
+		$api = '' === trim( $api ) ? '' : untrailingslashit( esc_url_raw( trim( $api ), array( 'https', 'http' ) ) );
+		if ( (bool) ( $apps[ $slug ]['routing'] ?? false ) === $routing && (string) ( $apps[ $slug ]['api'] ?? '' ) === $api ) {
+			return;
+		}
+		$apps[ $slug ]['routing'] = $routing;
+		$apps[ $slug ]['api']     = $api;
+		self::save( $apps );
+		self::apply_shim( $slug );
+		self::changed();
+	}
+
+	/**
+	 * Warnings that still hold for a version: a fixed-path move is handled
+	 * when routing is on, API calls when an API server is set.
+	 *
+	 * @return string[]
+	 */
+	public static function warnings( string $slug, string $version = '' ): array {
+		$app = self::get( $slug );
+		if ( ! $app ) {
+			return array();
+		}
+		$version = '' !== $version ? $version : (string) ( $app['active'] ?? '' );
+		$out     = array();
+		foreach ( (array) ( $app['versions'][ $version ]['warnings'] ?? array() ) as $key => $text ) {
+			$kind = self::warning_kind( (string) $key, (string) $text );
+			if ( ( 'nav' === $kind && ! empty( $app['routing'] ) ) || ( 'api' === $kind && '' !== (string) ( $app['api'] ?? '' ) ) ) {
+				continue;
+			}
+			$out[] = (string) $text;
+		}
+		return $out;
+	}
+
+	/** 'api', 'nav' or '' — from the key, or for lists stored before schema 4 from the text. */
+	public static function warning_kind( string $key, string $text ): string {
+		if ( in_array( $key, array( 'api', 'nav' ), true ) ) {
+			return $key;
+		}
+		if ( str_starts_with( $text, 'App chuyển trang' ) ) {
+			return 'nav';
+		}
+		return str_starts_with( $text, 'App gọi API' ) ? 'api' : '';
+	}
+
+	/** True when a version has a warning of this kind, handled or not. */
+	public static function has_warning( string $slug, string $kind, string $version = '' ): bool {
+		$app     = self::get( $slug );
+		$version = '' !== $version ? $version : (string) ( $app['active'] ?? '' );
+		foreach ( (array) ( $app['versions'][ $version ]['warnings'] ?? array() ) as $key => $text ) {
+			if ( self::warning_kind( (string) $key, (string) $text ) === $kind ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Write (or take out) the route / API handling in every version's index.html. */
+	public static function apply_shim( string $slug ): void {
+		$app = self::get( $slug );
+		if ( ! $app ) {
+			return;
+		}
+		foreach ( array_keys( (array) ( $app['versions'] ?? array() ) ) as $version ) {
+			$index = self::version_dir( $slug, (string) $version ) . '/index.html';
+			if ( ! is_file( $index ) ) {
+				continue;
+			}
+			$html  = (string) file_get_contents( $index );
+			$clean = (string) preg_replace( '#' . preg_quote( self::SHIM_OPEN, '#' ) . '.*?' . preg_quote( self::SHIM_CLOSE, '#' ) . '\s*#s', '', $html );
+			$block = self::shim_block( $slug, (string) $version, $app );
+			$new   = $clean;
+			if ( '' !== $block ) {
+				$new = str_contains( $clean, self::ROBOTS )
+					? (string) preg_replace( '#' . preg_quote( self::ROBOTS, '#' ) . '#', self::ROBOTS . "\n" . addcslashes( $block, '\\$' ), $clean, 1 )
+					: (string) preg_replace( '#<head([^>]*)>#i', '<head$1>' . "\n" . addcslashes( $block, '\\$' ), $clean, 1 );
+			}
+			if ( $new !== $html ) {
+				file_put_contents( $index, $new );
+			}
+		}
+	}
+
+	/** The <base> and inline script for one version, '' when the app needs neither. */
+	private static function shim_block( string $slug, string $version, array $app ): string {
+		$routing = ! empty( $app['routing'] );
+		$api     = (string) ( $app['api'] ?? '' );
+		if ( ! $routing && '' === $api ) {
+			return '';
+		}
+		$info = (array) ( $app['versions'][ $version ] ?? array() );
+		$base = trailingslashit( self::base_url() . '/' . $slug . '/' . $version );
+		$js   = (string) file_get_contents( dirname( __DIR__ ) . '/assets/app-shim.js' );
+		$js   = trim( (string) preg_replace( '#^/\*.*?\*/\s*#s', '', $js ) );
+		$cfg  = array(
+			'slug'     => $slug,
+			'title'    => (string) $app['title'],
+			'base'     => $base,
+			'routes'   => $routing ? array_values( (array) ( $info['routes'] ?? array() ) ) : null,
+			'api'      => $api,
+			'prefixes' => array_values( (array) ( $info['prefixes'] ?? array() ) ) ?: array( '/api' ),
+		);
+		return self::SHIM_OPEN
+			. ( $routing ? '<base href="' . esc_url( $base ) . '">' : '' )
+			. '<script>' . $js . '(' . wp_json_encode( $cfg, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG ) . ');</script>'
+			. self::SHIM_CLOSE;
 	}
 
 	/**

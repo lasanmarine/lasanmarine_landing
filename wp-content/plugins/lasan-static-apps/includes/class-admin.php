@@ -289,7 +289,14 @@ final class Admin {
 			$desc = (string) get_post_field( 'post_excerpt', $tool ); // written on the page before the app had one
 		}
 		$open    = $tool && 'publish' === get_post_status( $tool ) ? (string) get_permalink( $tool ) : ( $live ? (string) get_permalink( $live[0] ) : $url );
-		$warnings = (array) ( $info['warnings'] ?? array() );
+		$warnings = Store::warnings( $slug );
+		$routing  = Store::routing( $slug );
+		$api      = Store::api( $slug );
+		$routes   = (array) ( $info['routes'] ?? array() );
+		$needs    = array(
+			'nav' => Store::has_warning( $slug, 'nav' ),
+			'api' => Store::has_warning( $slug, 'api' ) || ! empty( $info['prefixes'] ),
+		);
 		$action   = esc_url( admin_url( 'admin-post.php' ) );
 		if ( $live ) {
 			$state = array( 'is-live', __( 'Đang hiện trên web', 'lasan-static-apps' ) );
@@ -314,6 +321,23 @@ final class Admin {
 			<?php if ( $warnings ) : ?>
 				<div class="lsa-warn"><strong><?php esc_html_e( 'Bản đang dùng có thể không chạy được trên website:', 'lasan-static-apps' ); ?></strong>
 					<ul><?php foreach ( $warnings as $w ) : ?><li><?php echo esc_html( (string) $w ); ?></li><?php endforeach; ?></ul></div>
+			<?php endif; ?>
+
+			<?php if ( $routing || '' !== $api ) : ?>
+				<p class="lsa-handled">
+					<?php
+					$parts = array();
+					if ( $routing ) {
+						/* translators: %s: a few of the app's paths, e.g. /login, /student */
+						$parts[] = sprintf( __( 'Đường dẫn riêng của app (%s) chạy được trong website.', 'lasan-static-apps' ), $routes ? implode( ', ', array_map( static fn( $r ) => '/' . $r, array_slice( $routes, 0, 3 ) ) ) . ( count( $routes ) > 3 ? '…' : '' ) : '/' );
+					}
+					if ( '' !== $api ) {
+						/* translators: %s: API server */
+						$parts[] = sprintf( __( 'API gửi tới %s.', 'lasan-static-apps' ), $api );
+					}
+					echo esc_html( implode( ' ', $parts ) );
+					?>
+				</p>
 			<?php endif; ?>
 
 			<dl class="lsa-meta">
@@ -357,6 +381,30 @@ final class Admin {
 						<?php self::icon_picker( 'icon', $icon, $slug ); ?>
 						<label class="lsa-field"><span><?php esc_html_e( 'Mã (slug)', 'lasan-static-apps' ); ?></span>
 							<input type="text" name="new_slug" value="<?php echo esc_attr( $slug ); ?>" class="code" pattern="[a-z0-9\-]+" required></label>
+						<label class="lsa-check lsa-opt">
+							<input type="checkbox" name="routing" value="1" <?php checked( $routing ); ?>>
+							<span><strong><?php esc_html_e( 'App có đường dẫn riêng', 'lasan-static-apps' ); ?></strong>
+								<?php
+								echo esc_html(
+									$needs['nav'] || $routes
+										/* translators: %s: the app's paths */
+										? sprintf( __( '(%s…). Cho app chạy trong khung như ở gốc tên miền, chuyển trang trong app thay vì ra trang 404.', 'lasan-static-apps' ), implode( ', ', array_map( static fn( $r ) => '/' . $r, array_slice( $routes ?: array( 'login' ), 0, 3 ) ) ) )
+										: __( '(/login, /dashboard…). Bật khi app dùng React Router, Vue Router… theo đường dẫn mà mở ra bị trống hoặc lỗi 404.', 'lasan-static-apps' )
+								);
+								?>
+							</span>
+						</label>
+						<?php if ( $needs['api'] || '' !== $api ) : ?>
+							<label class="lsa-field lsa-field--wide"><span><?php esc_html_e( 'Máy chủ API', 'lasan-static-apps' ); ?> <em>
+								<?php
+								/* translators: %s: API path prefixes, e.g. /api */
+								echo esc_html( sprintf( __( 'app gọi %s; điền địa chỉ máy chủ đang chạy API đó (máy chủ phải cho phép lasanmarine.com gọi, CORS)', 'lasan-static-apps' ), implode( ', ', (array) ( $info['prefixes'] ?? array() ) ?: array( '/api' ) ) ) );
+								?>
+							</em></span>
+								<input type="url" name="api" value="<?php echo esc_attr( $api ); ?>" placeholder="https://api.example.com"></label>
+						<?php else : ?>
+							<input type="hidden" name="api" value="">
+						<?php endif; ?>
 					</div>
 					<div class="lsa-row">
 						<button type="submit" class="lsa-btn lsa-btn--primary lsa-btn--sm"><?php esc_html_e( 'Lưu', 'lasan-static-apps' ); ?></button>
@@ -533,6 +581,7 @@ final class Admin {
 		if ( isset( $_POST['icon'] ) ) {
 			Store::set_icon( $slug, sanitize_key( wp_unslash( $_POST['icon'] ) ) );
 		}
+		Store::set_handling( $slug, ! empty( $_POST['routing'] ), esc_url_raw( wp_unslash( $_POST['api'] ?? '' ) ) );
 		self::sync_pages( $slug );
 		$new = Store::sanitize_slug( sanitize_text_field( wp_unslash( $_POST['new_slug'] ?? '' ) ) );
 		if ( '' === $new || $new === $slug ) {
@@ -574,7 +623,7 @@ final class Admin {
 			/* translators: %s: hub path */
 			return new \WP_Error( 'no_hub', sprintf( __( 'Không thấy trang /%s/ để đặt trang công cụ vào.', 'lasan-static-apps' ), self::hub_path() ) );
 		}
-		$warnings = (array) ( $app['versions'][ $app['active'] ?? '' ]['warnings'] ?? array() );
+		$warnings = Store::warnings( $slug );
 		$title    = (string) $app['title'];
 		$desc     = (string) ( $app['desc'] ?? '' );
 		$block    = array(

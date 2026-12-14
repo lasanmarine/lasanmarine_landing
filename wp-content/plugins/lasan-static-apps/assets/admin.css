@@ -293,6 +293,7 @@
 	color: var(--lsa-mute);
 }
 .lsa input[type="text"],
+.lsa input[type="url"],
 .lsa textarea,
 .lsa select {
 	width: 100%;
@@ -313,6 +314,7 @@
 	resize: vertical;
 }
 .lsa input[type="text"]:focus,
+.lsa input[type="url"]:focus,
 .lsa textarea:focus,
 .lsa select:focus {
 	border-color: var(--lsa-blue);
@@ -821,4 +823,32 @@
 	.lsa-grid {
 		grid-template-columns: 1fr;
 	}
+}
+
+/* Route / API handling */
+.lsa-handled {
+	margin: 0;
+	padding: 9px 12px 9px 34px;
+	border-radius: 10px;
+	background: #e6f7ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313804b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") no-repeat 11px 50% / 16px;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: #145c38;
+}
+.lsa-opt {
+	align-items: flex-start;
+	padding: 12px 14px;
+	border: 1px solid var(--lsa-line);
+	border-radius: 10px;
+	background: var(--lsa-soft);
+	line-height: 1.5;
+}
+.lsa-opt input {
+	margin-top: 3px !important;
+}
+.lsa-opt span {
+	color: var(--lsa-mute);
+}
+.lsa-opt strong {
+	color: var(--lsa-navy);
 }
