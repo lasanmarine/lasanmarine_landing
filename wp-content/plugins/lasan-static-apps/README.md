@@ -12,8 +12,9 @@ lasan-static-apps/
 ├── lasan-static-apps.php      # plugin, nâng cấp dữ liệu khi đổi phiên bản plugin
 ├── includes/
 │   ├── class-store.php        # cài, phiên bản, rebase đường dẫn, migration
-│   ├── class-admin.php        # màn hình Admin → App tĩnh
+│   ├── class-admin.php        # màn hình Admin → Công cụ web
 │   └── functions.php          # API cho theme
+├── assets/                    # CSS, JS của màn hình quản trị
 └── apps/                      # các app đi kèm plugin (theo git, deploy cùng code)
     └── <slug>/
         ├── app.json           # { "name", "version": "1.0.0", "notes" }
@@ -47,8 +48,14 @@ không phục vụ nhầm bản cũ.
 
 ## Hai cách phát hành bản mới
 
-1. **Trong admin:** Admin → App tĩnh → Tải lên file `.zip`, chọn app, điền
-   số phiên bản và ghi chú.
+1. **Trong admin:** Admin → Công cụ web.
+   - **Công cụ mới:** kéo file `.zip` vào, đặt tên, viết mô tả ngắn, chọn
+     biểu tượng, bấm Tải lên. Trang công cụ được tạo luôn ở
+     `/cong-cu/<slug>/` và hiện trong danh sách công cụ (bỏ chọn "Đăng lên"
+     nếu chưa muốn).
+   - **Bản mới:** bấm "Tải bản mới" trên thẻ công cụ (hoặc chọn "Bản mới cho
+     công cụ có sẵn"), chọn file. Số phiên bản và ghi chú nằm trong "Phiên
+     bản và ghi chú"; để trống thì tự tăng.
 2. **Theo code:** thay bản build trong `apps/<slug>/` và tăng `version` trong
    `app.json`, rồi commit và deploy.
    - Bản mới được cài khi quản trị viên mở trang quản trị, hoặc khi chạy
@@ -58,7 +65,10 @@ không phục vụ nhầm bản cũ.
      lại bản cũ, lần đồng bộ sau không ghi đè lựa chọn đó. Nút "Cài lại các
      bản chưa có" cho phép cài lại.
 
-**Đổi tên và mã (slug):** sửa ngay trên thẻ app, bấm "Lưu tên & mã".
+**Đổi tên, mô tả, biểu tượng và mã (slug):** "Sửa thông tin" trên thẻ.
+- Trang công cụ do plugin tạo đi theo mô tả và biểu tượng của app (thẻ ở
+  /cong-cu/, mô tả cho Google). Trang viết tay không bị ghi đè.
+- Biểu tượng lấy từ theme qua filter `lasan_static_apps_icons`.
 - Khi đổi slug, file được dời sang thư mục mới và đường dẫn trong mọi phiên
   bản được sửa lại.
 - Các trang đang dùng app được cập nhật tự động.
@@ -106,6 +116,12 @@ trong bản build.
 không hiện app.
 
 ## Lịch sử
+
+- **1.3.0:**
+  - Màn hình quản trị làm lại ("Công cụ web"): kéo thả zip, thanh tiến trình
+    khi tải lên, thẻ công cụ gọn với trạng thái trên web.
+  - Tải công cụ mới là có trang ở /cong-cu/ luôn, kèm mô tả và biểu tượng.
+  - Nút "Tải bản mới" trên từng thẻ.
 
 - **1.1.0:**
   - Phiên bản theo semver, kèm ghi chú thay đổi.

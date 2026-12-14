@@ -1,7 +1,9 @@
 <?php
 /**
- * The "App tĩnh" screen: upload numbered versions with release notes, switch
- * and remove versions, and see the apps bundled with the plugin.
+ * The "Công cụ web" screen: drop a build .zip, give it a name and it is a
+ * tool on the site (its page under /cong-cu/ is made at once); then new
+ * versions with release notes, switching back, editing name / description /
+ * icon, and the apps bundled with the plugin.
  *
  * @package Lasan_Static_Apps
  */
@@ -15,9 +17,15 @@ final class Admin {
 	const SLUG = 'lasan-static-apps';
 	const CAP  = 'manage_options';
 
+	/** Page meta: the page was made here, so its card text follows the app. */
+	const MADE_META = '_lsa_made';
+	/** Page meta read by the theme's hub cards. */
+	const ICON_META = '_lasan_tool_icon';
+
 	public static function init(): void {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'auto_sync' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		foreach ( array( 'upload', 'activate', 'delete_version', 'delete_app', 'rename', 'notes', 'sync', 'create_page' ) as $action ) {
 			add_action( 'admin_post_lsa_' . $action, array( __CLASS__, 'handle_' . $action ) );
 		}
@@ -25,13 +33,37 @@ final class Admin {
 
 	public static function menu(): void {
 		add_menu_page(
-			__( 'App tĩnh', 'lasan-static-apps' ),
-			__( 'App tĩnh', 'lasan-static-apps' ),
+			__( 'Công cụ web', 'lasan-static-apps' ),
+			__( 'Công cụ web', 'lasan-static-apps' ),
 			self::CAP,
 			self::SLUG,
 			array( __CLASS__, 'render' ),
 			'dashicons-screenoptions',
 			58
+		);
+	}
+
+	public static function assets( string $hook ): void {
+		if ( 'toplevel_page_' . self::SLUG !== $hook ) {
+			return;
+		}
+		$base = plugin_dir_url( __DIR__ ) . 'assets/';
+		$ver  = Plugin::VERSION;
+		wp_enqueue_style( 'lsa-admin', $base . 'admin.css', array(), $ver );
+		wp_enqueue_script( 'lsa-admin', $base . 'admin.js', array(), $ver, true );
+		wp_localize_script(
+			'lsa-admin',
+			'lsaAdmin',
+			array(
+				'renameConfirm' => __( 'Đổi mã từ "%1$s" sang "%2$s"? Đường dẫn file của công cụ sẽ đổi; các trang đang dùng được cập nhật tự động, mã cũ vẫn chạy.', 'lasan-static-apps' ),
+				'uploading'     => __( 'Đang tải lên… %s%', 'lasan-static-apps' ),
+				'installing'    => __( 'Đang giải nén và cài…', 'lasan-static-apps' ),
+				'failed'        => __( 'Tải lên không thành công. Thử lại, hoặc kiểm tra kết nối.', 'lasan-static-apps' ),
+				'notZip'        => __( 'Chỉ nhận file .zip.', 'lasan-static-apps' ),
+				'tooBig'        => __( 'File lớn hơn giới hạn tải lên của máy chủ (%s).', 'lasan-static-apps' ),
+				'maxBytes'      => wp_max_upload_size(),
+				'maxLabel'      => size_format( wp_max_upload_size() ),
+			)
 		);
 	}
 
@@ -49,6 +81,17 @@ final class Admin {
 		}
 	}
 
+	/**
+	 * Icons a tool card can use, as key => inline SVG, from the theme (filter
+	 * `lasan_static_apps_icons`). Empty: no icon picker.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function icons(): array {
+		$icons = apply_filters( 'lasan_static_apps_icons', array() );
+		return is_array( $icons ) ? $icons : array();
+	}
+
 	/* ---------------------------------------------------------------------
 	 * Screen
 	 * ------------------------------------------------------------------ */
@@ -59,296 +102,336 @@ final class Admin {
 		}
 		$apps    = Store::all();
 		$bundled = Store::bundled();
-		$max     = size_format( wp_max_upload_size() );
+		$hub     = get_page_by_path( self::hub_path() );
+		$hub_url = $hub ? (string) get_permalink( $hub ) : home_url( '/' . self::hub_path() . '/' );
+		$action  = esc_url( admin_url( 'admin-post.php' ) );
 		?>
 		<div class="wrap lsa">
-			<h1><?php esc_html_e( 'App tĩnh', 'lasan-static-apps' ); ?></h1>
-			<p class="description" style="max-width:760px">
-				<?php esc_html_e( 'Các công cụ chạy trong trình duyệt (mô phỏng, máy tính…) được build sẵn thành index.html + assets. Tải file .zip bản build lên đây, rồi chọn app trong khối “App Embed” của trang. Mỗi bản build là một phiên bản có số riêng (1.0.0, 1.1.0…) kèm ghi chú thay đổi; có thể quay lại phiên bản cũ bất cứ lúc nào.', 'lasan-static-apps' ); ?>
-			</p>
+			<header class="lsa-head">
+				<div>
+					<h1><?php esc_html_e( 'Công cụ web', 'lasan-static-apps' ); ?></h1>
+					<p><?php esc_html_e( 'Kéo file .zip bản build vào, đặt tên, bấm Tải lên: công cụ có trang riêng và hiện ngay trong danh sách công cụ của site.', 'lasan-static-apps' ); ?></p>
+				</div>
+				<a class="lsa-btn lsa-btn--ghost" href="<?php echo esc_url( $hub_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( '/' . self::hub_path() . '/' ); ?> <span aria-hidden="true">↗</span></a>
+			</header>
+			<hr class="wp-header-end">
 			<?php self::notice(); ?>
 
-			<h2><?php esc_html_e( 'Tải lên', 'lasan-static-apps' ); ?></h2>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" class="lsa-card">
+			<form id="lsa-upload" class="lsa-up" method="post" action="<?php echo $action; // phpcs:ignore WordPress.Security.EscapeOutput ?>" enctype="multipart/form-data">
 				<input type="hidden" name="action" value="lsa_upload">
 				<?php wp_nonce_field( 'lsa_upload' ); ?>
-				<table class="form-table" role="presentation">
-					<tr>
-						<th scope="row"><label for="lsa-zip"><?php esc_html_e( 'File .zip', 'lasan-static-apps' ); ?></label></th>
-						<td>
-							<input type="file" id="lsa-zip" name="lsa_zip" accept=".zip,application/zip" required>
-							<p class="description">
-								<?php
-								/* translators: %s: maximum upload size */
-								printf( esc_html__( 'Thư mục build (ví dụ dist/) nén lại; có index.html ở gốc. Tối đa %s.', 'lasan-static-apps' ), esc_html( $max ) );
-								?>
-								<?php esc_html_e( 'Nên build với đường dẫn tương đối (Vite: base: \'./\'); bản build theo đường dẫn tuyệt đối cũng được, plugin sẽ tự sửa đường dẫn.', 'lasan-static-apps' ); ?>
-							</p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="lsa-target"><?php esc_html_e( 'Cho app', 'lasan-static-apps' ); ?></label></th>
-						<td>
+
+				<label class="lsa-drop" for="lsa-zip">
+					<input type="file" id="lsa-zip" name="lsa_zip" accept=".zip,application/zip" required>
+					<span class="lsa-drop__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+					<span class="lsa-drop__empty">
+						<strong><?php esc_html_e( 'Kéo file .zip bản build vào đây', 'lasan-static-apps' ); ?></strong>
+						<span><?php esc_html_e( 'hoặc bấm để chọn file', 'lasan-static-apps' ); ?></span>
+					</span>
+					<span class="lsa-drop__file" hidden>
+						<strong data-lsa-file></strong>
+						<span><?php esc_html_e( 'Bấm để đổi file khác', 'lasan-static-apps' ); ?></span>
+					</span>
+					<small class="lsa-drop__hint">
+						<?php
+						/* translators: %s: maximum upload size */
+						printf( esc_html__( 'Thư mục build (dist/) nén lại, có index.html. Tối đa %s.', 'lasan-static-apps' ), esc_html( size_format( wp_max_upload_size() ) ) );
+						?>
+					</small>
+				</label>
+
+				<div class="lsa-up__body" data-lsa-body>
+					<div class="lsa-seg" role="radiogroup" aria-label="<?php esc_attr_e( 'Loại tải lên', 'lasan-static-apps' ); ?>">
+						<label><input type="radio" name="lsa_mode" value="new" checked> <span><?php esc_html_e( 'Công cụ mới', 'lasan-static-apps' ); ?></span></label>
+						<label<?php echo $apps ? '' : ' hidden'; ?>><input type="radio" name="lsa_mode" value="update"> <span><?php esc_html_e( 'Bản mới cho công cụ có sẵn', 'lasan-static-apps' ); ?></span></label>
+					</div>
+
+					<div class="lsa-fields" data-lsa-when="new">
+						<label class="lsa-field lsa-field--wide">
+							<span><?php esc_html_e( 'Tên công cụ', 'lasan-static-apps' ); ?></span>
+							<input type="text" id="lsa-title" name="lsa_title" placeholder="<?php esc_attr_e( 'Mô phỏng ổn định tàu', 'lasan-static-apps' ); ?>" autocomplete="off">
+						</label>
+						<div class="lsa-path">
+							<span><?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) . '/' . self::hub_path() . '/' ); ?></span><input type="text" id="lsa-slug" name="lsa_slug" pattern="[a-z0-9\-]+" placeholder="mo-phong-on-dinh-tau" aria-label="<?php esc_attr_e( 'Đường dẫn (slug)', 'lasan-static-apps' ); ?>" autocomplete="off"><span>/</span>
+						</div>
+						<label class="lsa-field lsa-field--wide">
+							<span><?php esc_html_e( 'Mô tả ngắn', 'lasan-static-apps' ); ?> <em><?php esc_html_e( 'hiện trên thẻ công cụ và trong kết quả Google', 'lasan-static-apps' ); ?></em></span>
+							<textarea name="lsa_desc" rows="2" maxlength="300" placeholder="<?php esc_attr_e( 'Tính nhanh … ngay trên trình duyệt, không cần cài đặt.', 'lasan-static-apps' ); ?>"></textarea>
+						</label>
+						<?php self::icon_picker( 'lsa_icon', 'compass', 'new' ); ?>
+					</div>
+
+					<div class="lsa-fields" data-lsa-when="update" hidden>
+						<label class="lsa-field lsa-field--wide">
+							<span><?php esc_html_e( 'Cho công cụ', 'lasan-static-apps' ); ?></span>
 							<select id="lsa-target" name="lsa_target">
-								<option value=""><?php esc_html_e( '— App mới —', 'lasan-static-apps' ); ?></option>
 								<?php foreach ( $apps as $slug => $app ) : ?>
-									<option value="<?php echo esc_attr( $slug ); ?>" data-next="<?php echo esc_attr( Store::next_version( Store::latest( $slug ) ) ); ?>"><?php echo esc_html( $app['title'] . ' (' . $slug . ') — ' . Store::latest( $slug ) ); ?></option>
+									<option value="<?php echo esc_attr( $slug ); ?>" data-next="<?php echo esc_attr( Store::next_version( Store::latest( $slug ) ) ); ?>"><?php echo esc_html( $app['title'] . ' — ' . Store::latest( $slug ) ); ?></option>
 								<?php endforeach; ?>
 							</select>
-						</td>
-					</tr>
-					<tr class="lsa-new">
-						<th scope="row"><label for="lsa-title"><?php esc_html_e( 'Tên app', 'lasan-static-apps' ); ?></label></th>
-						<td><input type="text" id="lsa-title" name="lsa_title" class="regular-text" placeholder="<?php esc_attr_e( 'Mô phỏng ổn định tàu', 'lasan-static-apps' ); ?>"></td>
-					</tr>
-					<tr class="lsa-new">
-						<th scope="row"><label for="lsa-slug"><?php esc_html_e( 'Mã (slug)', 'lasan-static-apps' ); ?></label></th>
-						<td>
-							<input type="text" id="lsa-slug" name="lsa_slug" class="regular-text code" pattern="[a-z0-9-]+" placeholder="mo-phong-on-dinh-tau">
-							<p class="description"><?php esc_html_e( 'Chữ thường không dấu, số và gạch ngang. Dùng trong đường dẫn file; đổi được sau này.', 'lasan-static-apps' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="lsa-version"><?php esc_html_e( 'Phiên bản', 'lasan-static-apps' ); ?></label></th>
-						<td>
-							<input type="text" id="lsa-version" name="lsa_version" class="small-text code" style="width:9em" pattern="[0-9]+\.[0-9]+\.[0-9]+(-[0-9a-z.]+)?" placeholder="1.0.0">
-							<p class="description" id="lsa-version-hint"><?php esc_html_e( 'Dạng MAJOR.MINOR.PATCH: tăng PATCH khi sửa lỗi, MINOR khi thêm tính năng, MAJOR khi thay đổi lớn. Để trống: lấy từ app.json / package.json trong zip, nếu không có thì tự tăng PATCH.', 'lasan-static-apps' ); ?></p>
-						</td>
-					</tr>
-					<tr>
-						<th scope="row"><label for="lsa-notes"><?php esc_html_e( 'Ghi chú thay đổi', 'lasan-static-apps' ); ?></label></th>
-						<td><textarea id="lsa-notes" name="lsa_notes" rows="3" class="large-text" placeholder="<?php esc_attr_e( 'Sửa lỗi tính GZ ở góc nghiêng lớn; thêm xuất PDF…', 'lasan-static-apps' ); ?>"></textarea></td>
-					</tr>
-					<tr>
-						<th scope="row"><?php esc_html_e( 'Sau khi cài', 'lasan-static-apps' ); ?></th>
-						<td><label><input type="checkbox" name="lsa_activate" value="1" checked> <?php esc_html_e( 'Dùng ngay bản này trên site', 'lasan-static-apps' ); ?></label>
-							<p class="description"><?php esc_html_e( 'Bỏ chọn để cài sẵn, xem thử qua link “Mở”, rồi bấm “Dùng bản này” khi đã ổn.', 'lasan-static-apps' ); ?></p></td>
-					</tr>
-				</table>
-				<?php submit_button( __( 'Tải lên và cài', 'lasan-static-apps' ), 'primary', 'submit', false ); ?>
+						</label>
+					</div>
+
+					<details class="lsa-adv">
+						<summary><?php esc_html_e( 'Phiên bản và ghi chú', 'lasan-static-apps' ); ?></summary>
+						<div class="lsa-fields">
+							<label class="lsa-field">
+								<span><?php esc_html_e( 'Phiên bản', 'lasan-static-apps' ); ?></span>
+								<input type="text" id="lsa-version" name="lsa_version" class="code" pattern="[0-9]+\.[0-9]+\.[0-9]+(-[0-9a-z.]+)?" placeholder="1.0.0">
+								<small><?php esc_html_e( 'Để trống: lấy từ app.json / package.json, nếu không có thì tự tăng.', 'lasan-static-apps' ); ?></small>
+							</label>
+							<label class="lsa-field lsa-field--wide">
+								<span><?php esc_html_e( 'Ghi chú thay đổi', 'lasan-static-apps' ); ?></span>
+								<textarea name="lsa_notes" rows="2" placeholder="<?php esc_attr_e( 'Sửa lỗi tính GZ ở góc nghiêng lớn; thêm xuất PDF…', 'lasan-static-apps' ); ?>"></textarea>
+							</label>
+							<label class="lsa-check"><input type="checkbox" name="lsa_activate" value="1" checked> <?php esc_html_e( 'Dùng ngay bản này trên site', 'lasan-static-apps' ); ?> <em><?php esc_html_e( '(bỏ chọn để cài sẵn, xem thử rồi mới dùng)', 'lasan-static-apps' ); ?></em></label>
+						</div>
+					</details>
+
+					<div class="lsa-up__foot">
+						<label class="lsa-check" data-lsa-when="new"><input type="checkbox" name="lsa_publish" value="1" checked>
+							<?php
+							/* translators: %s: hub path */
+							printf( esc_html__( 'Đăng lên %s ngay', 'lasan-static-apps' ), '<code>/' . esc_html( self::hub_path() ) . '/</code>' );
+							?>
+						</label>
+						<div class="lsa-progress" hidden><i></i><span data-lsa-progress></span></div>
+						<button type="submit" class="lsa-btn lsa-btn--primary"><?php esc_html_e( 'Tải lên', 'lasan-static-apps' ); ?></button>
+					</div>
+				</div>
 			</form>
 
-			<h2><?php esc_html_e( 'Các app', 'lasan-static-apps' ); ?></h2>
+			<h2 class="lsa-h2"><?php esc_html_e( 'Công cụ', 'lasan-static-apps' ); ?> <span><?php echo (int) count( $apps ); ?></span></h2>
 			<?php if ( ! $apps ) : ?>
-				<p><?php esc_html_e( 'Chưa có app nào.', 'lasan-static-apps' ); ?></p>
+				<p class="lsa-empty"><?php esc_html_e( 'Chưa có công cụ nào. Kéo file .zip đầu tiên vào ô ở trên.', 'lasan-static-apps' ); ?></p>
 			<?php endif; ?>
-			<?php foreach ( $apps as $slug => $app ) : ?>
-				<?php self::render_app( $slug, $app ); ?>
-			<?php endforeach; ?>
+			<div class="lsa-grid">
+				<?php foreach ( $apps as $slug => $app ) : ?>
+					<?php self::render_app( (string) $slug, $app ); ?>
+				<?php endforeach; ?>
+			</div>
 
 			<?php if ( $bundled ) : ?>
-				<h2><?php esc_html_e( 'Gói trong plugin', 'lasan-static-apps' ); ?></h2>
-				<p class="description" style="max-width:760px"><?php esc_html_e( 'Các bản build nằm trong thư mục apps/<slug>/ của plugin (kèm app.json ghi số phiên bản), đi theo code khi deploy. Phiên bản mới ở đây được cài tự động khi quản trị viên mở trang quản trị; nếu mới hơn bản đang dùng thì được dùng luôn.', 'lasan-static-apps' ); ?></p>
-				<table class="widefat striped lsa-bundled">
-					<thead><tr>
-						<th><?php esc_html_e( 'App', 'lasan-static-apps' ); ?></th>
-						<th><?php esc_html_e( 'Phiên bản trong plugin', 'lasan-static-apps' ); ?></th>
-						<th><?php esc_html_e( 'Trên site', 'lasan-static-apps' ); ?></th>
-					</tr></thead>
-					<tbody>
-					<?php foreach ( $bundled as $slug => $b ) : ?>
-						<?php $installed = isset( Store::versions( $slug )[ $b['version'] ] ); ?>
-						<tr>
-							<td><?php echo esc_html( $b['name'] ); ?> <code><?php echo esc_html( $slug ); ?></code></td>
-							<td><code><?php echo esc_html( $b['version'] ); ?></code></td>
-							<td>
-								<?php
-								if ( $installed ) {
-									echo esc_html( Store::active( $slug ) === $b['version'] ? __( 'đã cài, đang dùng', 'lasan-static-apps' ) : __( 'đã cài', 'lasan-static-apps' ) );
-								} else {
-									echo esc_html( Store::get( $slug ) ? __( 'chưa cài (đã bỏ qua hoặc đã xoá)', 'lasan-static-apps' ) : __( 'chưa cài', 'lasan-static-apps' ) );
-								}
-								?>
-							</td>
-						</tr>
-					<?php endforeach; ?>
-					</tbody>
-				</table>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:8px">
-					<input type="hidden" name="action" value="lsa_sync">
-					<?php wp_nonce_field( 'lsa_sync' ); ?>
-					<?php submit_button( __( 'Cài lại các bản chưa có', 'lasan-static-apps' ), 'secondary', 'submit', false ); ?>
-				</form>
+				<details class="lsa-bundled">
+					<summary><?php esc_html_e( 'Gói kèm plugin', 'lasan-static-apps' ); ?> <span><?php echo (int) count( $bundled ); ?></span></summary>
+					<p><?php esc_html_e( 'Bản build trong thư mục apps/<slug>/ của plugin (có app.json ghi số phiên bản) đi theo code khi deploy. Bản mới ở đây được cài khi quản trị viên mở trang quản trị; nếu mới hơn bản đang dùng thì được dùng luôn.', 'lasan-static-apps' ); ?></p>
+					<table class="lsa-table">
+						<thead><tr>
+							<th><?php esc_html_e( 'Công cụ', 'lasan-static-apps' ); ?></th>
+							<th><?php esc_html_e( 'Trong plugin', 'lasan-static-apps' ); ?></th>
+							<th><?php esc_html_e( 'Trên site', 'lasan-static-apps' ); ?></th>
+						</tr></thead>
+						<tbody>
+						<?php foreach ( $bundled as $slug => $b ) : ?>
+							<?php $installed = isset( Store::versions( $slug )[ $b['version'] ] ); ?>
+							<tr>
+								<td><?php echo esc_html( $b['name'] ); ?> <code><?php echo esc_html( $slug ); ?></code></td>
+								<td><code><?php echo esc_html( $b['version'] ); ?></code></td>
+								<td>
+									<?php
+									if ( $installed ) {
+										echo esc_html( Store::active( $slug ) === $b['version'] ? __( 'đã cài, đang dùng', 'lasan-static-apps' ) : __( 'đã cài', 'lasan-static-apps' ) );
+									} else {
+										echo esc_html( Store::get( $slug ) ? __( 'chưa cài (đã bỏ qua hoặc đã xoá)', 'lasan-static-apps' ) : __( 'chưa cài', 'lasan-static-apps' ) );
+									}
+									?>
+								</td>
+							</tr>
+						<?php endforeach; ?>
+						</tbody>
+					</table>
+					<form method="post" action="<?php echo $action; // phpcs:ignore WordPress.Security.EscapeOutput ?>">
+						<input type="hidden" name="action" value="lsa_sync">
+						<?php wp_nonce_field( 'lsa_sync' ); ?>
+						<button type="submit" class="lsa-btn lsa-btn--ghost lsa-btn--sm"><?php esc_html_e( 'Cài lại các bản chưa có', 'lasan-static-apps' ); ?></button>
+					</form>
+				</details>
 			<?php endif; ?>
 		</div>
-		<style>
-			.lsa-card{background:#fff;border:1px solid #c3c4c7;border-radius:6px;padding:4px 20px 16px;max-width:900px}
-			.lsa-app{background:#fff;border:1px solid #c3c4c7;border-radius:6px;padding:12px 20px 16px;margin:0 0 16px;max-width:1100px;overflow-x:auto}
-			.lsa-app td{vertical-align:top}
-			.lsa-app h3{margin:.4em 0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-			.lsa-app table{margin-top:8px}
-			.lsa-app .lsa-current{font-weight:600}
-			.lsa-inline{display:inline}
-			.lsa-rename{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-end;margin:6px 0 4px}
-			.lsa-rename label{display:flex;flex-direction:column;gap:3px;font-weight:600;font-size:12px}
-			.lsa-rename input.code{width:16em}
-			.lsa-rename .button{min-height:32px;padding:0 14px}
-			.lsa-used{margin:.3em 0 .8em;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
-			.lsa-warn{margin:8px 0 10px !important}
-			.lsa-warn ul{margin:.2em 0 .6em 1.5em}
-			.lsa-rename .lsa-desc{flex:1 1 100%;order:3}
-			.lsa-rename .lsa-desc textarea{width:100%;max-width:720px;font-weight:400}
-			.lsa-badge{display:inline-block;font-size:11px;line-height:1.6;padding:0 6px;border-radius:9px;background:#dcdcde;margin-left:4px;font-weight:600}
-			.lsa-badge.is-active{background:#00a32a;color:#fff}
-			.lsa-notes{min-width:220px;max-width:340px}
-			.lsa-notes-text{white-space:pre-line;margin:0 0 2px}
-			.lsa-notes details summary{cursor:pointer;color:#2271b1;font-size:12px;width:max-content}
-			.lsa-notes details form{margin:6px 0 0}
-			.lsa-notes textarea{display:block;width:100%;min-height:0;margin:0 0 6px;font-size:13px}
-			.lsa-bundled{max-width:900px}
-		</style>
-		<script>
-			( function () {
-				var sel = document.getElementById( 'lsa-target' );
-				var rows = document.querySelectorAll( '.lsa-new' );
-				var ver = document.getElementById( 'lsa-version' );
-				var sync = function () {
-					rows.forEach( function ( r ) { r.style.display = sel.value ? 'none' : ''; } );
-					var opt = sel.options[ sel.selectedIndex ];
-					ver.placeholder = ( opt && opt.getAttribute( 'data-next' ) ) || '1.0.0';
-				};
-				sel.addEventListener( 'change', sync ); sync();
-				var t = document.getElementById( 'lsa-title' ), s = document.getElementById( 'lsa-slug' ), touched = false;
-				s.addEventListener( 'input', function () { touched = true; } );
-				t.addEventListener( 'input', function () {
-					if ( touched ) { return; }
-					s.value = t.value.normalize( 'NFD' ).replace( /[̀-ͯ]/g, '' ).replace( /đ/g, 'd' ).replace( /Đ/g, 'd' ).toLowerCase().replace( /[^a-z0-9]+/g, '-' ).replace( /^-|-$/g, '' );
-				} );
-				document.querySelectorAll( '.lsa-rename' ).forEach( function ( f ) {
-					f.addEventListener( 'submit', function ( e ) {
-						var old = f.getAttribute( 'data-lsa-slug' ), now = f.elements.new_slug.value.trim();
-						if ( now !== old && ! window.confirm( <?php echo wp_json_encode( __( 'Đổi mã app từ "%1$s" sang "%2$s"? Đường dẫn file của app sẽ đổi; các trang đang dùng được cập nhật tự động, mã cũ vẫn chạy.', 'lasan-static-apps' ) ); ?>.replace( '%1$s', old ).replace( '%2$s', now ) ) ) { e.preventDefault(); }
-					} );
-				} );
-				document.querySelectorAll( '[data-lsa-confirm]' ).forEach( function ( f ) {
-					f.addEventListener( 'submit', function ( e ) { if ( ! window.confirm( f.getAttribute( 'data-lsa-confirm' ) ) ) { e.preventDefault(); } } );
-				} );
-			} )();
-		</script>
+		<?php
+	}
+
+	/** Radio grid of the theme's icons. */
+	private static function icon_picker( string $name, string $current, string $id ): void {
+		$icons = self::icons();
+		if ( ! $icons ) {
+			return;
+		}
+		$current = isset( $icons[ $current ] ) ? $current : (string) array_key_first( $icons );
+		?>
+		<fieldset class="lsa-field lsa-field--wide lsa-icons">
+			<legend><?php esc_html_e( 'Biểu tượng trên thẻ', 'lasan-static-apps' ); ?></legend>
+			<div>
+				<?php foreach ( $icons as $key => $svg ) : ?>
+					<label title="<?php echo esc_attr( $key ); ?>">
+						<input type="radio" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $key ); ?>" id="<?php echo esc_attr( 'lsa-icon-' . $id . '-' . $key ); ?>" <?php checked( $key, $current ); ?>>
+						<span><?php echo $svg; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG from the theme's own icon set. ?></span>
+					</label>
+				<?php endforeach; ?>
+			</div>
+		</fieldset>
 		<?php
 	}
 
 	private static function render_app( string $slug, array $app ): void {
-		$url    = Store::url( $slug );
-		$used   = self::pages_using( $slug );
-		$latest = Store::latest( $slug );
+		$url      = Store::url( $slug );
+		$used     = self::pages_using( $slug );
+		$latest   = Store::latest( $slug );
+		$active   = (string) ( $app['active'] ?? '' );
+		$versions = Store::versions( $slug );
+		$info     = $versions[ $active ] ?? array();
+		$icons    = self::icons();
+		$icon     = (string) ( $app['icon'] ?? 'compass' );
+		$desc     = (string) ( $app['desc'] ?? '' );
+		$live     = array_values( array_filter( $used, static fn( $id ) => 'publish' === get_post_status( $id ) ) );
+		$tool     = self::tool_page( $slug );
+		if ( '' === $desc && $tool ) {
+			$desc = (string) get_post_field( 'post_excerpt', $tool ); // written on the page before the app had one
+		}
+		$open    = $tool && 'publish' === get_post_status( $tool ) ? (string) get_permalink( $tool ) : ( $live ? (string) get_permalink( $live[0] ) : $url );
+		$warnings = (array) ( $info['warnings'] ?? array() );
+		$action   = esc_url( admin_url( 'admin-post.php' ) );
+		if ( $live ) {
+			$state = array( 'is-live', __( 'Đang hiện trên web', 'lasan-static-apps' ) );
+		} elseif ( $used ) {
+			$state = array( 'is-draft', __( 'Trang còn nháp', 'lasan-static-apps' ) );
+		} else {
+			$state = array( 'is-off', __( 'Chưa lên web', 'lasan-static-apps' ) );
+		}
 		?>
-		<div class="lsa-app">
-			<h3>
-				<?php echo esc_html( $app['title'] ); ?>
-				<code><?php echo esc_html( $slug ); ?></code>
-				<?php if ( $url ) : ?>
-					<a href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Mở bản đang dùng ↗', 'lasan-static-apps' ); ?></a>
-				<?php endif; ?>
-			</h3>
-			<?php
-			$warnings = (array) ( $app['versions'][ $app['active'] ?? '' ]['warnings'] ?? array() );
-			if ( $warnings ) :
-				?>
-				<div class="notice notice-warning inline lsa-warn"><p><strong><?php esc_html_e( 'Bản đang dùng có thể không chạy được trên website:', 'lasan-static-apps' ); ?></strong></p>
-					<ul class="ul-disc"><?php foreach ( $warnings as $w ) : ?><li><?php echo esc_html( (string) $w ); ?></li><?php endforeach; ?></ul></div>
+		<article class="lsa-tool" id="<?php echo esc_attr( 'lsa-app-' . $slug ); ?>">
+			<div class="lsa-tool__top">
+				<span class="lsa-tool__icon" aria-hidden="true"><?php echo $icons[ $icon ] ?? ( $icons ? reset( $icons ) : '' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+				<div class="lsa-tool__name">
+					<h3><?php echo esc_html( $app['title'] ); ?></h3>
+					<code><?php echo esc_html( $slug ); ?></code>
+				</div>
+				<span class="lsa-pill <?php echo esc_attr( $state[0] ); ?>"><?php echo esc_html( $state[1] ); ?></span>
+			</div>
+
+			<p class="lsa-tool__desc"><?php echo '' !== $desc ? esc_html( $desc ) : '<em>' . esc_html__( 'Chưa có mô tả: thêm trong "Sửa thông tin" để thẻ công cụ và Google có chữ.', 'lasan-static-apps' ) . '</em>'; ?></p>
+
+			<?php if ( $warnings ) : ?>
+				<div class="lsa-warn"><strong><?php esc_html_e( 'Bản đang dùng có thể không chạy được trên website:', 'lasan-static-apps' ); ?></strong>
+					<ul><?php foreach ( $warnings as $w ) : ?><li><?php echo esc_html( (string) $w ); ?></li><?php endforeach; ?></ul></div>
 			<?php endif; ?>
-			<div class="lsa-used">
-				<?php if ( $used ) : ?>
-					<?php esc_html_e( 'Trang dùng app:', 'lasan-static-apps' ); ?>
-					<?php foreach ( $used as $i => $post ) : ?>
-						<?php echo $i ? ', ' : ''; ?><a href="<?php echo esc_url( get_permalink( $post ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( get_the_title( $post ) ); ?></a>
-						<?php if ( 'publish' !== get_post_status( $post ) ) : ?>
-							<span class="lsa-badge"><?php echo esc_html( (string) get_post_status_object( (string) get_post_status( $post ) )->label ); ?></span>
-						<?php endif; ?>
-						<a href="<?php echo esc_url( (string) get_edit_post_link( $post ) ); ?>">(<?php esc_html_e( 'sửa', 'lasan-static-apps' ); ?>)</a>
-					<?php endforeach; ?>
-				<?php else : ?>
-					<em><?php esc_html_e( 'Chưa có trang nào dùng app này, nên app chưa hiện trên website.', 'lasan-static-apps' ); ?></em>
-					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="lsa-inline">
+
+			<dl class="lsa-meta">
+				<div><dt><?php esc_html_e( 'Phiên bản', 'lasan-static-apps' ); ?></dt><dd><code><?php echo esc_html( $active ?: '—' ); ?></code><?php echo $latest && $latest !== $active ? ' <span class="lsa-badge">' . esc_html( sprintf( /* translators: %s: version */ __( 'có %s', 'lasan-static-apps' ), $latest ) ) . '</span>' : ''; ?></dd></div>
+				<div><dt><?php esc_html_e( 'Cập nhật', 'lasan-static-apps' ); ?></dt><dd><?php echo isset( $info['added'] ) ? esc_html( wp_date( 'd/m/Y', (int) $info['added'] ) ) : '—'; ?></dd></div>
+				<div><dt><?php esc_html_e( 'Dung lượng', 'lasan-static-apps' ); ?></dt><dd><?php echo isset( $info['bytes'] ) ? esc_html( size_format( (int) $info['bytes'] ) ) : '—'; ?></dd></div>
+				<div><dt><?php esc_html_e( 'Trang', 'lasan-static-apps' ); ?></dt><dd><?php echo (int) count( $used ); ?></dd></div>
+			</dl>
+
+			<div class="lsa-tool__actions">
+				<?php if ( $open ) : ?>
+					<a class="lsa-btn lsa-btn--ghost lsa-btn--sm" href="<?php echo esc_url( $open ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Mở', 'lasan-static-apps' ); ?> <span aria-hidden="true">↗</span></a>
+				<?php endif; ?>
+				<button type="button" class="lsa-btn lsa-btn--ghost lsa-btn--sm" data-lsa-update="<?php echo esc_attr( $slug ); ?>"><?php esc_html_e( 'Tải bản mới', 'lasan-static-apps' ); ?></button>
+				<?php if ( ! $used ) : ?>
+					<form method="post" action="<?php echo $action; // phpcs:ignore WordPress.Security.EscapeOutput ?>">
 						<input type="hidden" name="action" value="lsa_create_page">
 						<input type="hidden" name="slug" value="<?php echo esc_attr( $slug ); ?>">
 						<?php wp_nonce_field( 'lsa_create_page_' . $slug ); ?>
-						<button type="submit" class="button button-primary"><?php echo esc_html( sprintf( /* translators: %s: hub path */ __( 'Tạo trang công cụ trong %s', 'lasan-static-apps' ), '/' . self::hub_path() . '/' ) ); ?></button>
+						<button type="submit" class="lsa-btn lsa-btn--primary lsa-btn--sm">
+							<?php
+							/* translators: %s: hub path */
+							echo esc_html( sprintf( __( 'Đăng lên %s', 'lasan-static-apps' ), '/' . self::hub_path() . '/' ) );
+							?>
+						</button>
 					</form>
 				<?php endif; ?>
 			</div>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="lsa-rename" data-lsa-slug="<?php echo esc_attr( $slug ); ?>">
-				<input type="hidden" name="action" value="lsa_rename">
-				<input type="hidden" name="slug" value="<?php echo esc_attr( $slug ); ?>">
-				<?php wp_nonce_field( 'lsa_rename_' . $slug ); ?>
-				<label><span><?php esc_html_e( 'Tên', 'lasan-static-apps' ); ?></span>
-					<input type="text" name="title" value="<?php echo esc_attr( $app['title'] ); ?>" class="regular-text"></label>
-				<label><span><?php esc_html_e( 'Mã (slug)', 'lasan-static-apps' ); ?></span>
-					<input type="text" name="new_slug" value="<?php echo esc_attr( $slug ); ?>" class="code" pattern="[a-z0-9-]+" required></label>
-				<label class="lsa-desc"><span><?php esc_html_e( 'Mô tả ngắn (hiện trên thẻ công cụ và trong kết quả Google)', 'lasan-static-apps' ); ?></span>
-					<textarea name="desc" rows="2" maxlength="300"><?php echo esc_textarea( (string) ( $app['desc'] ?? '' ) ); ?></textarea></label>
-				<button type="submit" class="button"><?php esc_html_e( 'Lưu thay đổi', 'lasan-static-apps' ); ?></button>
-			</form>
-			<table class="widefat striped">
-				<thead><tr>
-					<th><?php esc_html_e( 'Phiên bản', 'lasan-static-apps' ); ?></th>
-					<th><?php esc_html_e( 'Ghi chú thay đổi', 'lasan-static-apps' ); ?></th>
-					<th><?php esc_html_e( 'Cài lúc', 'lasan-static-apps' ); ?></th>
-					<th><?php esc_html_e( 'Dung lượng', 'lasan-static-apps' ); ?></th>
-					<th><?php esc_html_e( 'Nguồn', 'lasan-static-apps' ); ?></th>
-					<th></th>
-				</tr></thead>
-				<tbody>
-				<?php foreach ( Store::versions( $slug ) as $version => $info ) : ?>
-					<?php
-					$version = (string) $version;
-					$current = ( $app['active'] ?? '' ) === $version;
-					?>
-					<tr>
-						<td class="<?php echo $current ? 'lsa-current' : ''; ?>">
-							<a href="<?php echo esc_url( Store::url( $slug, $version ) ); ?>" target="_blank" rel="noopener"><code><?php echo esc_html( $version ); ?></code></a>
-							<?php if ( $current ) : ?><span class="lsa-badge is-active"><?php esc_html_e( 'đang dùng', 'lasan-static-apps' ); ?></span><?php endif; ?>
-							<?php if ( $latest === $version && ! $current ) : ?><span class="lsa-badge"><?php esc_html_e( 'mới nhất', 'lasan-static-apps' ); ?></span><?php endif; ?>
-						</td>
-						<td class="lsa-notes">
-							<div class="lsa-notes-text"><?php echo '' !== (string) ( $info['notes'] ?? '' ) ? esc_html( (string) $info['notes'] ) : '<em>—</em>'; ?></div>
-							<details>
-								<summary><?php esc_html_e( 'Sửa', 'lasan-static-apps' ); ?></summary>
-								<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+
+			<details class="lsa-more">
+				<summary><?php esc_html_e( 'Sửa thông tin', 'lasan-static-apps' ); ?></summary>
+				<form method="post" action="<?php echo $action; // phpcs:ignore WordPress.Security.EscapeOutput ?>" class="lsa-rename" data-lsa-slug="<?php echo esc_attr( $slug ); ?>">
+					<input type="hidden" name="action" value="lsa_rename">
+					<input type="hidden" name="slug" value="<?php echo esc_attr( $slug ); ?>">
+					<?php wp_nonce_field( 'lsa_rename_' . $slug ); ?>
+					<div class="lsa-fields">
+						<label class="lsa-field lsa-field--wide"><span><?php esc_html_e( 'Tên', 'lasan-static-apps' ); ?></span>
+							<input type="text" name="title" value="<?php echo esc_attr( $app['title'] ); ?>"></label>
+						<label class="lsa-field lsa-field--wide"><span><?php esc_html_e( 'Mô tả ngắn', 'lasan-static-apps' ); ?></span>
+							<textarea name="desc" rows="2" maxlength="300"><?php echo esc_textarea( $desc ); ?></textarea></label>
+						<?php self::icon_picker( 'icon', $icon, $slug ); ?>
+						<label class="lsa-field"><span><?php esc_html_e( 'Mã (slug)', 'lasan-static-apps' ); ?></span>
+							<input type="text" name="new_slug" value="<?php echo esc_attr( $slug ); ?>" class="code" pattern="[a-z0-9\-]+" required></label>
+					</div>
+					<div class="lsa-row">
+						<button type="submit" class="lsa-btn lsa-btn--primary lsa-btn--sm"><?php esc_html_e( 'Lưu', 'lasan-static-apps' ); ?></button>
+						<?php if ( $tool ) : ?>
+							<a href="<?php echo esc_url( (string) get_edit_post_link( $tool ) ); ?>"><?php esc_html_e( 'Sửa trang công cụ', 'lasan-static-apps' ); ?></a>
+						<?php endif; ?>
+					</div>
+				</form>
+				<?php if ( $used ) : ?>
+					<p class="lsa-used"><?php esc_html_e( 'Trang dùng công cụ:', 'lasan-static-apps' ); ?>
+						<?php foreach ( $used as $i => $post ) : ?>
+							<?php echo $i ? ' · ' : ' '; ?><a href="<?php echo esc_url( (string) get_edit_post_link( $post ) ); ?>"><?php echo esc_html( get_the_title( $post ) ); ?></a><?php
+							if ( 'publish' !== get_post_status( $post ) ) :
+								?> <span class="lsa-badge"><?php echo esc_html( (string) get_post_status_object( (string) get_post_status( $post ) )->label ); ?></span><?php
+							endif;
+							?>
+						<?php endforeach; ?>
+					</p>
+				<?php endif; ?>
+				<?php
+				$confirm = $used
+					/* translators: %d: number of pages */
+					? sprintf( __( 'Công cụ này đang được %d trang dùng; các trang đó sẽ không còn hiển thị công cụ. Xoá công cụ và mọi phiên bản?', 'lasan-static-apps' ), count( $used ) )
+					: __( 'Xoá công cụ và mọi phiên bản?', 'lasan-static-apps' );
+				self::action_button( 'delete_app', $slug, '', __( 'Xoá công cụ', 'lasan-static-apps' ), $confirm, 'lsa-link-delete' );
+				?>
+			</details>
+
+			<details class="lsa-more">
+				<summary><?php esc_html_e( 'Phiên bản', 'lasan-static-apps' ); ?> <span><?php echo (int) count( $versions ); ?></span></summary>
+				<ol class="lsa-versions">
+					<?php foreach ( $versions as $version => $v ) : ?>
+						<?php
+						$version = (string) $version;
+						$current = $active === $version;
+						?>
+						<li class="<?php echo $current ? 'is-current' : ''; ?>">
+							<div class="lsa-versions__head">
+								<a href="<?php echo esc_url( Store::url( $slug, $version ) ); ?>" target="_blank" rel="noopener"><code><?php echo esc_html( $version ); ?></code></a>
+								<?php if ( $current ) : ?><span class="lsa-badge is-active"><?php esc_html_e( 'đang dùng', 'lasan-static-apps' ); ?></span><?php endif; ?>
+								<span class="lsa-versions__info"><?php echo esc_html( wp_date( 'd/m/Y H:i', (int) $v['added'] ) . ' · ' . size_format( (int) $v['bytes'] ) . ' · ' . (int) $v['files'] . ' file' ); ?></span>
+								<?php if ( ! $current ) : ?>
+									<span class="lsa-versions__act">
+										<?php self::action_button( 'activate', $slug, $version, __( 'Dùng bản này', 'lasan-static-apps' ) ); ?>
+										<?php self::action_button( 'delete_version', $slug, $version, __( 'Xoá', 'lasan-static-apps' ), __( 'Xoá phiên bản này?', 'lasan-static-apps' ), 'lsa-link-delete' ); ?>
+									</span>
+								<?php endif; ?>
+							</div>
+							<details class="lsa-notes">
+								<summary><?php echo '' !== (string) ( $v['notes'] ?? '' ) ? esc_html( (string) $v['notes'] ) : '<em>' . esc_html__( 'Thêm ghi chú…', 'lasan-static-apps' ) . '</em>'; ?></summary>
+								<form method="post" action="<?php echo $action; // phpcs:ignore WordPress.Security.EscapeOutput ?>">
 									<input type="hidden" name="action" value="lsa_notes">
 									<input type="hidden" name="slug" value="<?php echo esc_attr( $slug ); ?>">
 									<input type="hidden" name="version" value="<?php echo esc_attr( $version ); ?>">
 									<?php wp_nonce_field( 'lsa_notes_' . $slug . '_' . $version ); ?>
-									<textarea name="notes" rows="3"><?php echo esc_textarea( (string) ( $info['notes'] ?? '' ) ); ?></textarea>
-									<button type="submit" class="button button-small"><?php esc_html_e( 'Lưu ghi chú', 'lasan-static-apps' ); ?></button>
+									<textarea name="notes" rows="3"><?php echo esc_textarea( (string) ( $v['notes'] ?? '' ) ); ?></textarea>
+									<button type="submit" class="lsa-btn lsa-btn--ghost lsa-btn--sm"><?php esc_html_e( 'Lưu ghi chú', 'lasan-static-apps' ); ?></button>
 								</form>
 							</details>
-						</td>
-						<td><?php echo esc_html( wp_date( 'd/m/Y H:i', (int) $info['added'] ) ); ?></td>
-						<td><?php echo esc_html( size_format( (int) $info['bytes'] ) . ' · ' . (int) $info['files'] . ' file' ); ?></td>
-						<td><?php echo esc_html( (string) $info['source'] ); ?></td>
-						<td>
-							<?php if ( ! $current ) : ?>
-								<?php self::action_button( 'activate', $slug, $version, __( 'Dùng bản này', 'lasan-static-apps' ) ); ?>
-								<?php self::action_button( 'delete_version', $slug, $version, __( 'Xoá', 'lasan-static-apps' ), __( 'Xoá phiên bản này?', 'lasan-static-apps' ) ); ?>
-							<?php endif; ?>
-						</td>
-					</tr>
-				<?php endforeach; ?>
-				</tbody>
-			</table>
-			<p>
-				<?php
-				$confirm = $used
-					/* translators: %d: number of pages */
-					? sprintf( __( 'App này đang được %d trang dùng; các trang đó sẽ không còn hiển thị công cụ. Xoá app và mọi phiên bản?', 'lasan-static-apps' ), count( $used ) )
-					: __( 'Xoá app và mọi phiên bản?', 'lasan-static-apps' );
-				self::action_button( 'delete_app', $slug, '', __( 'Xoá app', 'lasan-static-apps' ), $confirm, 'link-delete' );
-				?>
-			</p>
-		</div>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+			</details>
+		</article>
 		<?php
 	}
 
-	private static function action_button( string $action, string $slug, string $version, string $label, string $confirm = '', string $class = 'small' ): void {
+	private static function action_button( string $action, string $slug, string $version, string $label, string $confirm = '', string $class = 'lsa-btn lsa-btn--ghost lsa-btn--sm' ): void {
 		?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="lsa-inline"<?php echo $confirm ? ' data-lsa-confirm="' . esc_attr( $confirm ) . '"' : ''; ?>>
 			<input type="hidden" name="action" value="lsa_<?php echo esc_attr( $action ); ?>">
 			<input type="hidden" name="slug" value="<?php echo esc_attr( $slug ); ?>">
 			<input type="hidden" name="version" value="<?php echo esc_attr( $version ); ?>">
 			<?php wp_nonce_field( 'lsa_' . $action . '_' . $slug . '_' . $version ); ?>
-			<button type="submit" class="button button-<?php echo esc_attr( $class ); ?>"><?php echo esc_html( $label ); ?></button>
+			<button type="submit" class="<?php echo esc_attr( $class ); ?>"><?php echo esc_html( $label ); ?></button>
 		</form>
 		<?php
 	}
@@ -366,18 +449,29 @@ final class Admin {
 		if ( 'zip' !== strtolower( pathinfo( (string) $file['name'], PATHINFO_EXTENSION ) ) ) {
 			self::back( 'error', __( 'Chỉ nhận file .zip.', 'lasan-static-apps' ) );
 		}
-		$target = Store::sanitize_slug( sanitize_text_field( wp_unslash( $_POST['lsa_target'] ?? '' ) ) );
-		$title  = sanitize_text_field( wp_unslash( $_POST['lsa_title'] ?? '' ) );
-		$slug   = '' !== $target ? $target : Store::sanitize_slug( sanitize_text_field( wp_unslash( $_POST['lsa_slug'] ?? '' ) ) ?: $title );
-		if ( '' === $target && Store::get( $slug ) ) {
+		$update = 'update' === sanitize_key( wp_unslash( $_POST['lsa_mode'] ?? '' ) );
+		$target = $update ? Store::sanitize_slug( sanitize_text_field( wp_unslash( $_POST['lsa_target'] ?? '' ) ) ) : '';
+		if ( $update && ( '' === $target || ! Store::get( $target ) ) ) {
+			self::back( 'error', __( 'Chọn công cụ cần tải bản mới.', 'lasan-static-apps' ) );
+		}
+		$title = sanitize_text_field( wp_unslash( $_POST['lsa_title'] ?? '' ) );
+		if ( ! $update && '' === $title ) {
+			self::back( 'error', __( 'Đặt tên cho công cụ mới.', 'lasan-static-apps' ) );
+		}
+		$slug = $update ? $target : Store::sanitize_slug( sanitize_text_field( wp_unslash( $_POST['lsa_slug'] ?? '' ) ) ?: $title );
+		if ( ! $update && Store::get( $slug ) ) {
 			/* translators: %s: app slug */
-			self::back( 'error', sprintf( __( 'Mã "%s" đã có app khác dùng. Chọn app đó trong ô “Cho app” để tải phiên bản mới, hoặc đặt mã khác.', 'lasan-static-apps' ), $slug ) );
+			self::back( 'error', sprintf( __( 'Đường dẫn "%s" đã có công cụ khác dùng. Chọn "Bản mới cho công cụ có sẵn", hoặc đặt đường dẫn khác.', 'lasan-static-apps' ), $slug ) );
+		}
+		if ( ! $update && get_page_by_path( self::hub_path() . '/' . $slug ) ) {
+			/* translators: %s: page path */
+			self::back( 'error', sprintf( __( 'Đã có trang /%s/. Đặt đường dẫn khác cho công cụ.', 'lasan-static-apps' ), self::hub_path() . '/' . $slug ) );
 		}
 		$activate = ! empty( $_POST['lsa_activate'] );
 		$result   = Store::install_zip(
 			(string) $file['tmp_name'],
 			$slug,
-			$title,
+			$update ? '' : $title,
 			array(
 				'version'  => sanitize_text_field( wp_unslash( $_POST['lsa_version'] ?? '' ) ),
 				'notes'    => sanitize_textarea_field( wp_unslash( $_POST['lsa_notes'] ?? '' ) ),
@@ -387,11 +481,26 @@ final class Admin {
 		if ( is_wp_error( $result ) ) {
 			self::back( 'error', $result->get_error_message() );
 		}
-		$activate || Store::active( $slug ) === $result
-			/* translators: 1: app slug, 2: version */
-			? self::back( 'success', sprintf( __( 'Đã cài %1$s phiên bản %2$s và đang dùng bản này.', 'lasan-static-apps' ), $slug, $result ) )
-			/* translators: 1: app slug, 2: version */
-			: self::back( 'success', sprintf( __( 'Đã cài %1$s phiên bản %2$s (chưa dùng). Mở link phiên bản để xem thử, rồi bấm “Dùng bản này”.', 'lasan-static-apps' ), $slug, $result ) );
+		$name = (string) ( Store::get( $slug )['title'] ?? $slug );
+		if ( $update ) {
+			Store::active( $slug ) === $result
+				/* translators: 1: tool name, 2: version */
+				? self::back( 'success', sprintf( __( '%1$s đã lên phiên bản %2$s.', 'lasan-static-apps' ), $name, $result ) )
+				/* translators: 1: tool name, 2: version */
+				: self::back( 'success', sprintf( __( 'Đã cài %1$s %2$s nhưng chưa dùng. Mở bản đó trong "Phiên bản" để xem thử, rồi bấm "Dùng bản này".', 'lasan-static-apps' ), $name, $result ) );
+		}
+		Store::set_desc( $slug, sanitize_textarea_field( wp_unslash( $_POST['lsa_desc'] ?? '' ) ) );
+		Store::set_icon( $slug, sanitize_key( wp_unslash( $_POST['lsa_icon'] ?? 'compass' ) ) );
+		if ( empty( $_POST['lsa_publish'] ) ) {
+			/* translators: 1: tool name, 2: version */
+			self::back( 'success', sprintf( __( 'Đã cài %1$s (%2$s). Bấm "Đăng lên" trên thẻ khi muốn công cụ hiện trên web.', 'lasan-static-apps' ), $name, $result ) );
+		}
+		$page = self::create_page( $slug );
+		if ( is_wp_error( $page ) ) {
+			/* translators: 1: tool name, 2: error */
+			self::back( 'error', sprintf( __( 'Đã cài %1$s nhưng chưa tạo được trang: %2$s', 'lasan-static-apps' ), $name, $page->get_error_message() ) );
+		}
+		self::back( ...self::page_message( $page ) );
 	}
 
 	public static function handle_activate(): void {
@@ -412,8 +521,8 @@ final class Admin {
 	public static function handle_delete_app(): void {
 		[ $slug ] = self::target( 'delete_app' );
 		Store::delete_app( $slug )
-			? self::back( 'success', __( 'Đã xoá app.', 'lasan-static-apps' ) )
-			: self::back( 'error', __( 'Không xoá được app.', 'lasan-static-apps' ) );
+			? self::back( 'success', __( 'Đã xoá công cụ.', 'lasan-static-apps' ) )
+			: self::back( 'error', __( 'Không xoá được công cụ.', 'lasan-static-apps' ) );
 	}
 
 	public static function handle_rename(): void {
@@ -421,9 +530,13 @@ final class Admin {
 		self::guard( 'lsa_rename_' . $slug );
 		Store::rename( $slug, sanitize_text_field( wp_unslash( $_POST['title'] ?? '' ) ) );
 		Store::set_desc( $slug, sanitize_textarea_field( wp_unslash( $_POST['desc'] ?? '' ) ) );
+		if ( isset( $_POST['icon'] ) ) {
+			Store::set_icon( $slug, sanitize_key( wp_unslash( $_POST['icon'] ) ) );
+		}
+		self::sync_pages( $slug );
 		$new = Store::sanitize_slug( sanitize_text_field( wp_unslash( $_POST['new_slug'] ?? '' ) ) );
 		if ( '' === $new || $new === $slug ) {
-			self::back( 'success', __( 'Đã lưu tên.', 'lasan-static-apps' ) );
+			self::back( 'success', __( 'Đã lưu.', 'lasan-static-apps' ) );
 		}
 		$r = Store::change_slug( $slug, $new );
 		is_wp_error( $r )
@@ -437,22 +550,29 @@ final class Admin {
 		return trim( (string) apply_filters( 'lasan_static_apps_hub_path', 'cong-cu' ), '/' );
 	}
 
+	public static function handle_create_page(): void {
+		$slug = Store::sanitize_slug( sanitize_text_field( wp_unslash( $_POST['slug'] ?? '' ) ) );
+		self::guard( 'lsa_create_page_' . $slug );
+		$page = self::create_page( $slug );
+		is_wp_error( $page ) ? self::back( 'error', $page->get_error_message() ) : self::back( ...self::page_message( $page ) );
+	}
+
 	/**
 	 * A page for the app under the tools hub, using the full-screen app
 	 * template, so the tool has an address and shows in the hub's list. An
 	 * app the scan flagged as needing a server starts as a draft.
+	 *
+	 * @return int|\WP_Error Page ID.
 	 */
-	public static function handle_create_page(): void {
-		$slug = Store::sanitize_slug( sanitize_text_field( wp_unslash( $_POST['slug'] ?? '' ) ) );
-		self::guard( 'lsa_create_page_' . $slug );
+	private static function create_page( string $slug ) {
 		$app = Store::get( $slug );
 		if ( ! $app ) {
-			self::back( 'error', __( 'Không thấy app.', 'lasan-static-apps' ) );
+			return new \WP_Error( 'no_app', __( 'Không thấy công cụ.', 'lasan-static-apps' ) );
 		}
 		$hub = get_page_by_path( self::hub_path() );
 		if ( ! $hub ) {
 			/* translators: %s: hub path */
-			self::back( 'error', sprintf( __( 'Không thấy trang /%s/ để đặt trang công cụ vào.', 'lasan-static-apps' ), self::hub_path() ) );
+			return new \WP_Error( 'no_hub', sprintf( __( 'Không thấy trang /%s/ để đặt trang công cụ vào.', 'lasan-static-apps' ), self::hub_path() ) );
 		}
 		$warnings = (array) ( $app['versions'][ $app['active'] ?? '' ]['warnings'] ?? array() );
 		$title    = (string) $app['title'];
@@ -482,20 +602,59 @@ final class Admin {
 			true
 		);
 		if ( is_wp_error( $id ) ) {
-			self::back( 'error', $id->get_error_message() );
+			return $id;
 		}
 		if ( function_exists( 'pll_set_post_language' ) && function_exists( 'pll_get_post_language' ) ) {
 			pll_set_post_language( $id, (string) ( pll_get_post_language( (int) $hub->ID ) ?: pll_default_language() ) );
 		}
-		if ( '' !== $desc ) {
+		update_post_meta( $id, self::MADE_META, $slug );
+		self::sync_pages( $slug );
+		do_action( 'cache_enabler_clear_complete_cache' );
+		return (int) $id;
+	}
+
+	/** @return array{0:string,1:string} */
+	private static function page_message( int $id ): array {
+		return 'publish' === get_post_status( $id )
+			/* translators: %s: page URL */
+			? array( 'success', sprintf( __( 'Xong. Công cụ đã có trang %s và hiện trong danh sách công cụ.', 'lasan-static-apps' ), get_permalink( $id ) ) )
+			/* translators: %s: page URL */
+			: array( 'error', sprintf( __( 'Đã tạo trang ở dạng NHÁP (%s) vì công cụ cần máy chủ riêng, đăng lên bây giờ khách sẽ gặp lỗi. Xem cảnh báo trên thẻ công cụ.', 'lasan-static-apps' ), get_permalink( $id ) ) );
+	}
+
+	/**
+	 * Pages made here follow the app's description and icon (their hub card
+	 * and Google snippet). Hand-written pages are left alone.
+	 */
+	private static function sync_pages( string $slug ): void {
+		$app = Store::get( $slug );
+		if ( ! $app ) {
+			return;
+		}
+		$desc = (string) ( $app['desc'] ?? '' );
+		$icon = (string) ( $app['icon'] ?? '' );
+		foreach ( self::pages_using( $slug ) as $id ) {
+			if ( ! get_post_meta( $id, self::MADE_META, true ) ) {
+				continue;
+			}
+			if ( '' !== $icon ) {
+				update_post_meta( $id, self::ICON_META, $icon );
+			}
+			if ( '' === $desc ) {
+				continue;
+			}
+			if ( get_post_field( 'post_excerpt', $id ) !== $desc ) {
+				wp_update_post( array( 'ID' => $id, 'post_excerpt' => $desc ) );
+			}
 			update_post_meta( $id, '_seopress_titles_desc', $desc );
 			update_post_meta( $id, '_lasan_meta_description', $desc );
 		}
-		$warnings
-			/* translators: %s: page URL */
-			? self::back( 'error', sprintf( __( 'Đã tạo trang ở dạng NHÁP (%s) vì app cần máy chủ riêng, đăng lên bây giờ khách sẽ gặp lỗi. Xem cảnh báo trên thẻ app.', 'lasan-static-apps' ), get_permalink( $id ) ) )
-			/* translators: %s: page URL */
-			: self::back( 'success', sprintf( __( 'Đã tạo trang %s; công cụ đã hiện trong danh sách ở trang công cụ.', 'lasan-static-apps' ), get_permalink( $id ) ) );
+	}
+
+	/** The app's own page under the hub, if there is one. */
+	private static function tool_page( string $slug ): int {
+		$page = get_page_by_path( self::hub_path() . '/' . $slug );
+		return $page && 'page-app.php' === get_page_template_slug( $page ) ? (int) $page->ID : 0;
 	}
 
 	public static function handle_notes(): void {
@@ -549,7 +708,12 @@ final class Admin {
 	/** @return never */
 	private static function back( string $type, string $message ): void {
 		set_transient( 'lsa_notice_' . get_current_user_id(), array( $type, $message ), 60 );
-		wp_safe_redirect( admin_url( 'admin.php?page=' . self::SLUG ) );
+		$url = admin_url( 'admin.php?page=' . self::SLUG );
+		if ( ! empty( $_POST['lsa_xhr'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- checked by the handler before it gets here
+			// The upload screen's script: it goes to the screen itself, so the notice is shown once.
+			wp_send_json( array( 'url' => $url ) );
+		}
+		wp_safe_redirect( $url );
 		exit;
 	}
 
@@ -560,7 +724,7 @@ final class Admin {
 			return;
 		}
 		delete_transient( $key );
-		printf( '<div class="notice notice-%s is-dismissible"><p>%s</p></div>', esc_attr( 'success' === $notice[0] ? 'success' : 'error' ), esc_html( (string) $notice[1] ) );
+		printf( '<div class="notice notice-%s is-dismissible lsa-notice"><p>%s</p></div>', esc_attr( 'success' === $notice[0] ? 'success' : 'error' ), make_clickable( esc_html( (string) $notice[1] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 
 	/** Pages whose content embeds this app (an App Embed block with it selected). */

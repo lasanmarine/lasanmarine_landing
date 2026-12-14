@@ -4,7 +4,7 @@
  * Embed block and the full-screen app template.
  *
  * The apps and their versions live in the Lasan Static Apps plugin (builds in
- * wp-content/plugins/lasan-static-apps/apps/, or uploaded in Admin → App tĩnh).
+ * wp-content/plugins/lasan-static-apps/apps/, or uploaded in Admin → Công cụ web).
  * Without the plugin the tool pages show no app.
  *
  * @package Starter_Flexible
@@ -36,7 +36,7 @@ add_filter(
 /**
  * Cards for a tools hub: the page's child pages that run an app (template
  * "Ứng dụng toàn màn hình") and are not in the hand-written list yet. A tool
- * page made for an uploaded app (Admin → App tĩnh → "Tạo trang công cụ")
+ * page made for an uploaded app (Admin → Công cụ web, "Đăng lên /cong-cu/")
  * shows in /cong-cu/ without editing the hub.
  *
  * @param array<int, array<string, mixed>> $items Cards already on the page (with 'url').
@@ -73,7 +73,7 @@ function starter_flexible_app_page_cards( array $items ): array {
 		}
 		$cards[] = array(
 			'index'    => sprintf( '%02d', ++$n ),
-			'icon'     => 'compass',
+			'icon'     => (string) get_post_meta( $page->ID, '_lasan_tool_icon', true ) ?: 'compass',
 			'name'     => get_the_title( $page ),
 			'desc'     => (string) $page->post_excerpt,
 			'url'      => $url,
@@ -84,3 +84,18 @@ function starter_flexible_app_page_cards( array $items ): array {
 	}
 	return $cards;
 }
+
+/**
+ * The icons a tool card can take, for the picker in Admin → Công cụ web
+ * (Lasan Static Apps). Only ones that read as a tool.
+ */
+add_filter(
+	'lasan_static_apps_icons',
+	static function (): array {
+		$out = array();
+		foreach ( array( 'compass', 'calculator', 'gauge', 'ship', 'waves', 'ruler', 'wrench', 'scan', 'search', 'book', 'file', 'clock' ) as $name ) {
+			$out[ $name ] = starter_flexible_icon( $name, 22 );
+		}
+		return $out;
+	}
+);

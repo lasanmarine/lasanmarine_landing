@@ -547,6 +547,15 @@ final class Store {
 		}
 	}
 
+	/** Icon key for the app's card in the tools hub (from the theme's icon set). */
+	public static function set_icon( string $slug, string $icon ): void {
+		$apps = self::all();
+		if ( isset( $apps[ $slug ] ) ) {
+			$apps[ $slug ]['icon'] = sanitize_key( $icon );
+			self::save( $apps );
+		}
+	}
+
 	/**
 	 * Change an app's slug: move its files, fix the paths written into every
 	 * version, point the pages that embed it at the new slug, and keep the old
