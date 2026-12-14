@@ -49,11 +49,12 @@ không phục vụ nhầm bản cũ.
 ## Hai cách phát hành bản mới
 
 1. **Trong admin:** Admin → Công cụ web.
-   - **Công cụ mới:** kéo file `.zip` vào, đặt tên, viết mô tả ngắn, chọn
+   - **Công cụ mới:** bấm "Thêm công cụ" (hoặc thả file `.zip` vào màn
+     hình), đặt tên, viết mô tả ngắn, chọn
      biểu tượng, bấm Tải lên. Trang công cụ được tạo luôn ở
      `/cong-cu/<slug>/` và hiện trong danh sách công cụ (bỏ chọn "Đăng lên"
      nếu chưa muốn).
-   - **Bản mới:** bấm "Tải bản mới" trên thẻ công cụ (hoặc chọn "Bản mới cho
+   - **Bản mới:** bấm "Tải bản mới" trên dòng công cụ (hoặc chọn "Bản mới cho
      công cụ có sẵn"), chọn file. Số phiên bản và ghi chú nằm trong "Phiên
      bản và ghi chú"; để trống thì tự tăng.
 2. **Theo code:** thay bản build trong `apps/<slug>/` và tăng `version` trong
@@ -65,7 +66,7 @@ không phục vụ nhầm bản cũ.
      lại bản cũ, lần đồng bộ sau không ghi đè lựa chọn đó. Nút "Cài lại các
      bản chưa có" cho phép cài lại.
 
-**Đổi tên, mô tả, biểu tượng và mã (slug):** "Sửa thông tin" trên thẻ.
+**Đổi tên, mô tả, biểu tượng và mã (slug):** bấm vào công cụ, tab "Thông tin".
 - Trang công cụ do plugin tạo đi theo mô tả và biểu tượng của app (thẻ ở
   /cong-cu/, mô tả cho Google). Trang viết tay không bị ghi đè.
 - Biểu tượng lấy từ theme qua filter `lasan_static_apps_icons`.
@@ -85,7 +86,7 @@ không phục vụ nhầm bản cũ.
 App viết cho gốc tên miền (React Router, Vue Router… với `/login`,
 `/student`) nằm ở thư mục phiên bản chứ không ở gốc, nên mở ra bị trống,
 và `location.href = "/login"` đưa ra trang 404 của site. Không cần build
-lại: bật **"App có đường dẫn riêng"** trong "Sửa thông tin" (tự bật khi
+lại: bật **"App có đường dẫn riêng"** trong tab "Nâng cao" của công cụ (tự bật khi
 plugin thấy app chuyển trang tới đường dẫn cố định).
 
 - Plugin ghi vào `index.html` của mọi phiên bản một `<base>` và đoạn script
@@ -142,6 +143,15 @@ trong bản build.
 không hiện app.
 
 ## Lịch sử
+
+- **1.5.0:** màn hình quản trị làm lại:
+  - một danh sách công cụ có tìm kiếm, lọc theo trạng thái và dải số liệu;
+  - bấm vào công cụ mở ngăn chi tiết với các tab Thông tin / Phiên bản /
+    Nâng cao (đường dẫn riêng, máy chủ API, xoá);
+  - tải lên trong hộp thoại, mở bằng "Thêm công cụ", "Tải bản mới" hoặc thả
+    file zip vào bất cứ đâu trên màn hình;
+  - sau mỗi thao tác, ngăn chi tiết vừa dùng được mở lại;
+  - màn hình không hiện thông báo của plugin khác.
 
 - **1.4.0:**
   - App có đường dẫn riêng (`/login`…) chạy được trong website: tự bật khi
