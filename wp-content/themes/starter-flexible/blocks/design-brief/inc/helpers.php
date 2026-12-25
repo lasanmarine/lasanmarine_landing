@@ -77,7 +77,6 @@ final class Starter_Flexible_Block_Design_Brief extends Starter_Flexible_Abstrac
 				'code' => sprintf( 'VL-%03d', $i + 1 ),
 				'name' => (string) $material['name'],
 				'note' => (string) $material['note'],
-				'k3'   => (float) $material['k3'],
 			);
 		}
 
@@ -134,7 +133,6 @@ final class Starter_Flexible_Block_Design_Brief extends Starter_Flexible_Abstrac
 			static fn( array $m ): array => array(
 				'value' => $m['code'],
 				'label' => $m['code'] . ' · ' . $m['name'],
-				'data'  => array( 'k3' => $m['k3'] ),
 			),
 			$data['materials']
 		);

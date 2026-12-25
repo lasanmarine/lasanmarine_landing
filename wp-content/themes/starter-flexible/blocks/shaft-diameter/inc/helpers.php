@@ -1,8 +1,8 @@
 <?php
 /**
- * Shaft Diameter — indicative minimum propeller shaft diameter, per the common
- * class formula. Rendered by the Svelte island in assets/island.svelte; this
- * builds its props.
+ * Shaft Diameter — indicative minimum propeller shaft diameter, by power, speed
+ * and vessel length (formula in fe/src/lib/shaft.js). Rendered by the Svelte
+ * island in assets/island.svelte; this builds its props.
  *
  * @package Starter_Flexible
  */
@@ -22,16 +22,6 @@ final class Starter_Flexible_Block_Shaft_Diameter extends Starter_Flexible_Abstr
 	}
 
 	protected function prepare( array $data ): array {
-		$materials = array();
-		foreach ( starter_flexible_shaft_materials() as $material ) {
-			$materials[] = array(
-				'name'    => (string) $material['name'],
-				'note'    => trim( (string) $material['note'] ),
-				'k3'      => (float) $material['k3'],
-				'k3Label' => rtrim( rtrim( number_format( (float) $material['k3'], 3, '.', '' ), '0' ), '.' ),
-			);
-		}
-
 		// `factor` normalises each choice back to the formula's own units — kW
 		// for the power input, rpm for the speed input.
 		$rpm_units = array(
@@ -39,8 +29,7 @@ final class Starter_Flexible_Block_Shaft_Diameter extends Starter_Flexible_Abstr
 			array( 'id' => 'rps', 'label' => 'rps', 'factor' => 60.0, 'is_default' => false ),
 		);
 
-		$data['should_render'] = ! empty( $materials );
-		$data['props']         = array(
+		$data['props'] = array(
 			'moduleClass' => '',
 			'ids'         => array(
 				'power' => wp_unique_id( 'shaft-power-' ),
@@ -63,10 +52,11 @@ final class Starter_Flexible_Block_Shaft_Diameter extends Starter_Flexible_Abstr
 					'units'     => $rpm_units,
 				),
 			),
-			'materials'   => $materials,
 			'labels'      => array(
 				'ratio'    => __( 'Tỉ số truyền', 'starter-flexible' ),
-				'material' => __( 'Hệ số K3, chọn', 'starter-flexible' ),
+				'length'   => __( 'Chiều dài tàu', 'starter-flexible' ),
+				'over15'   => 'L > 15 m',
+				'upTo15'   => 'L ≤ 15 m',
 				'propRpm'  => __( 'Vòng quay chân vịt', 'starter-flexible' ),
 				'result'   => __( 'Đường kính trục tối thiểu', 'starter-flexible' ),
 				'results'  => __( 'Kết quả tính toán', 'starter-flexible' ),

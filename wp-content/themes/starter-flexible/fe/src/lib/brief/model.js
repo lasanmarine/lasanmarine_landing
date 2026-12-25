@@ -5,27 +5,32 @@
 // Field names in the brief's JSON are the base name for global fields and
 // `engine{n}__{base}` for engine ones, numbered by position — the same keys
 // the old DOM-based script produced, so earlier drafts still restore.
-import { propellerRpm, shaftDiameter } from '../shaft';
+import { k3ForLength, propellerRpm, shaftDiameter } from '../shaft';
 import { round } from '../format';
 
 export const newScope = () => ({ values: {}, codes: {}, picked: {} });
 
 export const engineName = (index, base) => `engine${index + 1}__${base}`;
 
-/** Fields computed from others; read-only on the form. */
-export function computed(scope, base) {
+/**
+ * Fields computed from others; read-only on the form. An engine's k3 follows
+ * the vessel's length, which is in the global scope.
+ */
+export function computed(scope, base, global) {
 	const v = scope.values;
+	const k3 = k3ForLength(Number(global?.values.lmax));
+	if (base === 'k3') return k3 ? String(k3) : '';
 	const n = propellerRpm(Number(v.engine_rpm), Number(v.gear_ratio));
-	if (base === 'prop_rpm') return n ? String(round(n, 1)) : '';
+	if (base === 'prop_rpm') return n ? String(round(n, 2)) : '';
 	if (base === 'shaft_dmin') {
-		const d = n ? shaftDiameter(Number(v.engine_kw), n, Number(v.k3)) : null;
-		return d ? String(Math.round(d)) : '';
+		const d = n ? shaftDiameter(Number(v.engine_kw), n, k3) : null;
+		return d ? String(d) : '';
 	}
 	return undefined;
 }
 
-export function valueOf(scope, base) {
-	const c = computed(scope, base);
+export function valueOf(scope, base, global) {
+	const c = computed(scope, base, global);
 	return c !== undefined ? c : String(scope.values[base] ?? '');
 }
 
@@ -83,7 +88,7 @@ export function walk(schema, global, engines, visit) {
 export function collect(schema, global, engines, { now = new Date(), url = '' } = {}) {
 	const out = { fields: {}, labels: {}, units: {}, texts: {}, codes: {} };
 	walk(schema, global, engines, ({ field, scope, name }) => {
-		const value = valueOf(scope, field.name).trim();
+		const value = valueOf(scope, field.name, global).trim();
 		if (!value) return;
 		out.fields[name] = value;
 		out.labels[name] = field.label || name;
@@ -103,7 +108,7 @@ export function restore(schema, draft) {
 
 	walk(schema, global, engines, ({ field, scope, name }) => {
 		const value = draft.fields[name];
-		if (value === undefined || computed(scope, field.name) !== undefined) return;
+		if (value === undefined || computed(scope, field.name, global) !== undefined) return;
 		scope.values[field.name] = String(value);
 		const code = draft.codes?.[name];
 		if (code) {
@@ -125,7 +130,7 @@ export function outline(schema, global, engines, engineLabel = 'Máy') {
 			.map((row) => ({
 				title: row.title || '',
 				rows: row.fields
-					.map((f) => ({ label: f.label || f.name, value: valueOf(scope, f.name).trim(), unit: f.unit || '' }))
+					.map((f) => ({ label: f.label || f.name, value: valueOf(scope, f.name, global).trim(), unit: f.unit || '' }))
 					.filter((r) => r.value !== ''),
 			}))
 			.filter((g) => g.rows.length);

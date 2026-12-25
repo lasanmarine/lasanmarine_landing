@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { propellerRpm, shaftDiameter } from '../src/lib/shaft';
+import { k3ForLength, propellerRpm, shaftDiameter } from '../src/lib/shaft';
 import { toNumber, round, plainNumber } from '../src/lib/format';
 import { slugify } from '../src/lib/slug';
 
@@ -10,9 +10,18 @@ describe('shaft', () => {
 		expect(propellerRpm(0, 2)).toBeNull();
 	});
 
-	it('d = k3 · ∛(P/n)', () => {
-		// The Shaft Diameter tool's defaults: 750 kW, 1800 rpm, ratio 1, k3 = 100.
-		expect(shaftDiameter(750, 1800, 100)).toBeCloseTo(100 * Math.cbrt(750 / 1800), 10);
+	it('k3 follows the vessel length', () => {
+		expect(k3ForLength(15.01)).toBe(98.8);
+		expect(k3ForLength(15)).toBe(100);
+		expect(k3ForLength(12)).toBe(100);
+		expect(k3ForLength(0)).toBeNull();
+		expect(k3ForLength(NaN)).toBeNull();
+	});
+
+	it('d = k3 · ∛(P/n), to 0.01 mm like the office workbook', () => {
+		const n = propellerRpm(2200, 2.4);
+		expect(shaftDiameter(163, n, k3ForLength(20))).toBe(55.56);
+		expect(shaftDiameter(163, n, k3ForLength(12))).toBe(56.23);
 		expect(shaftDiameter(750, 0, 100)).toBeNull();
 		expect(shaftDiameter(0, 600, 100)).toBeNull();
 	});

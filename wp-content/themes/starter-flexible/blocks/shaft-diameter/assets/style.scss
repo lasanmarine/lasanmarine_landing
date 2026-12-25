@@ -1,25 +1,11 @@
 /* Shaft Diameter reuses the Power Converter's shell (`.pc` / `.pc__*`, see
    blocks/power-converter/assets/style.scss). Only the K3 picker differs: its
-   options carry a note and the coefficient itself, so each pill is taller than
-   a plain unit pill and wraps as a block of its own. */
+   options carry the coefficient itself next to the vessel length. */
 .sd .pc__choice {
 	@apply items-center;
 	padding: 12px 20px 12px 16px;
 	gap: 12px;
 	border-radius: var(--r-lg);
-}
-.sd__choice-text {
-	@apply flex min-w-0 flex-col;
-	gap: 2px;
-}
-.sd__choice-text strong {
-	@apply font-display font-semibold;
-	font-size: 14.5px;
-}
-.sd__choice-text em {
-	@apply not-italic text-mute;
-	font-size: 12.5px;
-	transition: color 200ms var(--ease);
 }
 /* Tách bằng khoảng trắng và màu, không kẻ vạch — như mọi cặp nhãn/giá trị
    khác trên site. */
@@ -30,7 +16,6 @@
 	font-variant-numeric: tabular-nums;
 	transition: color 200ms var(--ease);
 }
-.sd .pc__choice:has(input:checked) .sd__choice-text em,
 .sd .pc__choice:has(input:checked) .sd__choice-k {
 	color: inherit;
 }

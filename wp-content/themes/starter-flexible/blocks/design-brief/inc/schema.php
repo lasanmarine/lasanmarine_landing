@@ -301,7 +301,13 @@ function starter_flexible_design_brief_schema( array $data ): array {
 				$row( array( array( 'name' => 'shaft_material', 'label' => 'Vật liệu trục chân vịt', 'type' => 'combo', 'options' => (array) $data['material_options'] ) ), 1, 'Vật liệu' ),
 				$row(
 					array(
-						array( 'name' => 'k3', 'label' => 'Hệ số K3', 'type' => 'number' ),
+						array(
+							'name'     => 'k3',
+							'label'    => 'Hệ số K3',
+							'type'     => 'number',
+							'readonly' => true,
+							'hint'     => 'Theo chiều dài Lmax ở phần Kích thước tàu: trên 15 m là 98,8; từ 15 m trở xuống là 100.',
+						),
 						array( 'name' => 'prop_rpm', 'label' => 'Số vòng quay chân vịt', 'type' => 'number', 'unit' => 'rpm', 'readonly' => true ),
 					),
 					2,

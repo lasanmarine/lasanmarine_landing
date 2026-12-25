@@ -140,13 +140,12 @@ function starter_flexible_register_site_settings_fields(): void {
 					'type'         => 'repeater',
 					'layout'       => 'table',
 					'button_label' => __( 'Add Material', 'starter-flexible' ),
-					'instructions' => __( 'Dữ liệu cho công cụ Tính đường kính trục (Shaft Diameter). Điền cả bản dịch tiếng Anh để hiển thị khi site chuyển sang EN.', 'starter-flexible' ),
+					'instructions' => __( 'Danh mục vật liệu trục trong Nhiệm vụ thư; không ảnh hưởng đến đường kính trục tính ra. Điền cả bản dịch tiếng Anh để hiển thị khi site chuyển sang EN.', 'starter-flexible' ),
 					'sub_fields'   => array(
 						array( 'key' => 'field_sfs_material_name', 'label' => __( 'Name (VI)', 'starter-flexible' ), 'name' => 'name', 'type' => 'text' ),
 						array( 'key' => 'field_sfs_material_name_en', 'label' => __( 'Name (EN)', 'starter-flexible' ), 'name' => 'name_en', 'type' => 'text' ),
 						array( 'key' => 'field_sfs_material_note', 'label' => __( 'Note (VI)', 'starter-flexible' ), 'name' => 'note', 'type' => 'text' ),
 						array( 'key' => 'field_sfs_material_note_en', 'label' => __( 'Note (EN)', 'starter-flexible' ), 'name' => 'note_en', 'type' => 'text' ),
-						array( 'key' => 'field_sfs_material_k3', 'label' => __( 'Hệ số k3', 'starter-flexible' ), 'name' => 'k3', 'type' => 'number', 'step' => 'any' ),
 					),
 				),
 			),
@@ -192,13 +191,12 @@ function starter_flexible_seed_site_settings_tool_data(): void {
 			update_field(
 				'shaft_materials',
 				array(
-					array( 'name' => 'Thép các bon và thép các bon măng gan', 'name_en' => 'Carbon steel and carbon-manganese steel', 'note' => '', 'note_en' => '', 'k3' => 119.7 ),
-					array( 'name' => 'Thép không rỉ 316', 'name_en' => 'Stainless steel 316', 'note' => '', 'note_en' => '', 'k3' => 98.8 ),
-					array( 'name' => 'Thép không rỉ 431', 'name_en' => 'Stainless steel 431', 'note' => '', 'note_en' => '', 'k3' => 89.3 ),
-					array( 'name' => 'Đồng măng gan', 'name_en' => 'Manganese bronze', 'note' => '', 'note_en' => '', 'k3' => 87.4 ),
-					array( 'name' => 'Đồng nhôm nikken / Hợp kim đồng nikken K400', 'name_en' => 'Nickel-aluminium bronze / Nickel copper alloy K400', 'note' => '', 'note_en' => '', 'k3' => 80.7 ),
-					array( 'name' => 'Hợp kim đồng nikken K500', 'name_en' => 'Nickel copper alloy K500', 'note' => '', 'note_en' => '', 'k3' => 67.5 ),
-					array( 'name' => 'L<15m', 'name_en' => 'L<15m', 'note' => '', 'note_en' => '', 'k3' => 100 ),
+					array( 'name' => 'Thép các bon và thép các bon măng gan', 'name_en' => 'Carbon steel and carbon-manganese steel', 'note' => '', 'note_en' => '' ),
+					array( 'name' => 'Thép không rỉ 316', 'name_en' => 'Stainless steel 316', 'note' => '', 'note_en' => '' ),
+					array( 'name' => 'Thép không rỉ 431', 'name_en' => 'Stainless steel 431', 'note' => '', 'note_en' => '' ),
+					array( 'name' => 'Đồng măng gan', 'name_en' => 'Manganese bronze', 'note' => '', 'note_en' => '' ),
+					array( 'name' => 'Đồng nhôm nikken / Hợp kim đồng nikken K400', 'name_en' => 'Nickel-aluminium bronze / Nickel copper alloy K400', 'note' => '', 'note_en' => '' ),
+					array( 'name' => 'Hợp kim đồng nikken K500', 'name_en' => 'Nickel copper alloy K500', 'note' => '', 'note_en' => '' ),
 				),
 				'option'
 			);
@@ -265,11 +263,11 @@ function starter_flexible_machines(): array {
 }
 
 /**
- * The Vật liệu trục chân vịt list from Site Settings → Tools, for the Shaft
- * Diameter tool. Picks the English name/note when Polylang is on the EN
+ * The Vật liệu trục chân vịt list from Site Settings → Tools, for the
+ * Design Brief. Picks the English name/note when Polylang is on the EN
  * locale, falling back to the Vietnamese text if no translation was entered.
  *
- * @return array<int, array{name: string, note: string, k3: float}>
+ * @return array<int, array{name: string, note: string}>
  */
 function starter_flexible_shaft_materials(): array {
 	$rows = (array) starter_flexible_setting( 'shaft_materials', array() );
@@ -278,14 +276,15 @@ function starter_flexible_shaft_materials(): array {
 	$materials = array();
 	foreach ( $rows as $row ) {
 		$name = $is_en && ! empty( $row['name_en'] ) ? (string) $row['name_en'] : (string) ( $row['name'] ?? '' );
-		if ( '' === trim( $name ) ) {
+		// Lists seeded before k3 followed the vessel's length carry an "L<15m"
+		// row, which is not a material.
+		if ( '' === trim( $name ) || 'L<15m' === str_replace( ' ', '', $name ) ) {
 			continue;
 		}
 		$note = $is_en && ! empty( $row['note_en'] ) ? (string) $row['note_en'] : (string) ( $row['note'] ?? '' );
 		$materials[] = array(
 			'name' => $name,
 			'note' => $note,
-			'k3'   => isset( $row['k3'] ) ? (float) $row['k3'] : 0.0,
 		);
 	}
 

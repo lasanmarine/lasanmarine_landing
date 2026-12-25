@@ -5,24 +5,28 @@
 	// same one the Design Brief uses.
 	import CopyButton from '$components/CopyButton.svelte';
 	import { settle } from '../../power-converter/assets/settle.js';
-	import { propellerRpm, shaftDiameter } from '$lib/shaft';
+	import { K3_OVER_15M, K3_UP_TO_15M, propellerRpm, shaftDiameter } from '$lib/shaft';
 	import { plainNumber, toNumber } from '$lib/format';
 
 	/**
 	 * @type {{
 	 *   moduleClass: string, ids: Record<string, string>,
 	 *   combos: {key: string, label: string, value: number, unitLabel: string, units: {label: string, factor: number, is_default: boolean}[]}[],
-	 *   materials: {name: string, note: string, k3: number, k3Label: string}[],
 	 *   labels: Record<string, string>, icons: Record<string, string>
 	 * }}
 	 */
-	let { moduleClass, ids, combos, materials, labels, icons } = $props();
+	let { moduleClass, ids, combos, labels, icons } = $props();
+
+	const lengths = $derived([
+		{ k3: K3_OVER_15M, label: labels.over15 },
+		{ k3: K3_UP_TO_15M, label: labels.upTo15 },
+	]);
 
 	const defaults = () => ({
 		values: Object.fromEntries(combos.map((c) => [c.key, c.value])),
 		factors: Object.fromEntries(combos.map((c) => [c.key, (c.units.find((u) => u.is_default) ?? c.units[0]).factor])),
 		ratio: 1,
-		k3: materials[0]?.k3 ?? 0,
+		k3: K3_OVER_15M,
 	});
 
 	let form = $state(defaults());
@@ -30,12 +34,12 @@
 	const power = $derived((toNumber(form.values.power) ?? NaN) * form.factors.power);
 	const engineRpm = $derived((toNumber(form.values.rpm) ?? NaN) * form.factors.rpm);
 	const n = $derived(propellerRpm(engineRpm, toNumber(form.ratio) ?? 0));
-	const d = $derived(n === null ? null : shaftDiameter(power, n, Number(form.k3)));
+	const d = $derived(n === null ? null : shaftDiameter(power, n, form.k3));
 	const valid = $derived(n !== null && d !== null);
 
 	const rows = $derived([
-		{ id: 'prop-rpm', label: labels.propRpm, text: valid ? `${n.toFixed(1)} rpm` : '—', plain: valid ? plainNumber(n, 1) : null },
-		{ id: 'result', label: labels.result, text: valid ? `${d.toFixed(1)} mm` : '—', plain: valid ? plainNumber(d, 1) : null },
+		{ id: 'prop-rpm', label: labels.propRpm, text: valid ? `${n.toFixed(2)} rpm` : '—', plain: valid ? plainNumber(n, 2) : null },
+		{ id: 'result', label: labels.result, text: valid ? `${d.toFixed(2)} mm` : '—', plain: valid ? plainNumber(d, 2) : null },
 	]);
 
 	function reset(e) {
@@ -87,16 +91,13 @@
 			<p class="pc__error" hidden={valid}>{labels.error}</p>
 
 			<fieldset class="pc__units">
-				<legend class="field__label">{labels.material}</legend>
+				<legend class="field__label">{labels.length}</legend>
 				<div class="pc__choices">
-					{#each materials as material, i (i)}
+					{#each lengths as length (length.k3)}
 						<label class="pc__choice">
-							<input type="radio" name="material" value={material.k3} bind:group={form.k3} />
-							<span class="sd__choice-text">
-								<strong>{material.name}</strong>
-								{#if material.note}<em>{material.note}</em>{/if}
-							</span>
-							<span class="sd__choice-k">k = {material.k3Label}</span>
+							<input type="radio" name="length" value={length.k3} bind:group={form.k3} />
+							<span>{length.label}</span>
+							<span class="sd__choice-k">K3 = {length.k3.toLocaleString(document.documentElement.lang || undefined)}</span>
 						</label>
 					{/each}
 				</div>

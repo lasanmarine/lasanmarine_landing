@@ -38,7 +38,7 @@
 					{
 						"index": "02",
 						"name": "Tính đường kính trục chân vịt",
-						"desc": "Tính đường kính trục tối thiểu tham khảo từ công suất máy, vòng quay, tỉ số truyền và hệ số vật liệu K3.",
+						"desc": "Tính đường kính trục tối thiểu tham khảo từ công suất máy, vòng quay, tỉ số truyền và chiều dài tàu.",
 						"link": {
 							"label": "Mở công cụ tính trục",
 							"page": "tool_shaft"

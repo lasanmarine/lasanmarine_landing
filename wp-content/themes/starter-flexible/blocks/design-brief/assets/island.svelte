@@ -80,14 +80,12 @@
 		scope.codes[field.name] = option.value || option.label;
 		scope.picked[field.name] = option.label;
 		// Picking a model brings its power and rpm with it; typing one does not,
-		// because a machine outside the catalogue has no figures to carry. A
-		// shaft material brings its k3.
+		// because a machine outside the catalogue has no figures to carry.
 		const data = option.data || {};
 		if (field.name === 'engine_model') {
 			if (data.kw) scope.values.engine_kw = String(data.kw);
 			if (data.rpm) scope.values.engine_rpm = String(data.rpm);
 		}
-		if (field.name === 'shaft_material' && data.k3) scope.values.k3 = String(data.k3);
 		changed(scope, field.name);
 	}
 
@@ -163,8 +161,8 @@
 
 {#snippet field(scope, f, name)}
 	{@const id = `db-${name}`}
-	{@const value = valueOf(scope, f.name)}
-	{@const isComputed = computed(scope, f.name) !== undefined}
+	{@const value = valueOf(scope, f.name, global)}
+	{@const isComputed = computed(scope, f.name, global) !== undefined}
 	<div
 		class="field db__field"
 		class:db__field--combo={f.type === 'combo'}

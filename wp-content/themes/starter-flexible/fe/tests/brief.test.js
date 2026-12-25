@@ -23,7 +23,7 @@ const schema = {
 		},
 		{
 			title: 'Thông tin chung',
-			rows: [row([{ name: 'design_code', label: 'Ký hiệu thiết kế' }, { name: 'request_no', label: 'Số đơn' }])],
+			rows: [row([{ name: 'lmax', label: 'Chiều dài Lmax', type: 'number', unit: 'm' }]), row([{ name: 'design_code', label: 'Ký hiệu thiết kế' }, { name: 'request_no', label: 'Số đơn' }])],
 		},
 		{ title: 'Máy', engines: true, rows: [] },
 	],
@@ -53,8 +53,9 @@ function filled() {
 	const global = newScope();
 	global.values.customer_name = 'Nguyễn Văn A';
 	global.values.request_no = '12';
+	global.values.lmax = '12';
 	const engine = newScope();
-	Object.assign(engine.values, { engine_kw: '750', engine_rpm: '1800', gear_ratio: '3', k3: '100' });
+	Object.assign(engine.values, { engine_kw: '750', engine_rpm: '1800', gear_ratio: '3' });
 	engine.codes.engine_kw = 'X';
 	const second = newScope();
 	second.values.engine_kw = '200';
@@ -63,10 +64,24 @@ function filled() {
 
 describe('brief model', () => {
 	it('computes propeller rpm and minimum shaft diameter per engine', () => {
-		const { engines } = filled();
-		expect(valueOf(engines[0], 'prop_rpm')).toBe('600');
-		expect(valueOf(engines[0], 'shaft_dmin')).toBe(String(Math.round(100 * Math.cbrt(750 / 600))));
-		expect(valueOf(engines[1], 'shaft_dmin')).toBe('');
+		const { global, engines } = filled();
+		expect(valueOf(engines[0], 'prop_rpm', global)).toBe('600');
+		expect(valueOf(engines[0], 'shaft_dmin', global)).toBe('107.72');
+		expect(valueOf(engines[1], 'shaft_dmin', global)).toBe('');
+	});
+
+	it('takes k3 from the vessel length, not from an older draft', () => {
+		const { global, engines } = filled();
+		expect(valueOf(engines[0], 'k3', global)).toBe('100');
+		global.values.lmax = '20';
+		expect(valueOf(engines[0], 'k3', global)).toBe('98.8');
+		expect(valueOf(engines[0], 'shaft_dmin', global)).toBe('106.43');
+		global.values.lmax = '';
+		expect(valueOf(engines[0], 'shaft_dmin', global)).toBe('');
+
+		const draft = { engines: 1, fields: { lmax: '20', engine1__k3: '119.7' } };
+		const back = restore(schema, draft);
+		expect(collect(schema, back.global, back.engines).fields.engine1__k3).toBe('98.8');
 	});
 
 	it('composes the design code around the typed middle number', () => {

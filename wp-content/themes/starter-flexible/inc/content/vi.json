@@ -887,7 +887,7 @@
       "description": "Ước tính đường kính tối thiểu của trục chân vịt theo công suất và vòng quay.",
       "label": "CÔNG CỤ 02",
       "headline": "Đường kính trục chân vịt",
-      "lead": "Ước tính đường kính tối thiểu theo công suất, vòng quay và vật liệu trục.",
+      "lead": "Ước tính đường kính tối thiểu theo công suất, vòng quay và chiều dài tàu.",
       "fields": {
         "power": "CÔNG SUẤT (kW)",
         "rpm": "VÒNG QUAY TRỤC (rpm)",

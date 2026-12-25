@@ -49,7 +49,7 @@
 					{
 						"index": "02",
 						"name": "Preliminary Propeller-Shaft Diameter Check",
-						"desc": "Estimate a preliminary minimum diameter from power, shaft speed, gear ratio and material factor before carrying out a complete project calculation.",
+						"desc": "Estimate a preliminary minimum diameter from power, shaft speed, gear ratio and vessel length before carrying out a complete project calculation.",
 						"link": {
 							"label": "Open shaft check",
 							"page": "tool_shaft_en"
@@ -59,7 +59,7 @@
 								"name": "Calculate from power and shaft speed"
 							},
 							{
-								"name": "K3 material-factor reference"
+								"name": "K3 factor by vessel length"
 							},
 							{
 								"name": "Power and rotational-speed unit support"
