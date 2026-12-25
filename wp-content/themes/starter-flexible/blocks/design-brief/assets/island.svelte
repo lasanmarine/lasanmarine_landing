@@ -161,8 +161,8 @@
 
 {#snippet field(scope, f, name)}
 	{@const id = `db-${name}`}
-	{@const value = valueOf(scope, f.name, global)}
-	{@const isComputed = computed(scope, f.name, global) !== undefined}
+	{@const value = valueOf(scope, f.name, global, schema)}
+	{@const isComputed = computed(scope, f.name, global, schema) !== undefined}
 	<div
 		class="field db__field"
 		class:db__field--combo={f.type === 'combo'}

@@ -3,7 +3,7 @@
  * Design Brief — the form an engineer fills in to open a design job.
  *
  * Lookup lists come from two places: the ones that are already maintained in
- * Site Settings → Tools (engines, shaft materials) are read from there so the
+ * Site Settings → Tools (engines) are read from there so the
  * form never drifts from the calculators, and the rest live in
  * blocks/design-brief/inc/catalogs.json.
  *
@@ -71,21 +71,11 @@ final class Starter_Flexible_Block_Design_Brief extends Starter_Flexible_Abstrac
 			);
 		}
 
-		$materials = array();
-		foreach ( starter_flexible_shaft_materials() as $i => $material ) {
-			$materials[] = array(
-				'code' => sprintf( 'VL-%03d', $i + 1 ),
-				'name' => (string) $material['name'],
-				'note' => (string) $material['note'],
-			);
-		}
-
 		$cf7 = is_object( $data['cf7_form'] ) ? (int) $data['cf7_form']->ID : (int) $data['cf7_form'];
 
 		$data['cf7_id']        = $cf7 && 'wpcf7_contact_form' === get_post_type( $cf7 ) ? $cf7 : 0;
 		$data['catalogs']      = $catalogs;
 		$data['engines']       = $engines;
-		$data['materials']     = $materials;
 		$data['has_intro']     = '' !== trim( (string) $data['intro'] );
 		$data['should_render'] = true;
 
@@ -133,8 +123,9 @@ final class Starter_Flexible_Block_Design_Brief extends Starter_Flexible_Abstrac
 			static fn( array $m ): array => array(
 				'value' => $m['code'],
 				'label' => $m['code'] . ' · ' . $m['name'],
+				'data'  => array( 'k3' => $m['k3'] ),
 			),
-			$data['materials']
+			starter_flexible_shaft_k3_table()
 		);
 
 		$data['make_options'] = array_values( array_unique( array_column( $data['engines'], 'make' ) ) );

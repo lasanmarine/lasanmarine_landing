@@ -1,21 +1,121 @@
 /* Shaft Diameter reuses the Power Converter's shell (`.pc` / `.pc__*`, see
-   blocks/power-converter/assets/style.scss). Only the K3 picker differs: its
-   options carry the coefficient itself next to the vessel length. */
-.sd .pc__choice {
-	@apply items-center;
-	padding: 12px 20px 12px 16px;
-	gap: 12px;
-	border-radius: var(--r-lg);
+   blocks/power-converter/assets/style.scss). Only the K3 picker is its own: a
+   tight list, one factor per row with the diameter it gives, to compare. */
+.sd__group {
+	@apply m-0 text-mute;
+	padding: 12px 0 6px;
+	font-size: 13px;
 }
-/* Tách bằng khoảng trắng và màu, không kẻ vạch — như mọi cặp nhãn/giá trị
-   khác trên site. */
-.sd__choice-k {
-	@apply ml-auto flex-none font-display font-semibold text-mute;
-	padding-left: 16px;
-	font-size: 14.5px;
+.pc__units legend + .sd__group {
+	padding-top: 0;
+}
+.sd__list {
+	@apply grid;
+	gap: 2px;
+}
+.sd__row {
+	@apply m-0 flex items-center bg-surface text-navy;
+	gap: 10px;
+	min-height: 40px;
+	padding: 5px 12px;
+	border-radius: var(--r-sm);
+	font-size: 14px;
+	line-height: 1.3;
+	transition:
+		background 200ms var(--ease),
+		color 200ms var(--ease);
+}
+label.sd__row {
+	@apply cursor-pointer;
+}
+.sd__row input[type='radio'] {
+	@apply m-0 flex-none cursor-pointer appearance-none border border-mute bg-paper;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+}
+.sd__row input[type='radio']:checked {
+	@apply border-aqua bg-aqua;
+	box-shadow: inset 0 0 0 3px var(--navy);
+}
+.sd__row:has(input[type='radio']:focus-visible) {
+	box-shadow: var(--ring);
+}
+.sd__row:has(input[type='radio']:checked) {
+	@apply bg-navy text-white;
+}
+.sd__name {
+	@apply min-w-0 flex-1 font-display font-semibold;
+}
+.sd__name small {
+	@apply block font-normal text-mute;
+	font-size: 12px;
+}
+.sd__k,
+.sd__d {
+	@apply flex-none text-right;
 	font-variant-numeric: tabular-nums;
-	transition: color 200ms var(--ease);
 }
-.sd .pc__choice:has(input:checked) .sd__choice-k {
+.sd__k {
+	@apply text-mute;
+	width: 44px;
+}
+.sd__d {
+	@apply font-display font-semibold;
+	width: 86px;
+}
+.sd__row:has(input[type='radio']:checked) :is(small, .sd__k) {
 	color: inherit;
+	opacity: 0.8;
+}
+.sd__row .sd__input {
+	@apply min-w-0 flex-1;
+	min-height: 32px;
+	padding: 4px 10px;
+	font-size: 14px;
+	background: var(--paper);
+	color: var(--navy);
+}
+.sd__remove,
+.sd__add {
+	@apply flex cursor-pointer items-center border-none bg-transparent;
+	color: inherit;
+}
+.sd__remove {
+	@apply flex-none justify-center;
+	width: 28px;
+	height: 28px;
+	margin-right: -6px;
+}
+.sd__add {
+	@apply justify-center border border-dashed border-line font-display font-semibold text-navy;
+	gap: 8px;
+	min-height: 40px;
+	border-radius: var(--r-sm);
+	font-size: 14px;
+}
+.sd__add:hover {
+	@apply bg-surface;
+}
+.sd__remove:focus-visible,
+.sd__add:focus-visible {
+	outline: none;
+	box-shadow: var(--ring);
+}
+@media (max-width: 480px) {
+	.sd__row {
+		gap: 8px;
+		padding-inline: 10px;
+		font-size: 13.5px;
+	}
+	.sd__k {
+		width: auto;
+	}
+	.sd__d {
+		width: 68px;
+	}
+	.sd__name small {
+		font-size: 11px;
+		letter-spacing: -0.01em;
+	}
 }

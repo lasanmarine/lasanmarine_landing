@@ -1,7 +1,7 @@
 <?php
 /**
  * Shaft Diameter — indicative minimum propeller shaft diameter, by power, speed
- * and vessel length (formula in fe/src/lib/shaft.js). Rendered by the Svelte
+ * and a K3 factor picked by vessel length, by material or typed in (formula in fe/src/lib/shaft.js). Rendered by the Svelte
  * island in assets/island.svelte; this builds its props.
  *
  * @package Starter_Flexible
@@ -52,11 +52,19 @@ final class Starter_Flexible_Block_Shaft_Diameter extends Starter_Flexible_Abstr
 					'units'     => $rpm_units,
 				),
 			),
+			'materials'   => starter_flexible_shaft_k3_table(),
 			'labels'      => array(
 				'ratio'    => __( 'Tỉ số truyền', 'starter-flexible' ),
-				'length'   => __( 'Chiều dài tàu', 'starter-flexible' ),
-				'over15'   => 'L > 15 m',
-				'upTo15'   => 'L ≤ 15 m',
+				'k3'         => __( 'Hệ số K3', 'starter-flexible' ),
+				'byLength'   => __( 'Theo chiều dài tàu', 'starter-flexible' ),
+				'byMaterial' => __( 'Theo vật liệu trục (QCVN 91:2025/BNNMT, Bảng 6/4)', 'starter-flexible' ),
+				'custom'     => __( 'Hệ số tự nhập', 'starter-flexible' ),
+				'add'        => __( 'Thêm hệ số K3', 'starter-flexible' ),
+				'remove'     => __( 'Xoá hệ số tự nhập', 'starter-flexible' ),
+				'yield'      => __( 'Chảy', 'starter-flexible' ),
+				'tensile'    => __( 'Bền', 'starter-flexible' ),
+				'from15'   => 'L ≥ 15 m',
+				'under15'  => 'L < 15 m',
 				'propRpm'  => __( 'Vòng quay chân vịt', 'starter-flexible' ),
 				'result'   => __( 'Đường kính trục tối thiểu', 'starter-flexible' ),
 				'results'  => __( 'Kết quả tính toán', 'starter-flexible' ),
@@ -67,6 +75,8 @@ final class Starter_Flexible_Block_Shaft_Diameter extends Starter_Flexible_Abstr
 			'icons'       => starter_flexible_island_icons(
 				array(
 					'arrow' => array( 'arrow', 17 ),
+					'plus'  => array( 'plus', 16 ),
+					'close' => array( 'close', 16 ),
 					'copy'  => array( 'copy', 20, 'pc__copy-icon' ),
 					'check' => array( 'check', 20, 'pc__copy-icon pc__copy-icon--done' ),
 				)

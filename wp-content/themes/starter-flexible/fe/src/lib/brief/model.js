@@ -5,32 +5,53 @@
 // Field names in the brief's JSON are the base name for global fields and
 // `engine{n}__{base}` for engine ones, numbered by position — the same keys
 // the old DOM-based script produced, so earlier drafts still restore.
-import { k3ForLength, propellerRpm, shaftDiameter } from '../shaft';
+import { k3For, propellerRpm, shaftDiameter } from '../shaft';
 import { round } from '../format';
 
 export const newScope = () => ({ values: {}, codes: {}, picked: {} });
 
 export const engineName = (index, base) => `engine${index + 1}__${base}`;
 
-/**
- * Fields computed from others; read-only on the form. An engine's k3 follows
- * the vessel's length, which is in the global scope.
- */
-export function computed(scope, base, global) {
-	const v = scope.values;
-	const k3 = k3ForLength(Number(global?.values.lmax));
-	if (base === 'k3') return k3 ? String(k3) : '';
-	const n = propellerRpm(Number(v.engine_rpm), Number(v.gear_ratio));
-	if (base === 'prop_rpm') return n ? String(round(n, 2)) : '';
-	if (base === 'shaft_dmin') {
-		const d = n ? shaftDiameter(Number(v.engine_kw), n, k3) : null;
-		return d ? String(d) : '';
+/** The catalogue's k3 for an engine's shaft material; undefined for one typed in that it does not list. */
+function materialK3(schema, scope) {
+	const typed = String(scope.values.shaft_material ?? '').trim();
+	if (!typed) return null;
+	for (const group of schema.engine) {
+		for (const row of group.rows) {
+			const field = row.fields.find((f) => f.name === 'shaft_material');
+			if (field) {
+				const code = scope.codes.shaft_material;
+				return field.options?.find((o) => (code ? o.value === code : o.label === typed))?.data?.k3;
+			}
+		}
 	}
 	return undefined;
 }
 
-export function valueOf(scope, base, global) {
-	const c = computed(scope, base, global);
+/**
+ * Fields computed from others; read-only on the form. An engine's k3 follows
+ * the vessel's length, in the global scope, and the shaft's material. It is
+ * left to be typed (undefined) only from 15 m with a material off the list.
+ */
+export function computed(scope, base, global, schema) {
+	const v = scope.values;
+	if (base === 'k3' || base === 'shaft_dmin') {
+		const length = Number(global.values.lmax);
+		const listed = materialK3(schema, scope);
+		if (base === 'k3' && length >= 15 && listed === undefined) return undefined;
+		const k3 = k3For(length, listed === undefined ? Number(v.k3) : listed);
+		if (base === 'k3') return k3 ? String(k3) : '';
+		const rpm = propellerRpm(Number(v.engine_rpm), Number(v.gear_ratio));
+		const d = shaftDiameter(Number(v.engine_kw), rpm, k3);
+		return d ? String(d) : '';
+	}
+	const n = propellerRpm(Number(v.engine_rpm), Number(v.gear_ratio));
+	if (base === 'prop_rpm') return n ? String(round(n, 2)) : '';
+	return undefined;
+}
+
+export function valueOf(scope, base, global, schema) {
+	const c = computed(scope, base, global, schema);
 	return c !== undefined ? c : String(scope.values[base] ?? '');
 }
 
@@ -88,7 +109,7 @@ export function walk(schema, global, engines, visit) {
 export function collect(schema, global, engines, { now = new Date(), url = '' } = {}) {
 	const out = { fields: {}, labels: {}, units: {}, texts: {}, codes: {} };
 	walk(schema, global, engines, ({ field, scope, name }) => {
-		const value = valueOf(scope, field.name, global).trim();
+		const value = valueOf(scope, field.name, global, schema).trim();
 		if (!value) return;
 		out.fields[name] = value;
 		out.labels[name] = field.label || name;
@@ -108,7 +129,7 @@ export function restore(schema, draft) {
 
 	walk(schema, global, engines, ({ field, scope, name }) => {
 		const value = draft.fields[name];
-		if (value === undefined || computed(scope, field.name, global) !== undefined) return;
+		if (value === undefined || computed(scope, field.name, global, schema) !== undefined) return;
 		scope.values[field.name] = String(value);
 		const code = draft.codes?.[name];
 		if (code) {
@@ -130,7 +151,7 @@ export function outline(schema, global, engines, engineLabel = 'Máy') {
 			.map((row) => ({
 				title: row.title || '',
 				rows: row.fields
-					.map((f) => ({ label: f.label || f.name, value: valueOf(scope, f.name, global).trim(), unit: f.unit || '' }))
+					.map((f) => ({ label: f.label || f.name, value: valueOf(scope, f.name, global, schema).trim(), unit: f.unit || '' }))
 					.filter((r) => r.value !== ''),
 			}))
 			.filter((g) => g.rows.length);

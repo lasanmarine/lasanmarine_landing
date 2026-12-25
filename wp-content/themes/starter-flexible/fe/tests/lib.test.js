@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { k3ForLength, propellerRpm, shaftDiameter } from '../src/lib/shaft';
+import { k3For, propellerRpm, shaftDiameter } from '../src/lib/shaft';
 import { toNumber, round, plainNumber } from '../src/lib/format';
 import { slugify } from '../src/lib/slug';
 
@@ -10,18 +10,18 @@ describe('shaft', () => {
 		expect(propellerRpm(0, 2)).toBeNull();
 	});
 
-	it('k3 follows the vessel length', () => {
-		expect(k3ForLength(15.01)).toBe(98.8);
-		expect(k3ForLength(15)).toBe(100);
-		expect(k3ForLength(12)).toBe(100);
-		expect(k3ForLength(0)).toBeNull();
-		expect(k3ForLength(NaN)).toBeNull();
+	it('k3 is 100 under 15 m, the material\'s from 15 m', () => {
+		expect(k3For(14.99, 119.7)).toBe(100);
+		expect(k3For(15, 119.7)).toBe(119.7);
+		expect(k3For(20, null)).toBeNull();
+		expect(k3For(0, 98.8)).toBeNull();
+		expect(k3For(NaN, 98.8)).toBeNull();
 	});
 
 	it('d = k3 · ∛(P/n), to 0.01 mm like the office workbook', () => {
 		const n = propellerRpm(2200, 2.4);
-		expect(shaftDiameter(163, n, k3ForLength(20))).toBe(55.56);
-		expect(shaftDiameter(163, n, k3ForLength(12))).toBe(56.23);
+		expect(shaftDiameter(163, n, k3For(20, 98.8))).toBe(55.56);
+		expect(shaftDiameter(163, n, k3For(12))).toBe(56.23);
 		expect(shaftDiameter(750, 0, 100)).toBeNull();
 		expect(shaftDiameter(0, 600, 100)).toBeNull();
 	});

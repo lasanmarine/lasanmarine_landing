@@ -6,7 +6,7 @@
 	"parent": "tools",
 	"seo": {
 		"title": "Tính đường kính trục chân vịt | Công ty TNHH Lasan Marine",
-		"description": "Tham khảo đường kính trục chân vịt theo công suất, vòng quay và chiều dài tàu. Dùng công cụ Lasan Marine để chuẩn bị dữ liệu cho bước trao đổi kỹ thuật tiếp theo.",
+		"description": "Tham khảo đường kính trục chân vịt theo công suất, vòng quay, chiều dài tàu hoặc vật liệu trục. Dùng công cụ Lasan Marine để chuẩn bị dữ liệu cho bước trao đổi kỹ thuật tiếp theo.",
 		"keywords": "đường kính trục chân vịt, tính trục chân vịt, trục chân vịt"
 	},
 	"blocks": [
@@ -14,7 +14,7 @@
 			"type": "tool-shell",
 			"fields": {
 				"heading": "Tính đường kính trục chân vịt",
-				"lead": "Ước tính đường kính trục chân vịt tối thiểu theo công suất máy, vòng quay, tỉ số truyền và chiều dài tàu.",
+				"lead": "Ước tính đường kính trục chân vịt tối thiểu theo công suất máy, vòng quay, tỉ số truyền và hệ số K3 theo chiều dài tàu, vật liệu trục hoặc tự nhập.",
 				"custom_class": ""
 			},
 			"inner": [
@@ -31,7 +31,7 @@
 			"fields": {
 				"label": "",
 				"heading": "Công thức tính đường kính trục chân vịt",
-				"content": "<p>Công cụ dùng công thức kinh nghiệm <strong>d = k3 · ∛(P / n)</strong>, trong đó:</p><ul><li><strong>d</strong> là đường kính trục chân vịt tối thiểu, tính bằng mm;</li><li><strong>P</strong> là công suất truyền tới trục, tính bằng kW;</li><li><strong>n</strong> là vòng quay của trục chân vịt (vòng/phút), bằng vòng quay máy chia cho tỉ số truyền của hộp số;</li><li><strong>k3</strong> là hệ số theo chiều dài tàu L: 98,8 khi L trên 15 m và 100 khi L từ 15 m trở xuống, không phụ thuộc vật liệu trục.</li></ul><h3>Ví dụ tính trục chân vịt</h3><p>Một máy 300 kW quay 1.800 vòng/phút, qua hộp số có tỉ số truyền 3:1, thì trục chân vịt quay 600 vòng/phút. Khi đó ∛(300 / 600) xấp xỉ 0,794, nên tàu dài trên 15 m cần trục tối thiểu 78,42 mm, còn tàu từ 15 m trở xuống cần 79,37 mm.</p><h3>Kết quả dùng vào việc gì?</h3><p>Đây là đường kính tối thiểu để tham khảo và so sánh phương án ở giai đoạn sơ bộ. Đường kính thực tế của trục chân vịt còn phụ thuộc vào rãnh then, mặt bích, ống bao trục, gối đỡ và dao động xoắn của cả hệ trục, nên khi lập hồ sơ thiết kế để thẩm định, hệ trục phải được tính đầy đủ theo quy chuẩn áp dụng cho con tàu đó.</p>"
+				"content": "<p>Công cụ dùng công thức kinh nghiệm <strong>d = k3 · ∛(P / n)</strong>, trong đó:</p><ul><li><strong>d</strong> là đường kính trục chân vịt tối thiểu, tính bằng mm;</li><li><strong>P</strong> là công suất truyền tới trục, tính bằng kW;</li><li><strong>n</strong> là vòng quay của trục chân vịt (vòng/phút), bằng vòng quay máy chia cho tỉ số truyền của hộp số;</li><li><strong>k3</strong> là hệ số, chọn theo một trong ba cách: theo chiều dài tàu L (98,8 khi L từ 15 m trở lên, 100 khi L dưới 15 m); theo vật liệu trục ở Bảng 6/4 của QCVN 91:2025/BNNMT; hoặc tự nhập hệ số của bạn.</li></ul><h3>Hệ số k3 theo vật liệu trục</h3><ul><li>Thép các bon và thép các bon măng gan: 119,7</li><li>Thép không rỉ 304L: 104,0</li><li>Thép không rỉ 316: 98,8</li><li>Thép không rỉ 431: 89,3</li><li>Đồng măng gan: 87,4</li><li>Đồng nhôm niken: 80,7</li><li>Hợp kim đồng niken Monel K400: 80,7</li><li>Hợp kim đồng niken Monel K500: 67,5</li></ul><h3>Ví dụ tính trục chân vịt</h3><p>Một máy 300 kW quay 1.800 vòng/phút, qua hộp số có tỉ số truyền 3:1, thì trục chân vịt quay 600 vòng/phút. Khi đó ∛(300 / 600) xấp xỉ 0,794, nên với k3 theo chiều dài, tàu từ 15 m trở lên cần trục tối thiểu 78,42 mm, còn tàu dưới 15 m cần 79,37 mm. Nếu trục bằng thép các bon (k3 = 119,7) thì cần 95,01 mm.</p><h3>Kết quả dùng vào việc gì?</h3><p>Đây là đường kính tối thiểu để tham khảo và so sánh phương án ở giai đoạn sơ bộ. Đường kính thực tế của trục chân vịt còn phụ thuộc vào rãnh then, mặt bích, ống bao trục, gối đỡ và dao động xoắn của cả hệ trục, nên khi lập hồ sơ thiết kế để thẩm định, hệ trục phải được tính đầy đủ theo quy chuẩn áp dụng cho con tàu đó.</p>"
 			}
 		},
 		{
@@ -46,7 +46,7 @@
 					},
 					{
 						"title": "Vật liệu trục có làm thay đổi kết quả không?",
-						"content": "<p>Không. Công cụ chọn hệ số k3 theo chiều dài tàu, nên cùng công suất và vòng quay thì trục thép hay trục inox đều cho một kết quả. Vật liệu trục vẫn cần được ghi rõ và xét đến khi tính đầy đủ hệ trục trong hồ sơ thiết kế.</p>"
+						"content": "<p>Có, khi bạn chọn hệ số k3 theo vật liệu. Vật liệu bền hơn thường có k3 nhỏ hơn, nên trục tính ra nhỏ hơn với cùng công suất và vòng quay. Nếu chọn k3 theo chiều dài tàu thì kết quả không thay đổi theo vật liệu. Vật liệu ngoài Bảng 6/4 do Đăng kiểm xem xét từng trường hợp.</p>"
 					},
 					{
 						"title": "Thay máy tàu cá có phải kiểm tra lại trục chân vịt không?",

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
 	newScope,
 	valueOf,
+	computed,
 	composeCode,
 	middleOf,
 	collect,
@@ -40,6 +41,17 @@ const schema = {
 					'Công suất & vòng quay',
 				),
 				row([
+					{
+						name: 'shaft_material',
+						label: 'Vật liệu trục',
+						type: 'combo',
+						options: [
+							{ value: 'VL-001', label: 'VL-001 · Thép các bon', data: { k3: 119.7 } },
+							{ value: 'VL-002', label: 'VL-002 · Thép không rỉ 316', data: { k3: 98.8 } },
+						],
+					},
+				]),
+				row([
 					{ name: 'k3', label: 'Hệ số K3', type: 'number' },
 					{ name: 'prop_rpm', label: 'Số vòng quay chân vịt', type: 'number', unit: 'rpm', readonly: true },
 					{ name: 'shaft_dmin', label: 'Đường kính tối thiểu', type: 'number', unit: 'mm', readonly: true },
@@ -65,23 +77,51 @@ function filled() {
 describe('brief model', () => {
 	it('computes propeller rpm and minimum shaft diameter per engine', () => {
 		const { global, engines } = filled();
-		expect(valueOf(engines[0], 'prop_rpm', global)).toBe('600');
-		expect(valueOf(engines[0], 'shaft_dmin', global)).toBe('107.72');
-		expect(valueOf(engines[1], 'shaft_dmin', global)).toBe('');
+		expect(valueOf(engines[0], 'prop_rpm', global, schema)).toBe('600');
+		expect(valueOf(engines[0], 'shaft_dmin', global, schema)).toBe('107.72');
+		expect(valueOf(engines[1], 'shaft_dmin', global, schema)).toBe('');
 	});
 
-	it('takes k3 from the vessel length, not from an older draft', () => {
+	it('takes k3 from the vessel length and, from 15 m, the shaft material', () => {
 		const { global, engines } = filled();
-		expect(valueOf(engines[0], 'k3', global)).toBe('100');
-		global.values.lmax = '20';
-		expect(valueOf(engines[0], 'k3', global)).toBe('98.8');
-		expect(valueOf(engines[0], 'shaft_dmin', global)).toBe('106.43');
+		const [engine] = engines;
+		const k3 = () => valueOf(engine, 'k3', global, schema);
+		const dmin = () => valueOf(engine, 'shaft_dmin', global, schema);
+		expect(k3()).toBe('100');
+		global.values.lmax = '15';
+		expect([k3(), dmin()]).toEqual(['', '']);
+		engine.values.shaft_material = 'VL-002 · Thép không rỉ 316';
+		expect([k3(), dmin()]).toEqual(['98.8', '106.43']);
+		// A picked code decides, whatever the words of an older draft.
+		engine.codes.shaft_material = 'VL-001';
+		expect([k3(), dmin()]).toEqual(['119.7', '128.94']);
+		global.values.lmax = '14.9';
+		expect([k3(), dmin()]).toEqual(['100', '107.72']);
 		global.values.lmax = '';
-		expect(valueOf(engines[0], 'shaft_dmin', global)).toBe('');
+		expect([k3(), dmin()]).toEqual(['', '']);
+	});
 
-		const draft = { engines: 1, fields: { lmax: '20', engine1__k3: '119.7' } };
+	it('leaves k3 to be typed for a material off the list', () => {
+		const { global, engines } = filled();
+		const [engine] = engines;
+		global.values.lmax = '20';
+		engine.values.shaft_material = 'Duplex 2205';
+		expect(computed(engine, 'k3', global, schema)).toBeUndefined();
+		expect(valueOf(engine, 'shaft_dmin', global, schema)).toBe('');
+		engine.values.k3 = '100';
+		expect(valueOf(engine, 'shaft_dmin', global, schema)).toBe('107.72');
+		const back = restore(schema, collect(schema, global, engines));
+		expect(back.engines[0].values.k3).toBe('100');
+	});
+
+	it('drops the k3 an older draft kept for a listed material', () => {
+		const draft = {
+			engines: 1,
+			fields: { lmax: '20', engine1__shaft_material: 'VL-001 · Tên cũ', engine1__k3: '98.8' },
+			codes: { engine1__shaft_material: 'VL-001' },
+		};
 		const back = restore(schema, draft);
-		expect(collect(schema, back.global, back.engines).fields.engine1__k3).toBe('98.8');
+		expect(collect(schema, back.global, back.engines).fields.engine1__k3).toBe('119.7');
 	});
 
 	it('composes the design code around the typed middle number', () => {

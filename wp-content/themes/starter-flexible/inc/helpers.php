@@ -83,6 +83,32 @@ function starter_flexible_power_units(): array {
 	);
 }
 
+/**
+ * Propeller shaft materials and their K3: QCVN 91:2025/BNNMT, item 2.3.2,
+ * Table 6/4, with each one's yield and tensile strength (N/mm²). Shared by the
+ * Shaft Diameter tool and the Design Brief. Regulation figures, so they are
+ * kept here and not in Site Settings.
+ *
+ * Briefs already sent and drafts carry the codes: never reuse one. VL-007 was
+ * once "L<15m".
+ *
+ * @return array<int, array{code: string, name: string, yield: int, tensile: int, k3: float}>
+ */
+function starter_flexible_shaft_k3_table(): array {
+	$row = static fn( string $code, string $name, int $yield, int $tensile, float $k3 ): array => compact( 'code', 'name', 'yield', 'tensile', 'k3' );
+
+	return array(
+		$row( 'VL-001', __( 'Thép các bon, thép các bon măng gan', 'starter-flexible' ), 200, 400, 119.7 ),
+		$row( 'VL-008', __( 'Thép không rỉ 304L', 'starter-flexible' ), 175, 480, 104.0 ),
+		$row( 'VL-002', __( 'Thép không rỉ 316', 'starter-flexible' ), 205, 520, 98.8 ),
+		$row( 'VL-003', __( 'Thép không rỉ 431', 'starter-flexible' ), 675, 850, 89.3 ),
+		$row( 'VL-004', __( 'Đồng măng gan', 'starter-flexible' ), 245, 510, 87.4 ),
+		$row( 'VL-005', __( 'Đồng nhôm niken', 'starter-flexible' ), 390, 740, 80.7 ),
+		$row( 'VL-009', __( 'Hợp kim đồng niken (Monel K400)', 'starter-flexible' ), 350, 550, 80.7 ),
+		$row( 'VL-006', __( 'Hợp kim đồng niken (Monel K500)', 'starter-flexible' ), 690, 960, 67.5 ),
+	);
+}
+
 function starter_flexible_build_module_class( string $base_class, string $custom_class = '' ): string {
 	$merged = starter_flexible_merge_block_classes( $base_class, $custom_class );
 
