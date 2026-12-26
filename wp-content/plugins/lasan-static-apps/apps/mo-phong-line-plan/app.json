@@ -1,0 +1,6 @@
+{
+  "slug": "mo-phong-line-plan",
+  "name": "Mô phỏng bản vẽ đường hình tàu",
+  "version": "1.0.0",
+  "notes": "Bản đầu tiên, từ lasanmarine/mo-phong-line-plan 25f78a5. Giữ các nút tải PNG/CSV khi chạy trong trang công cụ của site."
+}

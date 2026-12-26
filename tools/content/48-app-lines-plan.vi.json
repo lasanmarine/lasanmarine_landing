@@ -1,0 +1,22 @@
+{
+	"key": "app_lines_plan",
+	"title": "Mô phỏng bản vẽ đường hình tàu",
+	"slug": "mo-phong-line-plan",
+	"lang": "vi",
+	"parent": "tools",
+	"template": "page-app.php",
+	"seo": {
+		"title": "Mô phỏng bản vẽ đường hình tàu | Công ty TNHH Lasan Marine",
+		"description": "Mô phỏng bản vẽ đường hình tàu (lines plan) miễn phí: ba hình chiếu liên kết với mô hình 3D, bảng tọa độ, tải PNG và CSV, kèm lý thuyết và bài kiểm tra.",
+		"keywords": "bản vẽ đường hình tàu, lines plan"
+	},
+	"blocks": [
+		{
+			"type": "app-embed",
+			"fields": {
+				"app": "mo-phong-line-plan",
+				"title": "Mô phỏng bản vẽ đường hình tàu"
+			}
+		}
+	]
+}

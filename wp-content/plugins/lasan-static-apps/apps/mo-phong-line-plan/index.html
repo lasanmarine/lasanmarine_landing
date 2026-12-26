@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lines Plan · Lasan Marine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Bộ biểu tượng dùng chung -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  </defs>
+</svg>
+
+<!-- ====================== THANH TIÊU ĐỀ ====================== -->
+<header class="topbar">
+  <img class="logo" src="assets/logo-lasan.png" width="226" height="32" alt="Lasan Marine">
+  <span class="vsep"></span>
+  <div class="app-id">
+    <div class="app-name"><b>LINES PLAN</b><span data-en="Ship lines plan simulator">Mô phỏng bản vẽ đường hình tàu thủy</span></div>
+    <div class="author"><span data-en="Author:">Tác giả:</span> <b data-en="Dr. Huỳnh Lê Hồng Thái">TS. Huỳnh Lê Hồng Thái</b></div>
+  </div>
+  <span class="grow"></span>
+  <label class="preset"><span class="cap" data-en="Vessel">Mẫu tàu</span><select id="preset"></select></label>
+  <span class="vsep"></span>
+  <button class="icon-btn" id="theme-btn" type="button" title="Giao diện sáng / tối" data-en-title="Light / dark theme" aria-label="Giao diện sáng / tối" data-en-aria="Light / dark theme">
+    <svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg>
+  </button>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+    <svg class="ic"><use href="#i-globe"/></svg>
+    <div class="seg seg-lang">
+      <button type="button" data-lang="vi" aria-pressed="true">VI</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- ====================== THANH CÔNG CỤ ====================== -->
+<nav class="toolbar" aria-label="Thanh công cụ" data-en-aria="Toolbar">
+  <span class="cap" data-en="Layout">Bố cục</span>
+  <button class="tbtn" type="button" data-toggle="params" aria-pressed="false" title="Mở / đóng cột thông số tàu" data-en-title="Show / hide the vessel parameters">
+    <svg class="ic"><use href="#i-sliders"/></svg><span data-en="Parameters">Thông số</span></button>
+  <button class="tbtn" type="button" data-toggle="p2d" aria-pressed="true" title="Mở / đóng bản vẽ 2D" data-en-title="Show / hide the 2D drawing">
+    <kbd>2D</kbd><span data-en="Drawing">Bản vẽ</span></button>
+  <button class="tbtn" type="button" data-toggle="p3d" aria-pressed="true" title="Mở / đóng mô hình 3D" data-en-title="Show / hide the 3D model">
+    <kbd>3D</kbd><span data-en="Model">Mô hình</span></button>
+  <button class="tbtn" type="button" data-toggle="ptable" aria-pressed="false" title="Mở / đóng bảng tọa độ" data-en-title="Show / hide the offset table">
+    <svg class="ic"><use href="#i-table"/></svg><span data-en="Offsets">Bảng</span></button>
+
+  <span class="vsep"></span>
+
+  <div class="selgroup" id="selgroup" data-open="true">
+    <button class="cap cap-btn" id="sel-toggle" type="button" aria-expanded="true" title="Thu gọn / mở nhóm chọn đường" data-en-title="Collapse / expand line selection">
+      <span data-en="Select line">Chọn đường</span><svg class="ic sm"><use href="#i-down"/></svg></button>
+    <div class="seg fam sel-x" role="group" aria-label="Họ đường" data-en-aria="Line family">
+      <button type="button" data-fam="st" aria-pressed="true"><i class="swatch sw-st"></i><span data-en="Stations">Sườn</span></button>
+      <button type="button" data-fam="wl" aria-pressed="false"><i class="swatch sw-wl"></i><span data-en="Waterlines">Đường nước</span></button>
+      <button type="button" data-fam="bt" aria-pressed="false"><i class="swatch sw-bt"></i><span data-en="Buttocks">Cắt dọc</span></button>
+    </div>
+    <button class="icon-btn bordered sel-x" id="prev-btn" type="button" aria-label="Đường trước" data-en-aria="Previous line" title="Đường trước (←)" data-en-title="Previous line (←)"><svg class="ic"><use href="#i-left"/></svg></button>
+    <select class="member" id="member" aria-label="Chọn đường" data-en-aria="Select line"></select>
+    <button class="icon-btn bordered sel-x" id="next-btn" type="button" aria-label="Đường sau" data-en-aria="Next line" title="Đường sau (→)" data-en-title="Next line (→)"><svg class="ic"><use href="#i-right"/></svg></button>
+    <button class="icon-btn bordered sel-x" id="play-btn" type="button" aria-pressed="false" title="Quét lần lượt" data-en-title="Sweep through the lines"><svg class="ic ic-play"><use href="#i-play"/></svg><svg class="ic ic-pause"><use href="#i-pause"/></svg></button>
+    <button class="icon-btn bordered sel-x" id="info-btn" type="button" aria-pressed="true" title="Giải thích đường đang chọn" data-en-title="Explain the selected line"><svg class="ic"><use href="#i-info"/></svg></button>
+    <button class="icon-btn bordered sel-x" id="clear-btn" type="button" title="Bỏ chọn" data-en-title="Clear selection"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+
+  <span class="vsep"></span>
+
+  <div class="dd" id="layers-dd">
+    <button class="tbtn" id="layers-btn" type="button" aria-expanded="false" aria-haspopup="true" title="Lớp hiển thị" data-en-title="Display layers">
+      <svg class="ic"><use href="#i-layers"/></svg><span data-en="Layers">Lớp hiển thị</span><svg class="ic sm"><use href="#i-down"/></svg></button>
+    <div class="pop pop-layers" id="layers-pop" hidden>
+      <div class="pop-head">
+        <span class="cap" data-en="Display layers">Lớp hiển thị</span>
+        <div class="seg sm" role="group">
+          <button type="button" data-ltab="2d" aria-pressed="false">2D</button>
+          <button type="button" data-ltab="3d" aria-pressed="true">3D</button>
+        </div>
+      </div>
+      <div class="pop-list" data-lpane="2d" hidden>
+        <label class="ck"><input type="checkbox" data-layer="showSt" checked><i class="swatch sw-st"></i><span data-en="Stations">Sườn</span></label>
+        <label class="ck"><input type="checkbox" data-layer="showWl" checked><i class="swatch sw-wl"></i><span data-en="Waterlines">Đường nước</span></label>
+        <label class="ck"><input type="checkbox" data-layer="showBt" checked><i class="swatch sw-bt"></i><span data-en="Buttocks">Cắt dọc</span></label>
+        <label class="ck"><input type="checkbox" data-layer="grid" checked><span data-en="Traces of section planes">Vết mặt cắt</span></label>
+        <label class="ck"><input type="checkbox" data-layer="guides" checked><i class="swatch sw-guide"></i><span data-en="Projection lines (45°)">Đường dóng (45°)</span></label>
+        <label class="ck"><input type="checkbox" data-layer="labels" checked><span data-en="Labels">Nhãn</span></label>
+      </div>
+      <div class="pop-list" data-lpane="3d">
+        <label class="ck"><input type="checkbox" data-opt3="lines" checked><span data-en="Lines (stations, WL, buttocks)">Đường hình (sườn, ĐN, cắt dọc)</span></label>
+        <label class="ck"><input type="checkbox" data-opt3="water" checked><span data-en="Water surface (DWL)">Mặt nước (ĐNTK)</span></label>
+        <label class="ck"><input type="checkbox" data-opt3="planes"><span data-en="3 principal planes">3 mặt phẳng cơ bản</span></label>
+        <label class="ck"><input type="checkbox" data-opt3="transparent"><span data-en="Transparent hull">Vỏ trong suốt</span></label>
+        <label class="ck"><input type="checkbox" data-opt3="paint"><span data-en="Paint colours">Màu sơn</span></label>
+        <label class="ck"><input type="checkbox" data-opt3="deck" checked><span data-en="Deck">Boong</span></label>
+      </div>
+      <p class="pop-foot" data-en="Each tab sets the layers of one area: 2D drawing or 3D model.">Mỗi thẻ đặt lớp cho một vùng: bản vẽ 2D hoặc mô hình 3D.</p>
+    </div>
+  </div>
+
+  <span class="grow"></span>
+
+  <button class="tbtn" type="button" data-page="theory" aria-pressed="false" title="Lý thuyết" data-en-title="Theory"><svg class="ic"><use href="#i-book"/></svg><span data-en="Theory">Lý thuyết</span></button>
+  <button class="tbtn" type="button" data-page="quiz" aria-pressed="false" title="Kiểm tra kiến thức" data-en-title="Quiz"><svg class="ic"><use href="#i-check"/></svg><span data-en="Quiz">Kiểm tra</span></button>
+  <div class="dd dd-right" id="export-dd">
+    <button class="tbtn" id="export-btn" type="button" aria-expanded="false" aria-haspopup="true" title="Xuất" data-en-title="Export" aria-label="Xuất" data-en-aria="Export">
+      <svg class="ic"><use href="#i-download"/></svg><svg class="ic sm"><use href="#i-down"/></svg></button>
+    <div class="pop pop-menu" id="export-pop" hidden>
+      <button type="button" class="local-only" id="png-btn"><svg class="ic"><use href="#i-image"/></svg><span data-en="Save 2D drawing (PNG)">Lưu bản vẽ 2D (PNG)</span></button>
+      <button type="button" class="local-only" id="png3d-btn"><svg class="ic"><use href="#i-image"/></svg><span data-en="Save 3D view (PNG)">Lưu ảnh 3D (PNG)</span></button>
+      <button type="button" class="local-only" id="dl-csv"><svg class="ic"><use href="#i-download"/></svg><span data-en="Download offset table (CSV)">Tải bảng tọa độ (CSV)</span></button>
+      <button type="button" id="copy-csv-menu"><svg class="ic"><use href="#i-copy"/></svg><span data-en="Copy offset table (CSV)">Sao chép bảng tọa độ (CSV)</span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ====================== THÂN ỨNG DỤNG ====================== -->
+<div class="body" id="body">
+
+  <!-- Cột thông số -->
+  <aside class="params" id="params-panel" aria-label="Thông số tàu" data-en-aria="Vessel parameters" hidden>
+    <header class="params-head">
+      <svg class="ic"><use href="#i-sliders"/></svg>
+      <h2 data-en="Vessel parameters">Thông số tàu</h2>
+      <span class="grow"></span>
+      <button class="icon-btn" type="button" id="params-close" title="Đóng cột thông số" data-en-title="Close parameters"><svg class="ic"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="params-scroll" id="params">
+      <details class="group">
+        <summary><svg class="ic sm chev"><use href="#i-right"/></svg><span data-en="Hydrostatics at DWL">Tính năng tại ĐNTK</span><em data-en="in status bar">ở thanh dưới</em></summary>
+        <div class="hydro" id="hydro"></div>
+      </details>
+      <div id="warnings"></div>
+      <!-- các nhóm thông số do app.js sinh ra -->
+    </div>
+    <footer class="params-foot">
+      <button class="btn" id="reset-btn" type="button"><svg class="ic"><use href="#i-reset"/></svg><span data-en="Restore preset">Khôi phục mẫu</span></button>
+    </footer>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- Vùng làm việc -->
+  <main class="work" id="work">
+
+    <!-- Bản vẽ 2D -->
+    <section class="panel" id="p2d" data-state="open" aria-label="Bản vẽ đường hình 2D" data-en-aria="2D lines plan">
+      <header class="ph">
+        <button class="icon-btn ph-collapse" type="button" aria-expanded="true" title="Thu gọn / mở" data-en-title="Collapse / expand"><svg class="ic"><use href="#i-down"/></svg></button>
+        <h2 data-en="Lines plan">Bản vẽ đường hình</h2>
+        <div class="seg ph-ctl" role="group" aria-label="Phóng tới hình chiếu" data-en-aria="Zoom to view">
+          <button type="button" data-fit="all" aria-pressed="true" data-en="All">Toàn bộ</button>
+          <button type="button" data-fit="profile" aria-pressed="false" data-en="Profile">HC đứng</button>
+          <button type="button" data-fit="plan" aria-pressed="false" data-en="Half-breadth">HC bằng</button>
+          <button type="button" data-fit="body" aria-pressed="false" data-en="Body plan">HC cạnh</button>
+        </div>
+        <span class="ph-note" data-en="Collapsed — click to open the three views">Đã thu gọn — nhấp để mở ba hình chiếu</span>
+        <span class="grow"></span>
+        <button class="btn ph-open" type="button" data-en="Open">Mở</button>
+        <button class="icon-btn ph-max" type="button" title="Phóng to vùng này" data-en-title="Maximise this area"><svg class="ic ic-max"><use href="#i-max"/></svg><svg class="ic ic-restore"><use href="#i-restore"/></svg></button>
+        <button class="icon-btn ph-hide" type="button" title="Ẩn vùng này" data-en-title="Hide this area"><svg class="ic"><use href="#i-minus"/></svg></button>
+      </header>
+      <div class="pb canvas-wrap">
+        <canvas id="sheet" aria-label="Bản vẽ ba hình chiếu" data-en-aria="Three-view lines drawing"></canvas>
+        <div class="hover-info" id="status"></div>
+        <div class="zoomctl">
+          <button type="button" id="zoom-out" aria-label="Thu nhỏ" data-en-aria="Zoom out"><svg class="ic sm"><use href="#i-minus"/></svg></button>
+          <button type="button" id="zoom-fit" class="zoom-pct" title="Xem toàn bộ" data-en-title="Fit all">100%</button>
+          <button type="button" id="zoom-in" aria-label="Phóng to" data-en-aria="Zoom in"><svg class="ic sm"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mô hình 3D -->
+    <section class="panel" id="p3d" data-state="open" aria-label="Mô hình 3D" data-en-aria="3D model">
+      <header class="ph">
+        <button class="icon-btn ph-collapse" type="button" aria-expanded="true" title="Thu gọn / mở" data-en-title="Collapse / expand"><svg class="ic"><use href="#i-down"/></svg></button>
+        <h2 data-en="3D model">Mô hình 3D</h2>
+        <div class="seg ph-ctl" role="group" aria-label="Hướng nhìn" data-en-aria="View direction">
+          <button type="button" data-view="persp" aria-pressed="true" data-en="Perspective">Phối cảnh</button>
+          <button type="button" data-view="side" aria-pressed="false" title="Nhìn từ mạn = hình chiếu đứng" data-en-title="Side view = profile" data-en="Side">Nhìn mạn</button>
+          <button type="button" data-view="top" aria-pressed="false" title="Nhìn từ trên = hình chiếu bằng" data-en-title="Top view = half-breadth plan" data-en="Top">Nhìn trên</button>
+          <button type="button" data-view="bow" aria-pressed="false" title="Nhìn từ mũi = hình chiếu cạnh" data-en-title="Bow view = body plan" data-en="Bow">Nhìn mũi</button>
+        </div>
+        <div class="seg ph-ctl" role="group" aria-label="Chế độ hiển thị 3D" data-en-aria="3D display mode">
+          <button type="button" data-mode3="hull" aria-pressed="true" title="Bề mặt vỏ tàu cùng các đường hình" data-en-title="Hull surface with the lines" data-en="Hull">Vỏ tàu</button>
+          <button type="button" data-mode3="lines" aria-pressed="false" title="Chỉ giữ khung đường: sườn, đường nước, cắt dọc, mép boong, sống" data-en-title="Wireframe of lines only: stations, waterlines, buttocks, deck edge, keel" data-en="Lines only">Chỉ đường</button>
+          <button type="button" data-mode3="points" aria-pressed="false" title="Các giao điểm chính là số liệu trong bảng tọa độ" data-en-title="The intersection points are the numbers in the offset table" data-en="Offset points">Điểm tọa độ</button>
+        </div>
+        <span class="ph-note" data-en="Collapsed — click to open the model">Đã thu gọn — nhấp để mở mô hình</span>
+        <span class="grow"></span>
+        <button class="btn ph-open" type="button" data-en="Open">Mở</button>
+        <button class="icon-btn ph-max" type="button" title="Phóng to vùng này" data-en-title="Maximise this area"><svg class="ic ic-max"><use href="#i-max"/></svg><svg class="ic ic-restore"><use href="#i-restore"/></svg></button>
+        <button class="icon-btn ph-hide" type="button" title="Ẩn vùng này" data-en-title="Hide this area"><svg class="ic"><use href="#i-minus"/></svg></button>
+      </header>
+      <div class="pb view3d" id="view3d">
+        <div class="legend3d">
+          <span class="pt-hint" hidden><i class="dot sw-wl"></i><span data-en="half-breadth (station × WL)">nửa chiều rộng (sườn × ĐN)</span> <i class="dot sw-bt"></i><span data-en="height (station × buttock)">chiều cao (sườn × cắt dọc)</span> <i class="dot sw-ink"></i><span data-en="deck edge, keel · hover for coordinates, click to select">mép boong, sống · rê chuột để xem tọa độ, nhấp để chọn</span></span>
+        </div>
+        <div class="hint3d" data-en="Drag to rotate · scroll to zoom · right-drag to pan">Kéo để xoay · cuộn để phóng to · chuột phải để dời</div>
+      </div>
+    </section>
+
+    <!-- Bảng tọa độ -->
+    <section class="panel" id="ptable" data-state="open" aria-label="Bảng tọa độ" data-en-aria="Offset table" hidden>
+      <header class="ph">
+        <button class="icon-btn ph-collapse" type="button" aria-expanded="true" title="Thu gọn / mở" data-en-title="Collapse / expand"><svg class="ic"><use href="#i-down"/></svg></button>
+        <h2 data-en="Offset table">Bảng tọa độ</h2>
+        <span class="ph-sub" id="table-sub"></span>
+        <span class="ph-note" data-en="Collapsed — click to open the table">Đã thu gọn — nhấp để mở bảng</span>
+        <span class="grow"></span>
+        <span class="ph-hint ph-ctl" data-en="Click a cell to show the point on all three views">Nhấp một ô để hiện điểm trên ba hình chiếu</span>
+        <div class="seg ph-ctl" role="group" aria-label="Đơn vị" data-en-aria="Unit">
+          <button type="button" data-unit="m" aria-pressed="false">m</button>
+          <button type="button" data-unit="mm" aria-pressed="true">mm</button>
+        </div>
+        <button class="btn ph-ctl" id="copy-csv" type="button"><svg class="ic"><use href="#i-copy"/></svg><span data-en="Copy CSV">Sao chép CSV</span></button>
+        <button class="btn ph-ctl local-only" id="dl-csv2" type="button"><svg class="ic"><use href="#i-download"/></svg><span data-en="CSV">Tải CSV</span></button>
+        <button class="btn ph-open" type="button" data-en="Open">Mở</button>
+        <button class="icon-btn ph-max" type="button" title="Phóng to vùng này" data-en-title="Maximise this area"><svg class="ic ic-max"><use href="#i-max"/></svg><svg class="ic ic-restore"><use href="#i-restore"/></svg></button>
+        <button class="icon-btn ph-hide" type="button" title="Ẩn vùng này" data-en-title="Hide this area"><svg class="ic"><use href="#i-minus"/></svg></button>
+      </header>
+      <div class="pb table-scroll" id="offset-table"></div>
+    </section>
+
+    <!-- Lý thuyết -->
+    <section class="page" id="page-theory" hidden>
+      <header class="ph">
+        <button class="icon-btn" type="button" data-close-page title="Quay lại mô phỏng" data-en-title="Back to the simulation"><svg class="ic"><use href="#i-back"/></svg></button>
+        <h2 data-en="Theory">Lý thuyết</h2>
+        <span class="grow"></span>
+        <button class="icon-btn" type="button" data-close-page title="Đóng" data-en-title="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="page-scroll">
+<article class="page-pad theory" lang-only="vi">
+        <h2>Đọc hiểu bản vẽ đường hình</h2>
+        <p class="lead">Tài liệu tóm tắt cho sinh viên ngành Kỹ thuật tàu thủy và thợ đóng tàu. Các nút trong từng mục sẽ chuyển sang phần mô phỏng tương ứng để quan sát trực tiếp.</p>
+
+        <h3><span class="no">1</span>Bản vẽ đường hình là gì?</h3>
+        <p>Bản vẽ đường hình (lines plan) xác định hình dạng bề mặt lý thuyết của vỏ tàu. Bề mặt vỏ là một mặt cong không gian, không thể mô tả bằng vài kích thước. Vì vậy người ta cắt vỏ tàu bằng ba họ mặt phẳng song song với ba mặt phẳng tọa độ cơ bản, rồi biểu diễn các giao tuyến trên ba hình chiếu vuông góc.</p>
+        <p>Mọi công việc tiếp theo đều dựa vào bản vẽ này: tính thủy tĩnh và ổn định, tính sức cản, thiết kế kết cấu, phóng dạng và hạ liệu tại xưởng.</p>
+        <div class="note">Với tàu vỏ thép, đường hình thường vẽ theo mặt lý thuyết (mặt ngoài khung sườn, tức mặt trong của tôn vỏ). Với tàu gỗ và composite, cần đọc ghi chú trên bản vẽ để biết đường hình vẽ theo mặt trong hay mặt ngoài vỏ.</div>
+
+        <h3><span class="no">2</span>Ba mặt phẳng tọa độ cơ bản</h3>
+        <ul>
+          <li><b>Mặt phẳng đối xứng</b> (mặt phẳng dọc tâm): chia tàu thành hai nửa trái, phải giống nhau. Vết của nó là <b>đường tâm (ĐT)</b>. Nửa chiều rộng y được đo từ mặt phẳng này.</li>
+          <li><b>Mặt phẳng cơ bản</b>: mặt phẳng nằm ngang đi qua mép dưới của ki tại sườn giữa. Vết của nó là <b>đường cơ bản (ĐCB)</b>. Chiều cao z được đo từ mặt phẳng này.</li>
+          <li><b>Mặt phẳng sườn giữa</b>: mặt phẳng ngang thân, vuông góc với hai mặt phẳng trên, đi qua trung điểm chiều dài Lpp. Vị trí dọc x được đo từ đường vuông góc đuôi (AP).</li>
+        </ul>
+        <div class="try"><button class="btn primary" type="button" data-demo="planes">Xem 3 mặt phẳng trên mô hình 3D</button></div>
+
+        <h3><span class="no">3</span>Ba họ đường hình</h3>
+        <div class="wide">
+        <table>
+          <thead><tr><th>Họ đường</th><th>Mặt phẳng cắt</th><th>Hiện hình dạng thật trên</th><th>Trên hai hình chiếu còn lại</th></tr></thead>
+          <tbody>
+            <tr><td><span class="swatch sw-st"></span> <b>Sườn lý thuyết</b> (S0 … S10)</td><td>Vuông góc trục dọc tàu, x = hằng số</td><td>Hình chiếu cạnh</td><td>Đoạn thẳng đứng trên hình chiếu đứng và hình chiếu bằng</td></tr>
+            <tr><td><span class="swatch sw-wl"></span> <b>Đường nước</b> (ĐN)</td><td>Song song mặt phẳng cơ bản, z = hằng số</td><td>Hình chiếu bằng</td><td>Đoạn thẳng nằm ngang trên hình chiếu đứng và hình chiếu cạnh</td></tr>
+            <tr><td><span class="swatch sw-bt"></span> <b>Cắt dọc</b> (CD)</td><td>Song song mặt phẳng đối xứng, y = hằng số</td><td>Hình chiếu đứng</td><td>Đoạn thẳng nằm ngang trên hình chiếu bằng, đoạn thẳng đứng trên hình chiếu cạnh</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p><b>Quy tắc cần nhớ:</b> mỗi đường chỉ hiện hình dạng thật trên đúng một hình chiếu. Trên hai hình chiếu còn lại nó suy biến thành đoạn thẳng, chính là vết của mặt phẳng cắt.</p>
+        <div class="try">
+          <button class="btn" type="button" data-demo="st">Chọn một sườn</button>
+          <button class="btn" type="button" data-demo="wl">Chọn một đường nước</button>
+          <button class="btn" type="button" data-demo="bt">Chọn một cắt dọc</button>
+        </div>
+        <p>Ngoài ba họ trên, bản vẽ còn có các đường bao: <b>đường sống</b> (ki, sống đuôi, sống mũi), <b>đường mép boong</b> (đường cong dọc boong trên hình chiếu đứng), <b>vách đuôi transom</b>, và thường có thêm <b>đường chéo</b> (giao tuyến với mặt phẳng nghiêng đi qua đường tâm) dùng để kiểm tra độ trơn vùng hông tàu.</p>
+
+        <h3><span class="no">4</span>Sườn lý thuyết và đường nước thiết kế</h3>
+        <p>Chiều dài giữa hai đường vuông góc Lpp được chia thành 10 (hoặc 20) khoảng bằng nhau. Sườn 0 nằm tại đường vuông góc đuôi AP, sườn 10 tại đường vuông góc mũi FP, sườn 5 là sườn giữa. Ở hai đầu tàu hình dạng thay đổi nhanh nên thêm các sườn phụ ½, 1½, 8½, 9½.</p>
+        <p>Sườn lý thuyết khác với sườn kết cấu (khung sườn thật, khoảng cách thường 500–600 mm với tàu cá). Khi thi công, hình dạng của từng khung sườn thật được nội suy từ đường hình.</p>
+        <p>Đường nước thiết kế (ĐNTK) là đường nước tại chiều chìm thiết kế T. Các đường nước khác thường cách đều nhau từ đường cơ bản, ví dụ T/4, 2T/4, 3T/4, và tiếp tục lên đến mép boong.</p>
+        <div class="note">Trong mô phỏng này, AP đặt tại vách đuôi transom và FP tại giao điểm của sống mũi với ĐNTK. Phần mũi nghiêng nhô ra phía trước FP.</div>
+
+        <h3><span class="no">5</span>Ba hình chiếu và cách bố trí</h3>
+        <ul>
+          <li><b>Hình chiếu đứng</b> (profile, sheer plan): nhìn từ mạn tàu. Thấy hình dạng thật của các cắt dọc, đường sống, sống mũi, transom và đường mép boong.</li>
+          <li><b>Hình chiếu bằng</b> (half-breadth plan): nhìn từ trên xuống. Vì tàu đối xứng nên chỉ vẽ một nửa. Thấy hình dạng thật của các đường nước và đường mép boong.</li>
+          <li><b>Hình chiếu cạnh</b> (body plan): nhìn dọc trục tàu. Nửa trái vẽ các sườn phần đuôi (S0 đến S5), nửa phải vẽ các sườn phần mũi (S5 đến S10).</li>
+        </ul>
+        <p>Hình chiếu cạnh đặt ngang hàng với hình chiếu đứng nên các đường nước dóng ngang được giữa hai hình. Hình chiếu bằng đặt dưới hình chiếu đứng nên các sườn dóng thẳng đứng được giữa hai hình.</p>
+        <div class="try"><button class="btn primary" type="button" data-demo="views">So sánh hình chiếu với hướng nhìn 3D</button></div>
+
+        <h3><span class="no">6</span>Sự tương ứng giữa các hình chiếu và đường dóng</h3>
+        <p>Mỗi điểm trên vỏ tàu có ba tọa độ (x, y, z). Mỗi hình chiếu chỉ cho thấy hai tọa độ: hình chiếu đứng (x, z), hình chiếu bằng (x, y), hình chiếu cạnh (y, z). Vì vậy một giao điểm phải xuất hiện đúng vị trí trên các hình chiếu:</p>
+        <ul>
+          <li><b>Sườn × đường nước</b>: nửa chiều rộng y trên hình chiếu bằng bằng nửa chiều rộng trên hình chiếu cạnh. Chuyển kích thước bằng đường dóng qua đường phân giác 45° hoặc bằng com-pa.</li>
+          <li><b>Sườn × cắt dọc</b>: chiều cao z trên hình chiếu đứng bằng chiều cao trên hình chiếu cạnh (dóng ngang).</li>
+          <li><b>Đường nước × cắt dọc</b>: vị trí x trên hình chiếu bằng bằng vị trí x trên hình chiếu đứng (dóng thẳng đứng).</li>
+        </ul>
+        <p>Nếu các điểm không khớp nhau, hoặc đường cong đi qua chúng không trơn, thì đường hình chưa trơn và phải chỉnh lại. Công việc này gọi là <b>làm trơn đường hình</b> (fairing).</p>
+        <div class="try"><button class="btn primary" type="button" data-demo="guides">Bật đường dóng và chọn đường nước ĐN2</button></div>
+
+        <h3><span class="no">7</span>Bảng tọa độ đường hình</h3>
+        <p>Bảng tọa độ (offset table) ghi bằng số các kích thước đo trên bản vẽ, thường tính bằng mm:</p>
+        <ul>
+          <li><b>Nửa chiều rộng</b>: mỗi hàng là một đường nước (và mép boong), mỗi cột là một sườn. Đo từ mặt phẳng đối xứng.</li>
+          <li><b>Chiều cao</b>: mỗi hàng là một cắt dọc, đường sống hoặc mép boong. Đo từ mặt phẳng cơ bản.</li>
+          <li>Ô có dấu “—” nghĩa là đường đó không cắt sườn đó (ví dụ đường nước thấp không tới được transom).</li>
+        </ul>
+        <p>Bảng tọa độ dùng để phóng dạng tỉ lệ 1:1 trên sàn phóng dạng, làm dưỡng sườn, nhập vào phần mềm CAD/CAM để cắt tôn, và tính toán thủy tĩnh (đường cong Bonjean).</p>
+        <div class="try"><button class="btn primary" type="button" data-demo="table">Mở bảng tọa độ</button> <button class="btn" type="button" data-demo="points">Xem các điểm tọa độ trên 3D</button></div>
+
+        <h3><span class="no">8</span>Các hệ số hình dáng</h3>
+        <p><span class="formula">Cb = V / (L·B·T)</span> hệ số béo thể tích (béo chung)</p>
+        <p><span class="formula">Cm = Am / (B·T)</span> hệ số béo sườn giữa, Am là diện tích sườn giữa dưới ĐNTK</p>
+        <p><span class="formula">Cp = V / (Am·L) = Cb / Cm</span> hệ số béo lăng trụ (béo dọc)</p>
+        <p><span class="formula">Cwp = Awp / (L·B)</span> hệ số béo đường nước, Awp là diện tích mặt đường nước thiết kế</p>
+        <p>Các hệ số này được tính tự động và hiện ở thanh trạng thái phía dưới. Thử tăng “Độ béo sườn giữa Cm” và quan sát các sườn chuyển từ dạng chữ V sang dạng chữ U trên hình chiếu cạnh.</p>
+
+        <h3><span class="no">9</span>Trình tự đọc và phóng dạng tại xưởng</h3>
+        <ol>
+          <li>Kẻ đường cơ bản và đường tâm trên sàn phóng dạng; kiểm tra độ thẳng và độ vuông góc.</li>
+          <li>Kẻ vị trí các sườn, đường nước, cắt dọc theo kích thước trên bản vẽ.</li>
+          <li>Đặt các điểm theo bảng tọa độ, dùng thước dẻo và quả chặn để vẽ đường cong trơn qua các điểm.</li>
+          <li>Kiểm tra chéo giữa ba hình chiếu bằng các đường dóng. Điểm nào làm đường cong gãy khúc thì chỉnh lại.</li>
+          <li>Từ hình chiếu cạnh đã làm trơn, lấy hình dạng từng sườn để làm dưỡng và uốn khung sườn; trừ chiều dày tôn vỏ khi cần.</li>
+        </ol>
+      </article>
+<article class="page-pad theory" lang-only="en" lang="en">
+        <h2>Reading a lines plan</h2>
+        <p class="lead">A short guide for naval-architecture students and shipwrights. The buttons in each section switch to the matching part of the simulation so you can see it directly.</p>
+
+        <h3><span class="no">1</span>What is a lines plan?</h3>
+        <p>The lines plan defines the theoretical (moulded) surface of the hull. The hull surface is a doubly curved shape that cannot be described by a few dimensions. It is therefore cut by three families of planes parallel to the three principal planes, and the intersection curves are shown on three orthogonal views.</p>
+        <p>All later work depends on this drawing: hydrostatics and stability, resistance, structural design, and lofting and plate cutting in the yard.</p>
+        <div class="note">For steel ships the lines are usually drawn to the moulded surface (outside of frames, i.e. inside of shell plating). For wooden and composite boats, read the drawing notes to see whether the lines are drawn to the inside or outside of the shell.</div>
+
+        <h3><span class="no">2</span>The three principal planes</h3>
+        <ul>
+          <li><b>Centreplane</b> (longitudinal plane of symmetry): splits the ship into identical port and starboard halves. Its trace is the <b>centreline (CL)</b>. Half-breadths y are measured from it.</li>
+          <li><b>Base plane</b>: the horizontal plane through the underside of the keel at midship. Its trace is the <b>baseline (BL)</b>. Heights z are measured from it.</li>
+          <li><b>Midship plane</b>: the transverse plane, normal to the two planes above, through the middle of Lpp. Longitudinal positions x are measured from the aft perpendicular (AP).</li>
+        </ul>
+        <div class="try"><button class="btn primary" type="button" data-demo="planes">Show the 3 planes on the 3D model</button></div>
+
+        <h3><span class="no">3</span>The three families of lines</h3>
+        <div class="wide">
+        <table>
+          <thead><tr><th>Family</th><th>Cutting plane</th><th>True shape seen on</th><th>On the other two views</th></tr></thead>
+          <tbody>
+            <tr><td><span class="swatch sw-st"></span> <b>Stations</b> (0 … 10)</td><td>Normal to the ship's axis, x = constant</td><td>Body plan</td><td>Vertical straight line on the profile and the half-breadth plan</td></tr>
+            <tr><td><span class="swatch sw-wl"></span> <b>Waterlines</b> (WL)</td><td>Parallel to the base plane, z = constant</td><td>Half-breadth plan</td><td>Horizontal straight line on the profile and the body plan</td></tr>
+            <tr><td><span class="swatch sw-bt"></span> <b>Buttocks</b> (BT)</td><td>Parallel to the centreplane, y = constant</td><td>Profile</td><td>Horizontal line on the half-breadth plan, vertical line on the body plan</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p><b>Rule to remember:</b> each line shows its true shape on exactly one view. On the other two views it degenerates to a straight line, which is the trace of its cutting plane.</p>
+        <div class="try">
+          <button class="btn" type="button" data-demo="st">Select a station</button>
+          <button class="btn" type="button" data-demo="wl">Select a waterline</button>
+          <button class="btn" type="button" data-demo="bt">Select a buttock</button>
+        </div>
+        <p>Besides these three families the drawing also has boundary lines: the <b>keel and stem/stern profile</b>, the <b>deck edge (sheer line)</b>, the <b>transom</b>, and usually <b>diagonals</b> (intersections with inclined planes through the centreline) used to check the fairness of the bilge.</p>
+
+        <h3><span class="no">4</span>Stations and the design waterline</h3>
+        <p>The length between perpendiculars Lpp is divided into 10 (or 20) equal spaces. Station 0 is at the aft perpendicular AP, station 10 at the forward perpendicular FP, and station 5 is midship. At the ends the shape changes quickly, so half stations ½, 1½, 8½, 9½ are added.</p>
+        <p>Stations are not the same as structural frames (real frames, typically 500–600 mm apart on a fishing vessel). For construction, the shape of each real frame is interpolated from the lines.</p>
+        <p>The design waterline (DWL) is the waterline at the design draught T. Other waterlines are usually equally spaced from the baseline, e.g. T/4, 2T/4, 3T/4, and continue up to the deck edge.</p>
+        <div class="note">In this simulation AP is placed at the transom and FP at the intersection of the stem with the DWL. The raked stem projects forward of FP.</div>
+
+        <h3><span class="no">5</span>The three views and their arrangement</h3>
+        <ul>
+          <li><b>Profile</b> (sheer plan): seen from the side. Shows the true shape of the buttocks, keel, stem, transom and sheer line.</li>
+          <li><b>Half-breadth plan</b>: seen from above. Because the ship is symmetric only one half is drawn. Shows the true shape of the waterlines and the deck edge.</li>
+          <li><b>Body plan</b>: seen along the ship's axis. The left half shows the aft stations (0 to 5), the right half the forward stations (5 to 10).</li>
+        </ul>
+        <p>The body plan sits level with the profile, so waterlines can be projected horizontally between them. The half-breadth plan sits below the profile, so stations can be projected vertically between them.</p>
+        <div class="try"><button class="btn primary" type="button" data-demo="views">Compare the views with the 3D directions</button></div>
+
+        <h3><span class="no">6</span>Correspondence between views and projection lines</h3>
+        <p>Every point on the hull has three coordinates (x, y, z). Each view shows only two of them: profile (x, z), half-breadth plan (x, y), body plan (y, z). So an intersection point must appear at the right place on each view:</p>
+        <ul>
+          <li><b>Station × waterline</b>: the half-breadth y on the half-breadth plan equals the half-breadth on the body plan. Transfer it with projection lines through the 45° bisector or with dividers.</li>
+          <li><b>Station × buttock</b>: the height z on the profile equals the height on the body plan (projected horizontally).</li>
+          <li><b>Waterline × buttock</b>: the position x on the half-breadth plan equals the position x on the profile (projected vertically).</li>
+        </ul>
+        <p>If the points do not agree, or the curve through them is not smooth, the lines are not fair and must be corrected. This work is called <b>fairing</b>.</p>
+        <div class="try"><button class="btn primary" type="button" data-demo="guides">Turn on projection lines and select WL2</button></div>
+
+        <h3><span class="no">7</span>The offset table</h3>
+        <p>The offset table records the dimensions measured on the drawing, usually in mm:</p>
+        <ul>
+          <li><b>Half-breadths</b>: each row is a waterline (and the deck edge), each column a station. Measured from the centreplane.</li>
+          <li><b>Heights</b>: each row is a buttock, the keel line or the deck edge. Measured from the base plane.</li>
+          <li>A cell with “—” means the line does not cut that station (e.g. a low waterline that does not reach the transom).</li>
+        </ul>
+        <p>The offset table is used for full-scale lofting on the mould loft floor, making frame templates, input to CAD/CAM for plate cutting, and hydrostatic calculations (Bonjean curves).</p>
+        <div class="try"><button class="btn primary" type="button" data-demo="table">Open the offset table</button> <button class="btn" type="button" data-demo="points">Show the offset points in 3D</button></div>
+
+        <h3><span class="no">8</span>Form coefficients</h3>
+        <p><span class="formula">Cb = V / (L·B·T)</span> block coefficient</p>
+        <p><span class="formula">Cm = Am / (B·T)</span> midship section coefficient, Am is the midship section area below the DWL</p>
+        <p><span class="formula">Cp = V / (Am·L) = Cb / Cm</span> prismatic coefficient</p>
+        <p><span class="formula">Cwp = Awp / (L·B)</span> waterplane coefficient, Awp is the area of the design waterplane</p>
+        <p>These coefficients are computed automatically and shown in the status bar. Try increasing “Midship coefficient Cm” and watch the stations change from a V shape to a U shape on the body plan.</p>
+
+        <h3><span class="no">9</span>Reading and lofting in the yard</h3>
+        <ol>
+          <li>Draw the baseline and centreline on the loft floor; check straightness and squareness.</li>
+          <li>Mark the positions of stations, waterlines and buttocks from the drawing.</li>
+          <li>Set out the points from the offset table and draw smooth curves through them with a batten and ducks.</li>
+          <li>Cross-check the three views with projection lines. Correct any point that makes a curve kink.</li>
+          <li>From the faired body plan, take the shape of each frame to make templates and bend the frames; deduct the plate thickness where needed.</li>
+        </ol>
+      </article>
+      </div>
+    </section>
+
+    <!-- Kiểm tra -->
+    <section class="page" id="page-quiz" hidden>
+      <header class="ph">
+        <button class="icon-btn" type="button" data-close-page title="Quay lại mô phỏng" data-en-title="Back to the simulation"><svg class="ic"><use href="#i-back"/></svg></button>
+        <h2 data-en="Quiz">Kiểm tra kiến thức</h2>
+        <span class="grow"></span>
+        <button class="icon-btn" type="button" data-close-page title="Đóng" data-en-title="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="quiz">
+        <div class="canvas-wrap"><canvas id="quiz-sheet" aria-label="Hình minh họa câu hỏi" data-en-aria="Question drawing"></canvas></div>
+        <div class="quiz-card" id="quiz-card"></div>
+      </div>
+    </section>
+
+    <div class="selcard" id="sel-card" hidden>
+      <button class="icon-btn" type="button" id="sel-card-close" title="Đóng" data-en-title="Close"><svg class="ic sm"><use href="#i-x"/></svg></button>
+      <div id="sel-info" aria-live="polite"></div>
+    </div>
+
+    <div class="empty" id="empty" hidden>
+      <p data-en="All areas are hidden. Open the 2D drawing, the 3D model or the offset table from the toolbar.">Mọi vùng đang ẩn. Mở bản vẽ 2D, mô hình 3D hoặc bảng tọa độ từ thanh công cụ.</p>
+      <button class="btn primary" type="button" id="empty-reset" data-en="Show 2D + 3D">Hiện 2D + 3D</button>
+    </div>
+  </main>
+</div>
+
+<!-- ====================== THANH TRẠNG THÁI ====================== -->
+<footer class="statusbar">
+  <span class="sb-tag" data-en="At DWL">Tại ĐNTK</span>
+  <div class="sb-hydro" id="sb-hydro"></div>
+  <span class="grow"></span>
+  <div class="sb-sel" id="sb-sel"></div>
+</footer>
+
+<script src="lib/three.min.js"></script>
+<script>window.THREE || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');</script>
+<script src="js/i18n.js"></script>
+<script src="js/hull.js"></script>
+<script src="js/draw2d.js"></script>
+<script src="js/view3d.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

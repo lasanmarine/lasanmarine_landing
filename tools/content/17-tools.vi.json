@@ -5,7 +5,7 @@
 	"lang": "vi",
 	"seo": {
 		"title": "Công cụ tính toán tàu thủy miễn phí | Công ty TNHH Lasan Marine",
-		"description": "Bảy công cụ tính toán tàu thủy miễn phí trên trình duyệt: quy đổi công suất, trục chân vịt, tra cứu động cơ, mô phỏng ổn định, sức cản, kết cấu và xếp container.",
+		"description": "Tám công cụ tính toán tàu thủy miễn phí trên trình duyệt: quy đổi công suất, trục chân vịt, tra động cơ, mô phỏng ổn định, sức cản, kết cấu, container, đường hình.",
 		"keywords": "công cụ tính toán tàu thủy, công cụ tính toán tàu, tính toán tàu thủy"
 	},
 	"blocks": [
@@ -14,7 +14,7 @@
 			"fields": {
 				"headline": "Công cụ tính toán tàu thủy miễn phí",
 				"heading_level": "h1",
-				"lead": "Bảy công cụ tính toán và mô phỏng tàu thủy chạy ngay trên trình duyệt, không cần cài đặt, dùng cho các kiểm tra nhanh trong công việc thiết kế tàu hằng ngày.",
+				"lead": "Tám công cụ tính toán và mô phỏng tàu thủy chạy ngay trên trình duyệt, không cần cài đặt, dùng cho các kiểm tra nhanh trong công việc thiết kế tàu hằng ngày.",
 				"height": 220,
 				"actions": []
 			}
@@ -98,6 +98,17 @@
 							"page": "app_container"
 						},
 						"children": []
+					},
+					{
+						"index": "08",
+						"name": "Mô phỏng bản vẽ đường hình tàu",
+						"desc": "Chọn một sườn, đường nước hoặc cắt dọc và xem nó trên cả ba hình chiếu, mô hình 3D và bảng tọa độ. Chỉnh được kích thước, hình dáng thân tàu; có lý thuyết và bài kiểm tra. Do TS. Huỳnh Lê Hồng Thái phát triển.",
+						"link": {
+							"label": "Mở trang mô phỏng",
+							"page": "app_lines_plan"
+						},
+						"children": [],
+						"icon": "ship"
 					}
 				],
 				"custom_class": "cm--tools"
